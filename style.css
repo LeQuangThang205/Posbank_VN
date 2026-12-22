@@ -1,0 +1,13 @@
+/*
+Theme Name: POSBANK VN Child
+Template: hello-elementor
+Version: 1.0.0
+*/
+
+.pos-card {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 24px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}

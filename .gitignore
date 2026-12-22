@@ -1,0 +1,17 @@
+﻿# OS & IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs, Backups & Archives
+*.log
+*.zip
+*.wpress
+*.sql
+node_modules/
+
+# Internal workflow notes
+AGENTS.md
+TASKS.md
