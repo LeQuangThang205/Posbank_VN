@@ -17,7 +17,6 @@
     var resetBtn = document.getElementById('pbvn-filter-reset');
     var countEl = document.getElementById('pbvn-result-count');
     var loaderEl = document.getElementById('pbvn-loading-indicator');
-    var showcaseEl = document.getElementById('pbvn-catalog-showcase');
     var pills = document.querySelectorAll('.pbvn-filter [data-pbvn-cat]');
 
     var debounceTimer = null;
@@ -60,18 +59,18 @@
       }
     }
 
-    function updateUiState(state, foundPosts) {
+    function updateUiState(state, data) {
       var hasFilter = Boolean(state.cat || state.series || state.os || state.kw);
-      var hideShowcase = Boolean(state.series || state.os || state.kw);
 
       if (resetBtn) {
         resetBtn.hidden = !hasFilter;
       }
-      if (showcaseEl) {
-        showcaseEl.hidden = hideShowcase;
-      }
-      if (countEl && typeof foundPosts === 'number') {
-        countEl.textContent = 'Hiển thị ' + foundPosts + ' sản phẩm';
+      if (countEl && data) {
+        if (data.count_label) {
+          countEl.textContent = data.count_label;
+        } else if (typeof data.found_posts === 'number') {
+          countEl.textContent = 'Hiển thị ' + data.found_posts + ' sản phẩm';
+        }
       }
       syncPills(state.cat);
     }
@@ -106,7 +105,7 @@
           }
           if (json && json.success && json.data) {
             resultsEl.innerHTML = json.data.html || '';
-            updateUiState(state, json.data.found_posts);
+            updateUiState(state, json.data);
             syncUrl(state);
             if (shouldScroll) {
               form.scrollIntoView({ behavior: 'smooth', block: 'start' });

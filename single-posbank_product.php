@@ -38,7 +38,7 @@ while ( have_posts() ) :
 	$pbvn_os        = get_the_terms( $post_id, 'posbank_product_os' );
 	$pbvn_badges    = get_the_terms( $post_id, 'posbank_product_badge' );
 	$pbvn_prim_term = ( $pbvn_cats && ! is_wp_error( $pbvn_cats ) ) ? $pbvn_cats[0] : null;
-	$pbvn_siblings  = function_exists( 'posbank_vn_get_sibling_products' ) ? posbank_vn_get_sibling_products( $post_id, 16 ) : array();
+	$pbvn_siblings  = function_exists( 'posbank_vn_get_sibling_products' ) ? posbank_vn_get_sibling_products( $post_id, 24 ) : array();
 
 	// Gộp ảnh đại diện + tối đa 5 ảnh phụ (pb_gallery hoặc fallback), loại trùng URL.
 	$pbvn_images   = array();
@@ -80,15 +80,27 @@ while ( have_posts() ) :
 	$pbvn_model_param = ! empty( $p['model'] ) ? $p['model'] : $p['title'];
 	$pbvn_quote_url   = posbank_vn_quote_url( $pbvn_model_param );
 
-	// 6 nhóm thông số kỹ thuật chuẩn hãng POSBANK.
-	$pbvn_spec_labels = array(
-		'system'    => 'Hệ thống (System)',
-		'display'   => 'Màn hình (Display)',
-		'interface' => 'Cổng kết nối (Interface / I/O)',
-		'power'     => 'Nguồn điện (Power)',
-		'physical'  => 'Vật lý & Môi trường (Physical & Environmental)',
-		'options'   => 'Tùy chọn & Ngoại vi (Options & Peripherals)',
-	);
+	// 6 nhóm thông số kỹ thuật chuẩn hãng POSBANK (riêng máy in dùng nhãn in ấn phù hợp).
+	$pbvn_is_printer = ( $pbvn_prim_term && in_array( $pbvn_prim_term->slug, array( 'pos-printer', 'linerless-printer' ), true ) );
+	if ( $pbvn_is_printer ) {
+		$pbvn_spec_labels = array(
+			'system'    => 'Thông số in ấn',
+			'display'   => 'Phông chữ & Mã vạch',
+			'interface' => 'Giấy in & Kết nối',
+			'power'     => 'Độ bền & Nguồn điện',
+			'physical'  => 'Thông số chung & Vật lý',
+			'options'   => 'Tùy chọn & Phần mềm',
+		);
+	} else {
+		$pbvn_spec_labels = array(
+			'system'    => 'Hệ thống',
+			'display'   => 'Màn hình',
+			'interface' => 'Cổng kết nối',
+			'power'     => 'Nguồn điện',
+			'physical'  => 'Vật lý & Môi trường',
+			'options'   => 'Tùy chọn & Thiết bị ngoại vi',
+		);
+	}
 	$pbvn_has_grouped_specs = false;
 	if ( ! empty( $p['spec_groups'] ) && is_array( $p['spec_groups'] ) ) {
 		foreach ( $pbvn_spec_labels as $s_key => $s_label ) {
@@ -105,7 +117,7 @@ while ( have_posts() ) :
 	?>
 
 	<div class="pbvn-container">
-		<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+		<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 			<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 			<span class="sep">/</span>
 			<a href="<?php echo esc_url( home_url( '/san-pham/' ) ); ?>">Sản phẩm</a>
@@ -120,7 +132,7 @@ while ( have_posts() ) :
 
 	<!-- Thanh chuyển nhanh các model cùng danh mục (Sibling Model Bar) -->
 	<?php if ( count( $pbvn_siblings ) >= 2 ) : ?>
-		<nav class="pbvn-sibling-bar" aria-label="Chuyển nhanh model cùng danh mục">
+		<nav class="pbvn-sibling-bar" aria-label="Chuyển nhanh các mã máy cùng danh mục">
 			<div class="pbvn-container pbvn-sibling-inner">
 				<span class="pbvn-sibling-label"><?php echo $pbvn_prim_term ? esc_html( $pbvn_prim_term->name . ':' ) : 'Cùng dòng:'; ?></span>
 				<div class="pbvn-sibling-list">
@@ -167,7 +179,7 @@ while ( have_posts() ) :
 					<div class="pbvn-single-badges">
 						<?php foreach ( $pbvn_badges as $badge ) : ?>
 							<?php $b_cls = 'is-' . sanitize_html_class( strtolower( $badge->slug ) ); ?>
-							<span class="pbvn-badge <?php echo esc_attr( $b_cls ); ?>"><?php echo esc_html( $badge->name ); ?></span>
+							<span class="pbvn-badge <?php echo esc_attr( $b_cls ); ?>"><?php echo esc_html( posbank_vn_translate_badge_label( $badge->name ) ); ?></span>
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
@@ -180,7 +192,8 @@ while ( have_posts() ) :
 					<?php endif; ?>
 					<?php if ( $pbvn_series && ! is_wp_error( $pbvn_series ) ) : ?>
 						<?php foreach ( $pbvn_series as $t ) : ?>
-							<span class="pbvn-tax-chip is-series">Series: <?php echo esc_html( $t->name ); ?></span>
+							<?php $ser_txt = ( 0 === stripos( trim( $t->name ), 'Dòng' ) ) ? $t->name : 'Dòng: ' . $t->name; ?>
+							<span class="pbvn-tax-chip is-series"><?php echo esc_html( $ser_txt ); ?></span>
 						<?php endforeach; ?>
 					<?php endif; ?>
 					<?php if ( $pbvn_os && ! is_wp_error( $pbvn_os ) ) : ?>
@@ -192,7 +205,7 @@ while ( have_posts() ) :
 
 				<h1><?php echo esc_html( $p['title'] ); ?></h1>
 				<?php if ( ! empty( $p['model'] ) ) : ?>
-					<div class="pbvn-model-chip">Model: <?php echo esc_html( $p['model'] ); ?></div>
+					<div class="pbvn-model-chip">Mã máy: <?php echo esc_html( $p['model'] ); ?></div>
 				<?php endif; ?>
 				<?php if ( ! empty( $p['short_desc'] ) ) : ?>
 					<p class="lead"><?php echo esc_html( $p['short_desc'] ); ?></p>
@@ -216,7 +229,7 @@ while ( have_posts() ) :
 				<div class="pbvn-product-actions">
 					<a class="pbvn-btn pbvn-btn-primary" href="<?php echo esc_url( $pbvn_quote_url ); ?>">Yêu cầu tư vấn / Báo giá</a>
 					<?php if ( ! empty( $p['datasheet'] ) ) : ?>
-						<a class="pbvn-btn pbvn-btn-outline" href="<?php echo esc_url( $p['datasheet'] ); ?>" target="_blank" rel="noopener noreferrer">Tải Datasheet</a>
+						<a class="pbvn-btn pbvn-btn-outline" href="<?php echo esc_url( $p['datasheet'] ); ?>" target="_blank" rel="noopener noreferrer">Tải thông số kỹ thuật</a>
 					<?php endif; ?>
 					<a class="pbvn-btn pbvn-btn-ghost" href="tel:<?php echo esc_attr( $pbvn_c['hotline_tel'] ); ?>">Hotline: <?php echo esc_html( $pbvn_c['hotline'] ); ?></a>
 				</div>
@@ -234,7 +247,7 @@ while ( have_posts() ) :
 		<div class="pbvn-container pbvn-sticky-nav-inner">
 			<a href="#tinh-nang" class="pbvn-sticky-link is-active" data-pbvn-anchor="tinh-nang">Tính năng nổi bật</a>
 			<a href="#thong-so" class="pbvn-sticky-link" data-pbvn-anchor="thong-so">Thông số kỹ thuật</a>
-			<a href="#tai-lieu" class="pbvn-sticky-link" data-pbvn-anchor="tai-lieu">Tài liệu &amp; Datasheet (<?php echo (int) count( $pbvn_downloads ); ?>)</a>
+			<a href="#tai-lieu" class="pbvn-sticky-link" data-pbvn-anchor="tai-lieu">Tài liệu kỹ thuật (<?php echo (int) count( $pbvn_downloads ); ?>)</a>
 			<a href="#bao-gia-san-pham" class="pbvn-sticky-link" data-pbvn-anchor="bao-gia-san-pham">Yêu cầu báo giá</a>
 		</div>
 	</nav>
@@ -302,7 +315,7 @@ while ( have_posts() ) :
 	<section class="pbvn-single-block pbvn-scroll-target is-soft" id="thong-so">
 		<div class="pbvn-container">
 			<div class="pbvn-section-head">
-				<span class="pbvn-kicker">Specifications</span>
+				<span class="pbvn-kicker">Thông số chi tiết</span>
 				<h2>Thông số kỹ thuật <?php echo esc_html( $p['title'] ); ?></h2>
 			</div>
 
@@ -374,19 +387,19 @@ while ( have_posts() ) :
 					</table>
 				</div>
 			<?php else : ?>
-				<p class="pbvn-product-note">Thông số kỹ thuật chi tiết đang được cập nhật. Vui lòng <a href="<?php echo esc_url( $pbvn_quote_url ); ?>">liên hệ Multimex</a> để nhận Datasheet mới nhất.</p>
+				<p class="pbvn-product-note">Thông số kỹ thuật chi tiết đang được cập nhật. Vui lòng <a href="<?php echo esc_url( $pbvn_quote_url ); ?>">liên hệ Multimex</a> để nhận tài liệu thông số mới nhất.</p>
 			<?php endif; ?>
 
 			<p class="pbvn-spec-disclaimer">* Thông số kỹ thuật có thể thay đổi mà không cần báo trước tùy theo phiên bản và cấu hình đặt hàng.</p>
 		</div>
 	</section>
 
-	<!-- Khối 3: Tài liệu & Datasheet liên quan -->
+	<!-- Khối 3: Tài liệu kỹ thuật liên quan -->
 	<section class="pbvn-single-block pbvn-scroll-target" id="tai-lieu">
 		<div class="pbvn-container">
 			<div class="pbvn-section-head">
-				<span class="pbvn-kicker">Downloads</span>
-				<h2>Tài liệu &amp; Datasheet</h2>
+				<span class="pbvn-kicker">Tài liệu tải về</span>
+				<h2>Tài liệu kỹ thuật</h2>
 			</div>
 
 			<?php if ( ! empty( $pbvn_downloads ) ) : ?>
@@ -427,7 +440,7 @@ while ( have_posts() ) :
 				</div>
 			<?php else : ?>
 				<div class="pbvn-empty-state">
-					<p>Chưa có tài liệu đính kèm riêng cho sản phẩm này. Bạn có thể xem tại <a href="<?php echo esc_url( home_url( '/trung-tam-tai-ve/' ) ); ?>">Trung tâm tải về</a> hoặc <a href="<?php echo esc_url( $pbvn_quote_url ); ?>">yêu cầu Multimex gửi Datasheet / Driver</a>.</p>
+					<p>Chưa có tài liệu đính kèm riêng cho sản phẩm này. Bạn có thể xem tại <a href="<?php echo esc_url( home_url( '/trung-tam-tai-ve/' ) ); ?>">Trung tâm tải về</a> hoặc <a href="<?php echo esc_url( $pbvn_quote_url ); ?>">yêu cầu Multimex gửi tài liệu thông số &amp; trình điều khiển</a>.</p>
 				</div>
 			<?php endif; ?>
 		</div>
@@ -460,7 +473,7 @@ while ( have_posts() ) :
 			<button type="button" class="pbvn-lightbox__nav is-next" data-pbvn-lightbox-next aria-label="Ảnh sau">›</button>
 		<?php endif; ?>
 		<div class="pbvn-lightbox__stage">
-			<img id="pbvn-lightbox-img" src="" alt=""/>
+			<img id="pbvn-lightbox-img" src="<?php echo esc_url( $pbvn_images[0]['url'] ); ?>" alt="<?php echo esc_attr( $pbvn_images[0]['alt'] ); ?>"/>
 			<div id="pbvn-lightbox-counter" class="pbvn-lightbox__counter"></div>
 		</div>
 	</div>

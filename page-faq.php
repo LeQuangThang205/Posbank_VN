@@ -36,8 +36,8 @@ if ( is_wp_error( $pbvn_faq_cats ) ) {
 
 posbank_vn_head(
 	array(
-		'title'       => 'Câu hỏi thường gặp (FAQ) – POSBANK Việt Nam',
-		'description' => 'Giải đáp nhanh Top 10 câu hỏi phổ biến và hướng dẫn xử lý sự cố thiết bị POSBANK, driver, màn hình cảm ứng và bảo hành Multimex.',
+		'title'       => 'Câu hỏi thường gặp – POSBANK Việt Nam',
+		'description' => 'Giải đáp nhanh 10 câu hỏi phổ biến nhất và hướng dẫn xử lý sự cố thiết bị POSBANK, trình điều khiển, màn hình cảm ứng và bảo hành Multimex.',
 		'body_class'  => 'pbvn-faq-page',
 	)
 );
@@ -47,13 +47,13 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 <section class="pbvn-hero is-compact">
 	<div class="pbvn-container">
 		<span class="pbvn-eyebrow">POSBANK Việt Nam · Hỗ trợ</span>
-		<h1>Câu hỏi thường gặp (FAQ)</h1>
-		<p>Tổng hợp các thắc mắc phổ biến về phần cứng POSBANK, màn hình cảm ứng, nguồn khởi động, driver phần mềm và chính sách bảo hành chính hãng tại Multimex Việt Nam.</p>
+		<h1>Câu hỏi thường gặp</h1>
+		<p>Tổng hợp các thắc mắc phổ biến về phần cứng POSBANK, màn hình cảm ứng, nguồn khởi động, trình điều khiển phần mềm và chính sách bảo hành chính hãng tại Multimex Việt Nam.</p>
 	</div>
 </section>
 
 <div class="pbvn-container">
-	<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+	<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 		<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 		<span class="sep">/</span>
 		<a href="<?php echo esc_url( home_url( '/ho-tro/' ) ); ?>">Hỗ trợ</a>
@@ -67,7 +67,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 	<div class="pbvn-container">
 		<div class="pbvn-section-head">
 			<span class="pbvn-kicker">Phổ biến nhất</span>
-			<h2>Top 10 câu hỏi thường gặp</h2>
+			<h2>10 câu hỏi thường gặp nhất</h2>
 			<p>Những câu hỏi được khách hàng và kỹ thuật viên quan tâm nhiều nhất khi triển khai thiết bị POSBANK.</p>
 		</div>
 
@@ -100,12 +100,12 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 	<div class="pbvn-container">
 		<div class="pbvn-section-head">
 			<span class="pbvn-kicker">Tra cứu theo chủ đề</span>
-			<h2>Toàn bộ câu hỏi FAQ</h2>
+			<h2>Toàn bộ câu hỏi theo chủ đề</h2>
 			<p>Lọc theo từng nhóm chủ đề hoặc nhập từ khóa để tìm nhanh câu trả lời.</p>
 		</div>
 
 		<div class="pbvn-faq-toolbar">
-			<div class="pbvn-filter pbvn-faq-pills" role="navigation" aria-label="Lọc FAQ theo chủ đề">
+			<div class="pbvn-filter pbvn-faq-pills" role="navigation" aria-label="Lọc câu hỏi theo chủ đề">
 				<button type="button" class="pbvn-pill pbvn-faq-cat-pill is-active" data-faq-cat="">Tất cả</button>
 				<?php foreach ( $pbvn_faq_cats as $pbvn_cat ) : ?>
 					<button type="button" class="pbvn-pill pbvn-faq-cat-pill" data-faq-cat="<?php echo esc_attr( $pbvn_cat->slug ); ?>"><?php echo esc_html( $pbvn_cat->name ); ?></button>
@@ -114,8 +114,8 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 
 			<div class="pbvn-faq-search-row">
 				<div class="pbvn-faq-search-wrap">
-					<label for="pbvn-faq-search" class="pbvn-sr-only">Tìm kiếm câu hỏi FAQ</label>
-					<input type="search" id="pbvn-faq-search" placeholder="Nhập từ khóa tìm nhanh câu hỏi (VD: bảo hành, driver, màn hình)..."/>
+					<label for="pbvn-faq-search" class="pbvn-sr-only">Tìm kiếm câu hỏi thường gặp</label>
+					<input type="search" id="pbvn-faq-search" placeholder="Nhập từ khóa tìm nhanh câu hỏi (VD: bảo hành, trình điều khiển, màn hình)..."/>
 				</div>
 				<span id="pbvn-faq-count" class="pbvn-faq-count">
 					<?php echo esc_html( 'Hiển thị ' . (int) $pbvn_all_faqs->post_count . ' câu hỏi' ); ?>
@@ -149,7 +149,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 			</div>
 		<?php else : ?>
 			<div class="pbvn-empty-state">
-				<p>Hiện chưa có câu hỏi FAQ nào được xuất bản. Quý khách vui lòng <a href="<?php echo esc_url( posbank_vn_tech_support_url() ); ?>">liên hệ kỹ thuật Multimex</a> để được hỗ trợ.</p>
+				<p>Hiện chưa có câu hỏi nào được xuất bản. Quý khách vui lòng <a href="<?php echo esc_url( posbank_vn_tech_support_url() ); ?>">liên hệ kỹ thuật Multimex</a> để được hỗ trợ.</p>
 			</div>
 		<?php endif; ?>
 	</div>

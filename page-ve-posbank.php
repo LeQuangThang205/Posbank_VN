@@ -181,9 +181,9 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 		</div>
 
 		<div class="pbvn-cap-grid" style="margin-top:28px;">
-			<div class="pbvn-media-card"><img src="<?php echo esc_url( posbank_vn_vn_asset( 'img/vn-activity-1.jpg' ) ); ?>" alt="Hoạt động triển khai POSBANK tại Việt Nam" loading="lazy"/></div>
-			<div class="pbvn-media-card"><img src="<?php echo esc_url( posbank_vn_vn_asset( 'img/vn-activity-2.jpg' ) ); ?>" alt="Giải pháp thiết bị POSBANK cho doanh nghiệp Việt Nam" loading="lazy"/></div>
-			<div class="pbvn-media-card"><img src="<?php echo esc_url( posbank_vn_vn_asset( 'img/vn-activity-3.jpg' ) ); ?>" alt="Đội ngũ kỹ thuật và phân phối Multimex Việt Nam" loading="lazy"/></div>
+			<div class="pbvn-media-card"><img src="<?php echo esc_url( posbank_vn_asset( 'assets/image/etc/etc-comp-phil-list01.jpg' ) ); ?>" alt="Chất lượng &amp; độ tin cậy POSBANK" loading="lazy"/></div>
+			<div class="pbvn-media-card"><img src="<?php echo esc_url( posbank_vn_asset( 'assets/image/etc/etc-comp-phil-list02.jpg' ) ); ?>" alt="Đổi mới công nghệ POSBANK" loading="lazy"/></div>
+			<div class="pbvn-media-card"><img src="<?php echo esc_url( posbank_vn_asset( 'assets/image/etc/etc-comp-phil-list03.jpg' ) ); ?>" alt="Đồng hành cùng khách hàng POSBANK" loading="lazy"/></div>
 		</div>
 	</div>
 </section>

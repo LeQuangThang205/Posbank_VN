@@ -17,7 +17,7 @@ $pbvn_type_labels = array(
 	'posbank_product'    => 'Sản phẩm',
 	'posbank_news'       => 'Tin tức',
 	'posbank_case_study' => 'Dự án',
-	'posbank_faq'        => 'FAQ',
+	'posbank_faq'        => 'Câu hỏi thường gặp',
 	'posbank_download'   => 'Tài liệu tải về',
 	'page'               => 'Trang thông tin',
 	'post'               => 'Bài viết',
@@ -26,7 +26,7 @@ $pbvn_type_labels = array(
 posbank_vn_head(
 	array(
 		'title'       => $pbvn_query ? 'Tìm kiếm: ' . $pbvn_query : 'Tìm kiếm',
-		'description' => 'Tìm kiếm sản phẩm, mã model, tin tức, dự án, FAQ và tài liệu tải về trên POSBANK Việt Nam.',
+		'description' => 'Tìm kiếm sản phẩm, mã máy, tin tức, dự án, câu hỏi thường gặp và tài liệu tải về trên POSBANK Việt Nam.',
 		'body_class'  => 'pbvn-search',
 	)
 );
@@ -38,14 +38,14 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 		<span class="pbvn-eyebrow">POSBANK Việt Nam · Tìm kiếm</span>
 		<h1><?php echo $pbvn_query ? 'Kết quả cho: “' . esc_html( $pbvn_query ) . '”' : 'Tìm kiếm sản phẩm &amp; thông tin'; ?></h1>
 		<form class="pbvn-search-bar" role="search" method="get" action="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">
-			<input type="search" name="s" value="<?php echo esc_attr( $pbvn_query ); ?>" placeholder="Nhập tên sản phẩm, mã model, tin tức, FAQ, tài liệu..." aria-label="Từ khóa tìm kiếm"/>
+			<input type="search" name="s" value="<?php echo esc_attr( $pbvn_query ); ?>" placeholder="Nhập tên sản phẩm, mã máy, tin tức, câu hỏi thường gặp, tài liệu..." aria-label="Từ khóa tìm kiếm"/>
 			<button type="submit" class="pbvn-btn pbvn-btn-primary">Tìm kiếm</button>
 		</form>
 	</div>
 </section>
 
 <div class="pbvn-container">
-	<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+	<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 		<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 		<span class="sep">/</span>
 		<span>Tìm kiếm</span>
@@ -81,7 +81,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 						}
 					} elseif ( 'posbank_faq' === $pbvn_type ) {
 						$pbvn_item_url = home_url( '/faq/' );
-						$pbvn_cta      = 'Xem tại FAQ →';
+						$pbvn_cta      = 'Xem câu hỏi thường gặp →';
 					}
 					?>
 					<article class="pbvn-news-card">
@@ -114,7 +114,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 		<?php posbank_vn_pagination(); ?>
 	<?php else : ?>
 		<div class="pbvn-prose" style="padding:36px 0 64px;">
-			<p>Không tìm thấy nội dung phù hợp với từ khóa của bạn. Bạn có thể xem toàn bộ <a href="<?php echo esc_url( home_url( '/san-pham/' ) ); ?>">danh mục sản phẩm POSBANK</a>, <a href="<?php echo esc_url( home_url( '/ho-tro/' ) ); ?>">trang hỗ trợ &amp; FAQ</a> hoặc <a href="<?php echo esc_url( posbank_vn_quote_url() ); ?>">liên hệ Multimex</a> để được tư vấn trực tiếp.</p>
+			<p>Không tìm thấy nội dung phù hợp với từ khóa của bạn. Bạn có thể xem toàn bộ <a href="<?php echo esc_url( home_url( '/san-pham/' ) ); ?>">danh mục sản phẩm POSBANK</a>, <a href="<?php echo esc_url( home_url( '/ho-tro/' ) ); ?>">trang hỗ trợ khách hàng</a> hoặc <a href="<?php echo esc_url( posbank_vn_quote_url() ); ?>">liên hệ Multimex</a> để được tư vấn trực tiếp.</p>
 		</div>
 	<?php endif; ?>
 </div>

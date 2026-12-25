@@ -140,32 +140,11 @@ function posbank_vn_render_event_popup() {
 }
 
 /**
- * Render cụm nút liên hệ nổi (Hotline, Zalo OA nếu có, Báo giá nhanh).
+ * Giữ hàm rỗng tương thích ngược — đã gỡ cụm nút nổi .pbvn-fab góc phải dưới
+ * theo đúng thiết kế tối giản 1:1 của posbank.com (đưa liên hệ gọn vào Topbar & Footer).
  */
 function posbank_vn_render_floating_actions() {
-	$c = posbank_vn_contact_info();
-	?>
-	<div class="pbvn-fab" aria-label="Liên hệ nhanh">
-		<?php if ( ! empty( $c['hotline'] ) ) : ?>
-			<a class="pbvn-fab-btn is-hotline" href="tel:<?php echo esc_attr( $c['hotline_tel'] ); ?>" title="Gọi Hotline <?php echo esc_attr( $c['hotline'] ); ?>" aria-label="Gọi Hotline <?php echo esc_attr( $c['hotline'] ); ?>">
-				<i class="el-icon-phone-outline" aria-hidden="true"></i>
-				<span class="pbvn-fab-label"><?php echo esc_html( $c['hotline'] ); ?></span>
-			</a>
-		<?php endif; ?>
-
-		<?php if ( ! empty( $c['zalo'] ) ) : ?>
-			<a class="pbvn-fab-btn is-zalo" href="<?php echo esc_url( $c['zalo'] ); ?>" target="_blank" rel="noopener noreferrer" title="Chat Zalo" aria-label="Chat Zalo">
-				<span class="pbvn-fab-zalo-badge" aria-hidden="true">Zalo</span>
-				<span class="pbvn-fab-label">Chat Zalo</span>
-			</a>
-		<?php endif; ?>
-
-		<a class="pbvn-fab-btn is-quote" href="<?php echo esc_url( posbank_vn_quote_url() ); ?>" title="Báo giá nhanh" aria-label="Báo giá nhanh">
-			<i class="el-icon-document" aria-hidden="true"></i>
-			<span class="pbvn-fab-label">Báo giá</span>
-		</a>
-	</div>
-	<?php
+	return;
 }
 
 /**
@@ -179,7 +158,7 @@ function posbank_vn_render_search_overlay() {
 		<div class="pbvn-search-overlay__panel">
 			<button type="button" class="pbvn-search-overlay__close" data-pbvn-search-close aria-label="Đóng tìm kiếm">&times;</button>
 			<form class="pbvn-search-overlay__form" role="search" method="get" action="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">
-				<input type="search" id="pbvn-global-search-input" name="s" value="<?php echo esc_attr( $query ); ?>" placeholder="Tìm sản phẩm, mã model (VD: FORGED 1560), tin tức, FAQ, tài liệu..." aria-label="Từ khoá tìm kiếm"/>
+				<input type="search" id="pbvn-global-search-input" name="s" value="<?php echo esc_attr( $query ); ?>" placeholder="Tìm sản phẩm, mã máy (VD: FORGED 1560), tin tức, câu hỏi thường gặp, tài liệu..." aria-label="Từ khoá tìm kiếm"/>
 				<button type="submit" class="pbvn-btn pbvn-btn-primary">Tìm kiếm</button>
 			</form>
 		</div>
@@ -338,8 +317,8 @@ function posbank_vn_site_header( $args = array() ) {
 					</ul>
 				</li>
 				<li><a href="<?php echo esc_url( $iot_url ); ?>" class="txt_iot">Giải pháp IoT</a></li>
-				<li><a href="<?php echo esc_url( $oem_url ); ?>" class="txt_iot">OEM · ODM</a></li>
-				<li><a href="<?php echo esc_url( $mdm_url ); ?>" class="txt_iot">MDM</a></li>
+				<li><a href="<?php echo esc_url( $oem_url ); ?>" class="txt_iot">Sản xuất theo yêu cầu</a></li>
+				<li><a href="<?php echo esc_url( $mdm_url ); ?>" class="txt_iot">Quản lý thiết bị</a></li>
 				<li class="product_menu">
 					<a href="<?php echo esc_url( $about_url ); ?>">Giới thiệu</a>
 					<ul class="product_dept">
@@ -354,7 +333,7 @@ function posbank_vn_site_header( $args = array() ) {
 					<ul class="product_dept">
 						<li><a href="<?php echo esc_url( home_url( '/trung-tam-tai-ve/' ) ); ?>">Trung tâm tải về</a></li>
 						<li><a href="<?php echo esc_url( home_url( '/ho-tro-ky-thuat/' ) ); ?>">Hỗ trợ kỹ thuật</a></li>
-						<li><a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">FAQ</a></li>
+						<li><a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">Câu hỏi thường gặp</a></li>
 					</ul>
 				</li>
 				<li class="product_menu">
@@ -394,8 +373,8 @@ function posbank_vn_site_header( $args = array() ) {
 				<ul class="mob-gnb-list">
 					<li><a href="javascript:void(0)" data-id="sb01"><div class="txt txt_iot">Sản phẩm</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
 					<li><a href="<?php echo esc_url( $iot_url ); ?>"><div class="txt txt_iot">Giải pháp IoT</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
-					<li><a href="<?php echo esc_url( $oem_url ); ?>"><div class="txt txt_iot">OEM · ODM</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
-					<li><a href="<?php echo esc_url( $mdm_url ); ?>"><div class="txt txt_iot">MDM</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
+					<li><a href="<?php echo esc_url( $oem_url ); ?>"><div class="txt txt_iot">Sản xuất theo yêu cầu</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
+					<li><a href="<?php echo esc_url( $mdm_url ); ?>"><div class="txt txt_iot">Quản lý thiết bị</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
 					<li><a href="javascript:void(0)" data-id="sb02"><div class="txt">Giới thiệu</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
 					<li><a href="javascript:void(0)" data-id="sb05"><div class="txt">Hỗ trợ</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
 					<li><a href="javascript:void(0)" data-id="sb07"><div class="txt">Tin tức &amp; Dự án</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
@@ -440,7 +419,7 @@ function posbank_vn_site_header( $args = array() ) {
 				<ul id="sb05" class="mob-sb-txt-list">
 					<li><a href="<?php echo esc_url( home_url( '/trung-tam-tai-ve/' ) ); ?>">Trung tâm tải về</a></li>
 					<li><a href="<?php echo esc_url( home_url( '/ho-tro-ky-thuat/' ) ); ?>">Hỗ trợ kỹ thuật</a></li>
-					<li><a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">FAQ</a></li>
+					<li><a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">Câu hỏi thường gặp</a></li>
 				</ul>
 				<ul id="sb07" class="mob-sb-txt-list">
 					<li><a href="<?php echo esc_url( $news_url ); ?>">Tin tức &amp; Sự kiện</a></li>
@@ -493,15 +472,15 @@ function posbank_vn_footer_markup() {
 				</li>
 				<li>
 					<div class="tit_blue">Giải pháp IoT</div>
-					<ul><li><a href="<?php echo esc_url( $iot_url ); ?>">Embedded IoT</a></li></ul>
+					<ul><li><a href="<?php echo esc_url( $iot_url ); ?>">Hệ thống nhúng IoT</a></li></ul>
 				</li>
 				<li>
-					<div class="tit_blue">OEM · ODM</div>
-					<ul><li><a href="<?php echo esc_url( $oem_url ); ?>">OEM · ODM</a></li></ul>
+					<div class="tit_blue">Sản xuất theo yêu cầu</div>
+					<ul><li><a href="<?php echo esc_url( $oem_url ); ?>">Thiết kế &amp; Gia công dự án</a></li></ul>
 				</li>
 				<li>
-					<div class="tit_blue">MDM</div>
-					<ul><li><a href="<?php echo esc_url( $mdm_url ); ?>">MDM</a></li></ul>
+					<div class="tit_blue">Quản lý thiết bị</div>
+					<ul><li><a href="<?php echo esc_url( $mdm_url ); ?>">Quản trị thiết bị từ xa</a></li></ul>
 				</li>
 				<li>
 					<div class="tit_blue">Giới thiệu</div>
@@ -517,7 +496,7 @@ function posbank_vn_footer_markup() {
 					<ul>
 						<li><a href="<?php echo esc_url( home_url( '/trung-tam-tai-ve/' ) ); ?>">Trung tâm tải về</a></li>
 						<li><a href="<?php echo esc_url( home_url( '/ho-tro-ky-thuat/' ) ); ?>">Hỗ trợ kỹ thuật</a></li>
-						<li><a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">FAQ</a></li>
+						<li><a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">Câu hỏi thường gặp</a></li>
 					</ul>
 				</li>
 				<li>
@@ -567,25 +546,25 @@ function posbank_vn_footer_markup() {
 					<div class="bottom-bx">
 						<div class="txt pbvn-footer-contact">
 							<strong><?php echo esc_html( $c['distributor'] ); ?></strong><br/>
-							Nhà phân phối POSBANK tại Việt Nam<br/>
+							<a href="<?php echo esc_url( $c['distributor_url'] ); ?>" target="_blank" rel="noopener noreferrer">Nhà phân phối chính thức của POSBANK tại Việt Nam</a><br/>
 							Trụ sở Hà Nội: <?php echo esc_html( $c['address_hn'] ); ?><br/>
-							Chi nhánh TP. Hồ Chí Minh: <?php echo esc_html( $c['address_hcm'] ); ?><br/>
 							Chi nhánh Đà Nẵng: <?php echo esc_html( $c['address_dn'] ); ?><br/>
+							Chi nhánh TP. Hồ Chí Minh: <?php echo esc_html( $c['address_hcm'] ); ?><br/>
 							Hotline: <a href="tel:<?php echo esc_attr( $c['hotline_tel'] ); ?>"><?php echo esc_html( $c['hotline'] ); ?></a> · Tel: (HN) <?php echo esc_html( $c['phone_hn'] ); ?> / (HCM) <?php echo esc_html( $c['phone_hcm'] ); ?><br/>
-							Email: <a href="mailto:<?php echo esc_attr( $c['email'] ); ?>"><?php echo esc_html( $c['email'] ); ?></a> · Website: <a href="<?php echo esc_url( $c['website'] ); ?>" target="_blank" rel="noopener">multimex.com.vn</a> · MST: <?php echo esc_html( $c['tax'] ); ?>
+							Email: <a href="mailto:<?php echo esc_attr( $c['email'] ); ?>"><?php echo esc_html( $c['email'] ); ?></a> · Website: <a href="<?php echo esc_url( $c['website'] ); ?>" target="_blank" rel="noopener noreferrer">multimex.com.vn</a> · MST: <?php echo esc_html( $c['tax'] ); ?>
 						</div>
 					</div>
 				</div>
 				<div class="right-bx">
 					<div class="ico-link-wrap">
 						<ul class="ft-sns-list">
-							<li><a href="<?php echo esc_url( $c['facebook'] ); ?>" target="_blank" rel="noopener" aria-label="Facebook Multimex"><img src="<?php echo esc_url( $asset . 'assets/image/ico/ico-ft-sns-list05.png' ); ?>" alt="Facebook"/></a></li>
-							<li><a href="<?php echo esc_url( $c['website'] ); ?>" target="_blank" rel="noopener" aria-label="Website Multimex"><img src="<?php echo esc_url( $asset . 'assets/image/ico/ico-ft-sns-list06.png' ); ?>" alt="Website"/></a></li>
-							<li><a href="mailto:<?php echo esc_attr( $c['email'] ); ?>" aria-label="Email Multimex"><img src="<?php echo esc_url( $asset . 'assets/image/ico/ico-ft-sns-list07.png' ); ?>" alt="Email"/></a></li>
-							<li><a href="tel:<?php echo esc_attr( $c['hotline_tel'] ); ?>" aria-label="Hotline"><img src="<?php echo esc_url( $asset . 'assets/image/ico/ico-ft-sns-list08.png' ); ?>" alt="Hotline"/></a></li>
+							<li><a href="<?php echo esc_url( $c['facebook'] ); ?>" target="_blank" rel="noopener" aria-label="Trang Facebook Multimex"><img src="<?php echo esc_url( $asset . 'assets/image/ico/ico-ft-sns-list05.png' ); ?>" alt="Trang Facebook"/></a></li>
+							<li><a href="<?php echo esc_url( $c['website'] ); ?>" target="_blank" rel="noopener" aria-label="Trang chủ Multimex"><img src="<?php echo esc_url( $asset . 'assets/image/ico/ico-ft-sns-list06.png' ); ?>" alt="Trang chủ Multimex"/></a></li>
+							<li><a href="mailto:<?php echo esc_attr( $c['email'] ); ?>" aria-label="Email liên hệ"><img src="<?php echo esc_url( $asset . 'assets/image/ico/ico-ft-sns-list07.png' ); ?>" alt="Email liên hệ"/></a></li>
+							<li><a href="tel:<?php echo esc_attr( $c['hotline_tel'] ); ?>" aria-label="Đường dây nóng"><img src="<?php echo esc_url( $asset . 'assets/image/ico/ico-ft-sns-list08.png' ); ?>" alt="Đường dây nóng"/></a></li>
 						</ul>
 					</div>
-					<div class="txt">Copyright © <?php echo esc_html( date_i18n( 'Y' ) ); ?> POSBANK Việt Nam – Vận hành bởi Multimex. Bản quyền thương hiệu &amp; hình ảnh thuộc POSBANK Co., Ltd.</div>
+					<div class="txt">Bản quyền © <?php echo esc_html( date_i18n( 'Y' ) ); ?> POSBANK Việt Nam – Vận hành bởi Multimex Việt Nam. Thương hiệu &amp; hình ảnh sản phẩm thuộc Tập đoàn POSBANK.</div>
 				</div>
 			</div>
 		</div>
@@ -625,7 +604,6 @@ function posbank_vn_site_footer() {
 	<?php posbank_vn_footer_markup(); ?>
 </div><!-- /.wrapper -->
 
-<?php posbank_vn_render_floating_actions(); ?>
 <script src="<?php echo esc_url( $asset . 'js/ui.js' ); ?>"></script>
 <script src="<?php echo esc_url( $asset . 'js/common.js' ); ?>"></script>
 <script src="<?php echo esc_url( $asset . 'js/posbank-vn.js' ); ?>"></script>

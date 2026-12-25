@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 posbank_vn_head(
 	array(
 		'title'       => 'Hỗ trợ khách hàng tại Việt Nam',
-		'description' => 'Điều hướng Trung tâm tải về, Hỗ trợ kỹ thuật & Bảo hành và Câu hỏi thường gặp (FAQ) cho thiết bị POSBANK tại Việt Nam – vận hành bởi Multimex.',
+		'description' => 'Điều hướng Trung tâm tải về, Hỗ trợ kỹ thuật & Bảo hành và Câu hỏi thường gặp cho thiết bị POSBANK tại Việt Nam – vận hành bởi Multimex.',
 		'body_class'  => 'pbvn-support',
 	)
 );
@@ -24,12 +24,12 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 	<div class="pbvn-container">
 		<span class="pbvn-eyebrow">POSBANK Việt Nam · Hỗ trợ</span>
 		<h1>Hỗ trợ khách hàng tại Việt Nam</h1>
-		<p>Multimex Việt Nam cung cấp đầy đủ tài liệu kỹ thuật, driver chính hãng, dịch vụ bảo hành trực tiếp và kho giải đáp nhanh cho toàn bộ thiết bị POSBANK.</p>
+		<p>Multimex Việt Nam cung cấp đầy đủ tài liệu kỹ thuật, trình điều khiển chính hãng, dịch vụ bảo hành trực tiếp và kho giải đáp nhanh cho toàn bộ thiết bị POSBANK.</p>
 	</div>
 </section>
 
 <div class="pbvn-container">
-	<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+	<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 		<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 		<span class="sep">/</span>
 		<span>Hỗ trợ</span>
@@ -48,22 +48,22 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 			<article class="pbvn-cap-card pbvn-hub-card">
 				<div class="pbvn-cap-icon"><i class="el-icon-download" aria-hidden="true"></i></div>
 				<h3>Trung tâm tải về</h3>
-				<p>Lọc theo 3 cấp (Loại tài liệu → Danh mục → Model) để tải Catalogue, Datasheet, Firmware, Driver và hướng dẫn lắp đặt mới nhất.</p>
+				<p>Lọc theo 3 cấp (Loại tài liệu → Danh mục → Dòng máy) để tải ấn phẩm giới thiệu, thông số kỹ thuật, trình điều khiển, phần mềm và hướng dẫn lắp đặt mới nhất.</p>
 				<a class="pbvn-btn pbvn-btn-primary pbvn-btn-sm pbvn-hub-cta" href="<?php echo esc_url( home_url( '/trung-tam-tai-ve/' ) ); ?>">Mở Trung tâm tải về →</a>
 			</article>
 
 			<article class="pbvn-cap-card pbvn-hub-card">
 				<div class="pbvn-cap-icon"><i class="el-icon-service" aria-hidden="true"></i></div>
 				<h3>Hỗ trợ kỹ thuật &amp; Bảo hành</h3>
-				<p>Xem quy trình tiếp nhận &amp; bảo hành 4 bước, hotline/email kỹ thuật và địa chỉ 3 trung tâm Hà Nội, Đà Nẵng, TP. Hồ Chí Minh.</p>
+				<p>Xem quy trình tiếp nhận &amp; bảo hành 4 bước, đường dây nóng/email kỹ thuật và địa chỉ 3 trung tâm Hà Nội, Đà Nẵng, TP. Hồ Chí Minh.</p>
 				<a class="pbvn-btn pbvn-btn-primary pbvn-btn-sm pbvn-hub-cta" href="<?php echo esc_url( home_url( '/ho-tro-ky-thuat/' ) ); ?>">Xem quy trình bảo hành →</a>
 			</article>
 
 			<article class="pbvn-cap-card pbvn-hub-card">
 				<div class="pbvn-cap-icon"><i class="el-icon-question" aria-hidden="true"></i></div>
-				<h3>Câu hỏi thường gặp (FAQ)</h3>
-				<p>Tra cứu Top 10 câu hỏi phổ biến và toàn bộ thắc mắc theo từng chủ đề về phần cứng, cảm ứng, nguồn, driver và bảo hành Multimex.</p>
-				<a class="pbvn-btn pbvn-btn-primary pbvn-btn-sm pbvn-hub-cta" href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">Xem câu hỏi FAQ →</a>
+				<h3>Câu hỏi thường gặp</h3>
+				<p>Tra cứu 10 câu hỏi phổ biến nhất và toàn bộ thắc mắc theo từng chủ đề về phần cứng, cảm ứng, nguồn điện, trình điều khiển và bảo hành Multimex.</p>
+				<a class="pbvn-btn pbvn-btn-primary pbvn-btn-sm pbvn-hub-cta" href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">Xem câu hỏi thường gặp →</a>
 			</article>
 		</div>
 	</div>

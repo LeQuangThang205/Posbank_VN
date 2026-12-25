@@ -32,6 +32,9 @@
       spaceBetween: 0,
       loop: true,
       speed: 500,
+      simulateTouch: true,
+      allowTouchMove: true,
+      grabCursor: true,
       preloadImages: false,
       watchSlidesProgress: true,
       observer: true,
@@ -214,21 +217,52 @@
     });
   })();
 
-  /* ---------- Slider sản phẩm ---------- */
+  /* ---------- Slider sản phẩm (hỗ trợ kéo chuột & vuốt chạm mượt mà) ---------- */
   if (document.querySelector('#product-slide')) {
     new Swiper('#product-slide', {
-      slidesPerView: '1',
+      slidesPerView: 1,
       spaceBetween: 0,
+      loop: true,
+      speed: 500,
+      simulateTouch: true,
+      allowTouchMove: true,
+      grabCursor: true,
       pagination: {
         el: '#product-slide .swiper-pagination',
         clickable: true,
       },
       navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
+        nextEl: '#product-slide .swiper-button-next',
+        prevEl: '#product-slide .swiper-button-prev',
       },
     });
   }
+
+  /* ---------- Kéo chuột ngang cho khối Tin tức trên màn hình nhỏ ---------- */
+  (function () {
+    const track = document.querySelector('.main-newsroom-wrap .news-list-wrap > ul');
+    if (!track) return;
+    let isDown = false;
+    let startX = 0;
+    let scrollLeft = 0;
+    track.addEventListener('mousedown', (e) => {
+      if (track.scrollWidth <= track.clientWidth) return;
+      isDown = true;
+      startX = e.pageX - track.offsetLeft;
+      scrollLeft = track.scrollLeft;
+      track.classList.add('is-dragging');
+    });
+    window.addEventListener('mouseup', () => {
+      isDown = false;
+      track.classList.remove('is-dragging');
+    });
+    track.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - track.offsetLeft;
+      track.scrollLeft = scrollLeft - (x - startX);
+    });
+  })();
 
   /* ---------- 3. Sticky header khi cuộn ---------- */
   if (!$('.pos-tabs-menu').length) {
@@ -274,11 +308,12 @@
     if (window.innerWidth >= 1200) {
       if (!isFullpageActive) {
         new fullpage('#fullpage', {
+          licenseKey: 'gplv3-license',
           verticalCentered: false,
           scrollBar: true,
           scrollingSpeed: 100,
           easingcss3: 'ease-in-out',
-          anchors: ['main', 'products', 'solutions', 'company', 'news', 'footer'],
+          anchors: ['main', 'products', 'company', 'news', 'footer'],
           afterLoad: function (origin, destination) {
             if (destination.anchor === 'footer') {
               $('#nav-menu li').removeClass('active');

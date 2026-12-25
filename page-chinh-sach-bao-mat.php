@@ -31,7 +31,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 </section>
 
 <div class="pbvn-container">
-	<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+	<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 		<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 		<span class="sep">/</span>
 		<span>Chính sách bảo mật</span>
@@ -42,8 +42,8 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 
 		<h2>1. Thông tin chúng tôi thu thập</h2>
 		<ul>
-			<li><strong>Thông tin liên hệ nghiệp vụ:</strong> Họ tên, công ty/đơn vị, số điện thoại, email, tỉnh/thành phố, địa chỉ, sản phẩm/model quan tâm và nội dung yêu cầu khi khách hàng điền Form Tư vấn / Báo giá hoặc Form Hỗ trợ kỹ thuật.</li>
-			<li><strong>Thông tin thiết bị &amp; tệp đính kèm:</strong> Mã model, số Serial (S/N), ảnh chụp hoặc log lỗi mà khách hàng chủ động gửi để phục vụ chẩn đoán kỹ thuật và bảo hành.</li>
+			<li><strong>Thông tin liên hệ nghiệp vụ:</strong> Họ tên, công ty/đơn vị, số điện thoại, email, tỉnh/thành phố, địa chỉ, sản phẩm/mã máy quan tâm và nội dung yêu cầu khi khách hàng điền Biểu mẫu Tư vấn / Báo giá hoặc Biểu mẫu Hỗ trợ kỹ thuật.</li>
+			<li><strong>Thông tin thiết bị &amp; tệp đính kèm:</strong> Mã máy, số sê-ri (S/N), ảnh chụp hoặc nhật ký lỗi mà khách hàng chủ động gửi để phục vụ chẩn đoán kỹ thuật và bảo hành.</li>
 			<li><strong>Dữ liệu kỹ thuật truy cập:</strong> Loại trình duyệt, địa chỉ IP (phục vụ chống spam &amp; bảo mật), thời gian truy cập và dữ liệu thống kê lưu lượng truy cập website.</li>
 		</ul>
 
@@ -63,7 +63,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 		<p>Theo quy định pháp luật Việt Nam về bảo vệ dữ liệu cá nhân, quý khách có quyền yêu cầu truy cập, chỉnh sửa, cập nhật hoặc xóa thông tin cá nhân đã gửi cho chúng tôi, cũng như hủy đăng ký nhận bản tin bất kỳ lúc nào thông qua kênh liên hệ ở mục 6.</p>
 
 		<h2>5. Quyền sở hữu trí tuệ</h2>
-		<p>Tên thương hiệu, logo <strong>POSBANK</strong>, thiết kế sản phẩm, hình ảnh kỹ thuật và tài liệu datasheet gốc thuộc quyền sở hữu của <strong>POSBANK Co., Ltd.</strong>. Nội dung biên tập tiếng Việt, tài liệu triển khai và nhận diện dịch vụ tại Việt Nam thuộc quyền quản lý của <strong><?php echo esc_html( $pbvn_c['short'] ); ?></strong>. Nghiêm cấm sao chép, chỉnh sửa hoặc khai thác thương mại trái phép khi chưa có chấp thuận bằng văn bản.</p>
+		<p>Tên thương hiệu, biểu trưng <strong>POSBANK</strong>, thiết kế sản phẩm, hình ảnh kỹ thuật và tài liệu thông số kỹ thuật gốc thuộc quyền sở hữu của <strong>Tập đoàn POSBANK</strong>. Nội dung biên tập tiếng Việt, tài liệu triển khai và nhận diện dịch vụ tại Việt Nam thuộc quyền quản lý của <strong><?php echo esc_html( $pbvn_c['short'] ); ?></strong>. Nghiêm cấm sao chép, chỉnh sửa hoặc khai thác thương mại trái phép khi chưa có chấp thuận bằng văn bản.</p>
 
 		<h2>6. Thông tin đơn vị chịu trách nhiệm &amp; Liên hệ</h2>
 		<ul>

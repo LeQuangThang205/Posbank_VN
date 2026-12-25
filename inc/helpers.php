@@ -60,7 +60,7 @@ function posbank_vn_default_settings() {
 			'title'         => 'POSBANK',
 			'subtitle'      => 'Công ty sản xuất POS & Kiosk toàn cầu',
 			'cta_text'      => 'Xem thêm +',
-			'cta_url'       => home_url( '/danh-muc-san-pham/all-in-one-pos/' ),
+			'cta_url'       => home_url( '/danh-muc-san-pham/pos/' ),
 		),
 		array(
 			'enabled'       => 1,
@@ -76,7 +76,7 @@ function posbank_vn_default_settings() {
 			'desktop_image' => '',
 			'mobile_image'  => '',
 			'title'         => 'KDS',
-			'subtitle'      => 'Hệ thống Kitchen Display siêu bền bỉ',
+			'subtitle'      => 'Hệ thống màn hình hiển thị bếp siêu bền bỉ',
 			'cta_text'      => 'Xem thêm +',
 			'cta_url'       => home_url( '/danh-muc-san-pham/kds/' ),
 		),
@@ -121,23 +121,24 @@ function posbank_vn_default_settings() {
 
 	return array(
 		// Tab 1: Thông tin Multimex & Liên hệ.
-		'company_name'     => 'Công ty TNHH Thương mại và Dịch vụ Tổng hợp Multimex Việt Nam',
-		'short_name'       => 'Multimex Việt Nam',
-		'tax_code'         => '0107267493',
-		'address_hn'       => 'Số 24, ngách 1/34 Phan Đình Giót, Phường Phương Liệt, TP. Hà Nội',
-		'map_hn'           => '',
-		'address_dn'       => 'Số 201 Chu Huy Mân, Phường Sơn Trà, TP. Đà Nẵng',
-		'map_dn'           => '',
-		'address_hcm'      => 'Số 183/84 Nguyễn Văn Khối, Phường Thông Tây Hội, TP. Hồ Chí Minh',
-		'map_hcm'          => '',
-		'phone_hn'         => '0243.9949.888',
-		'phone_hcm'        => '0283.8826.668',
-		'hotline'          => '094 145 8866',
-		'email_sales'      => 'sale@multimex.com.vn',
-		'email_support'    => 'sale@multimex.com.vn',
-		'website'          => 'https://multimex.com.vn/',
-		'facebook_url'     => 'https://www.facebook.com/masomavachmultimexvn/',
-		'zalo_url'         => '',
+		'company_name'          => 'Công Ty TNHH Thương Mại Và Dịch Vụ Tổng Hợp Multimex Việt Nam',
+		'short_name'            => 'Multimex Việt Nam',
+		'tax_code'              => '0107267493',
+		'address_hn'            => 'Lô 18 Khu Đô Thị Định Công, Quận Hoàng Mai, Tp. Hà Nội',
+		'map_hn'                => '',
+		'address_dn'            => 'Số 276/5 đường Hải Phòng, Quận Thanh Khê, Tp. Đà Nẵng',
+		'map_dn'                => '',
+		'address_hcm'           => 'Số 159/43/12 Bạch Đằng, Phường 2, Quận Tân Bình, Tp. Hồ Chí Minh',
+		'map_hcm'               => '',
+		'phone_hn'              => '0243.9949.888',
+		'phone_hcm'             => '0283.8826.668',
+		'hotline'               => '094 145 8866',
+		'email_sales'           => 'sale@multimex.com.vn',
+		'email_support'         => 'sale@multimex.com.vn',
+		'website'               => 'https://multimex.com.vn/',
+		'distributor_article'   => 'https://multimex.com.vn/multimex-viet-nam-tu-hao-la-nha-phan-phoi-chinh-thuc-cua-posbank',
+		'facebook_url'          => 'https://www.facebook.com/masomavachmultimexvn/',
+		'zalo_url'              => '',
 		// Tab 2: Trang chủ & Marketing.
 		'hero_slides'      => $hero_slides,
 		'stats'            => $stats,
@@ -248,10 +249,11 @@ function posbank_vn_contact_info() {
 		'phone_hn_tel'  => posbank_vn_format_tel( $s['phone_hn'] ),
 		'phone_hcm'     => $s['phone_hcm'],
 		'phone_hcm_tel' => posbank_vn_format_tel( $s['phone_hcm'] ),
-		'email'         => $s['email_sales'],
-		'email_support' => $email_support,
-		'website'       => $s['website'],
-		'facebook'      => $s['facebook_url'],
+		'email'           => $s['email_sales'],
+		'email_support'   => $email_support,
+		'website'         => $s['website'],
+		'distributor_url' => ! empty( $s['distributor_article'] ) ? $s['distributor_article'] : 'https://multimex.com.vn/multimex-viet-nam-tu-hao-la-nha-phan-phoi-chinh-thuc-cua-posbank',
+		'facebook'        => $s['facebook_url'],
 		'zalo'          => $s['zalo_url'],
 		'tax'           => $s['tax_code'],
 		'address_hn'    => $s['address_hn'],
@@ -266,24 +268,25 @@ function posbank_vn_contact_info() {
 }
 
 /**
- * Danh sách 11 nhóm danh mục sản phẩm chuẩn (slug => tên + icon mobile).
+ * Danh sách 12 nhóm danh mục sản phẩm chuẩn (slug => tên + icon mobile).
  * Dùng cho menu, bộ lọc và seed tự động khi chưa có term.
  *
  * @return array
  */
 function posbank_vn_product_categories() {
 	return array(
-		'all-in-one-pos'    => array( 'name' => 'All-in-One POS', 'icon' => 'ico-mob-hardware-list17.png' ),
-		'kiosk'             => array( 'name' => 'Kiosk', 'icon' => 'ico-mob-hardware-list18.png' ),
-		'panel-pc'          => array( 'name' => 'Panel PC', 'icon' => 'ico-mob-hardware-list15.png' ),
-		'kds'               => array( 'name' => 'KDS', 'icon' => 'ico-mob-hardware-list15.png' ),
-		'tablet'            => array( 'name' => 'Tablet', 'icon' => 'ico-mob-hardware-list15.png' ),
-		'table-ordering'    => array( 'name' => 'Table Ordering', 'icon' => 'ico-mob-hardware-list20.png' ),
-		'box-pc'            => array( 'name' => 'Box PC', 'icon' => 'ico-mob-hardware-list09.png' ),
-		'pos-monitor'       => array( 'name' => 'POS Monitor', 'icon' => 'ico-mob-hardware-list11.png' ),
-		'pos-printer'       => array( 'name' => 'POS Printer', 'icon' => 'ico-mob-hardware-list12.png' ),
-		'linerless-printer' => array( 'name' => 'Linerless Printer', 'icon' => 'ico-mob-hardware-list12.png' ),
-		'peripherals'       => array( 'name' => 'Peripherals', 'icon' => 'ico-mob-hardware-list13.png' ),
+		'pos'               => array( 'name' => 'Máy POS', 'icon' => 'ico-mob-hardware-list03.png' ),
+		'all-in-one-pos'    => array( 'name' => 'Máy POS tất cả trong một', 'icon' => 'ico-mob-hardware-list17.png' ),
+		'kiosk'             => array( 'name' => 'Kiosk tự phục vụ', 'icon' => 'ico-mob-hardware-list18.png' ),
+		'panel-pc'          => array( 'name' => 'Máy tính công nghiệp', 'icon' => 'ico-mob-hardware-list15.png' ),
+		'kds'               => array( 'name' => 'Màn hình hiển thị bếp', 'icon' => 'ico-mob-hardware-list15.png' ),
+		'tablet'            => array( 'name' => 'Máy tính bảng POS', 'icon' => 'ico-mob-hardware-list15.png' ),
+		'table-ordering'    => array( 'name' => 'Thiết bị gọi món tại bàn', 'icon' => 'ico-mob-hardware-list20.png' ),
+		'box-pc'            => array( 'name' => 'Máy tính nhúng mini', 'icon' => 'ico-mob-hardware-list09.png' ),
+		'pos-monitor'       => array( 'name' => 'Màn hình cảm ứng POS', 'icon' => 'ico-mob-hardware-list11.png' ),
+		'pos-printer'       => array( 'name' => 'Máy in hóa đơn', 'icon' => 'ico-mob-hardware-list12.png' ),
+		'linerless-printer' => array( 'name' => 'Máy in tem không đế', 'icon' => 'ico-mob-hardware-list12.png' ),
+		'peripherals'       => array( 'name' => 'Thiết bị ngoại vi & Phụ kiện', 'icon' => 'ico-mob-hardware-list13.png' ),
 	);
 }
 
@@ -294,11 +297,11 @@ function posbank_vn_product_categories() {
  */
 function posbank_vn_download_types() {
 	return array(
-		'catalogue'        => 'Catalogue',
-		'datasheet'        => 'Datasheet',
-		'firmware-drivers' => 'Firmware & Drivers',
-		'images'           => 'Images',
-		'manuals-guides'   => 'Manuals & Guides',
+		'catalogue'        => 'Ấn phẩm giới thiệu',
+		'datasheet'        => 'Tài liệu thông số kỹ thuật',
+		'firmware-drivers' => 'Trình điều khiển & Phần mềm',
+		'images'           => 'Hình ảnh sản phẩm',
+		'manuals-guides'   => 'Hướng dẫn sử dụng',
 	);
 }
 
@@ -312,7 +315,7 @@ function posbank_vn_faq_categories() {
 		'phan-cung-pos'     => 'Phần cứng POS',
 		'man-hinh-cam-ung'  => 'Màn hình & Cảm ứng',
 		'nguon-khoi-dong'   => 'Nguồn & Khởi động',
-		'driver-phan-mem'   => 'Driver & Phần mềm',
+		'driver-phan-mem'   => 'Trình điều khiển & Phần mềm',
 		'bao-hanh-multimex' => 'Bảo hành Multimex',
 	);
 }
@@ -324,11 +327,30 @@ function posbank_vn_faq_categories() {
  */
 function posbank_vn_case_industries() {
 	return array(
-		'fb-nha-hang' => 'F&B / Nhà hàng',
+		'fb-nha-hang' => 'Nhà hàng & Đồ uống',
 		'ban-le'      => 'Bán lẻ',
 		'sieu-thi'    => 'Siêu thị',
 		'khach-san'   => 'Khách sạn',
 	);
+}
+
+/**
+ * Việt hóa nhãn nổi bật sản phẩm (posbank_product_badge) khi hiển thị ra giao diện.
+ *
+ * @param string $label Tên hoặc slug của nhãn.
+ * @return string
+ */
+function posbank_vn_translate_badge_label( $label ) {
+	$raw  = trim( (string) $label );
+	$norm = strtoupper( $raw );
+	$map  = array(
+		'NEW'     => 'MỚI',
+		'BEST'    => 'BÁN CHẠY',
+		'OEM-ODM' => 'ĐẶT THEO YÊU CẦU',
+		'OEM·ODM' => 'ĐẶT THEO YÊU CẦU',
+		'HOT'     => 'NỔI BẬT',
+	);
+	return isset( $map[ $norm ] ) ? $map[ $norm ] : $raw;
 }
 
 /**
@@ -352,9 +374,6 @@ function posbank_vn_news_categories() {
  * @return string
  */
 function posbank_vn_product_cat_link( $slug ) {
-	if ( 'pos' === $slug ) {
-		$slug = 'all-in-one-pos';
-	}
 	$term = get_term_by( 'slug', $slug, 'posbank_product_cat' );
 	if ( $term && ! is_wp_error( $term ) ) {
 		$link = get_term_link( $term );
@@ -793,6 +812,12 @@ function posbank_vn_get_news_data( $post = null, $words = 28 ) {
 	}
 
 	$image = get_the_post_thumbnail_url( $id, 'large' );
+	if ( ! $image ) {
+		$default_img = trim( (string) get_post_meta( $id, '_pbvn_default_image', true ) );
+		if ( '' !== $default_img ) {
+			$image = ( 0 === strpos( $default_img, 'http' ) || 0 === strpos( $default_img, '/' ) ) ? $default_img : posbank_vn_asset( $default_img );
+		}
+	}
 
 	return array(
 		'id'       => $id,
@@ -937,9 +962,9 @@ function posbank_vn_interest_groups() {
 	foreach ( posbank_vn_product_categories() as $cat ) {
 		$groups[] = $cat['name'];
 	}
-	$groups[] = 'Giải pháp IoT';
-	$groups[] = 'OEM · ODM';
-	$groups[] = 'MDM (Quản lý thiết bị)';
+	$groups[] = 'Giải pháp hệ thống nhúng IoT';
+	$groups[] = 'Thiết kế & Sản xuất theo yêu cầu';
+	$groups[] = 'Quản lý thiết bị tập trung từ xa';
 	return $groups;
 }
 
@@ -1065,7 +1090,7 @@ function posbank_vn_render_product_card( $post_id ) {
 				<div class="pbvn-card-badges">
 					<?php foreach ( array_slice( $badges, 0, 2 ) as $badge ) : ?>
 						<?php $b_cls = 'is-' . sanitize_html_class( strtolower( $badge->slug ) ); ?>
-						<span class="pbvn-badge <?php echo esc_attr( $b_cls ); ?>"><?php echo esc_html( $badge->name ); ?></span>
+						<span class="pbvn-badge <?php echo esc_attr( $b_cls ); ?>"><?php echo esc_html( posbank_vn_translate_badge_label( $badge->name ) ); ?></span>
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>
@@ -1084,7 +1109,7 @@ function posbank_vn_render_product_card( $post_id ) {
 			<?php endif; ?>
 			<h3 class="pbvn-card-title"><a href="<?php echo esc_url( $p['link'] ); ?>"><?php echo esc_html( $p['title'] ); ?></a></h3>
 			<?php if ( ! empty( $p['model'] ) ) : ?>
-				<div class="pbvn-model-chip">Model: <?php echo esc_html( $p['model'] ); ?></div>
+				<div class="pbvn-model-chip">Mã máy: <?php echo esc_html( $p['model'] ); ?></div>
 			<?php endif; ?>
 			<?php if ( ! empty( $p['short_desc'] ) ) : ?>
 				<p class="pbvn-card-desc"><?php echo esc_html( $p['short_desc'] ); ?></p>
@@ -1120,7 +1145,7 @@ function posbank_vn_render_news_card( $post_id ) {
 			</div>
 			<h3><a href="<?php echo esc_url( $n['link'] ); ?>"><?php echo esc_html( $n['title'] ); ?></a></h3>
 			<p><?php echo esc_html( $n['excerpt'] ); ?></p>
-			<a class="pbvn-news-more" href="<?php echo esc_url( $n['link'] ); ?>">Đọc thêm →</a>
+			<a class="pbvn-news-more" href="<?php echo esc_url( $n['link'] ); ?>">Đọc thêm</a>
 		</div>
 	</article>
 	<?php

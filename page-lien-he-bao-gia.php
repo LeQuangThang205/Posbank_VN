@@ -58,7 +58,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 </section>
 
 <div class="pbvn-container">
-	<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+	<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 		<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 		<span class="sep">/</span>
 		<a href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>">Liên hệ</a>
@@ -141,7 +141,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 						</div>
 
 						<div class="pbvn-field-full">
-							<label for="pbvn_model">Model đang xem</label>
+							<label for="pbvn_model">Mã máy đang quan tâm</label>
 							<input type="text" id="pbvn_model" name="pbvn_model" class="pbvn-ff-model-input" maxlength="150" value="<?php echo esc_attr( $pbvn_prefill ); ?>" placeholder="VD: FORGED 1560, MAZIC K 2150..."/>
 						</div>
 
@@ -176,7 +176,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 				<div>
 					<h3>Hotline Kinh doanh</h3>
 					<p><a href="tel:<?php echo esc_attr( $pbvn_c['hotline_tel'] ); ?>"><strong><?php echo esc_html( $pbvn_c['hotline'] ); ?></strong></a></p>
-					<p>Tel HN: <?php echo esc_html( $pbvn_c['phone_hn'] ); ?><br/>Tel HCM: <?php echo esc_html( $pbvn_c['phone_hcm'] ); ?></p>
+					<p>Điện thoại HN: <?php echo esc_html( $pbvn_c['phone_hn'] ); ?><br/>Điện thoại HCM: <?php echo esc_html( $pbvn_c['phone_hcm'] ); ?></p>
 				</div>
 			</div>
 
@@ -184,9 +184,9 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 				<div class="icon"><i class="el-icon-message" aria-hidden="true"></i></div>
 				<div>
 					<h3>Email &amp; Zalo</h3>
-					<p>Email Sale: <a href="mailto:<?php echo esc_attr( $pbvn_c['email'] ); ?>"><?php echo esc_html( $pbvn_c['email'] ); ?></a></p>
+					<p>Email kinh doanh: <a href="mailto:<?php echo esc_attr( $pbvn_c['email'] ); ?>"><?php echo esc_html( $pbvn_c['email'] ); ?></a></p>
 					<?php if ( ! empty( $pbvn_c['zalo'] ) ) : ?>
-						<p><a href="<?php echo esc_url( $pbvn_c['zalo'] ); ?>" target="_blank" rel="noopener noreferrer">Chat Zalo tư vấn ngay ↗</a></p>
+						<p><a href="<?php echo esc_url( $pbvn_c['zalo'] ); ?>" target="_blank" rel="noopener noreferrer">Nhắn Zalo tư vấn ngay ↗</a></p>
 					<?php endif; ?>
 					<p>Giờ làm việc: Thứ 2 – Thứ 6 (8:00 – 17:30)</p>
 				</div>
@@ -196,8 +196,8 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 				<div class="icon"><i class="el-icon-s-tools" aria-hidden="true"></i></div>
 				<div>
 					<h3>Cần hỗ trợ kỹ thuật / bảo hành?</h3>
-					<p>Vui lòng gửi phiếu kỹ thuật kèm mã model, S/N và ảnh/log lỗi để được kỹ thuật viên xử lý nhanh hơn.</p>
-					<p style="margin-top:8px;"><a href="<?php echo esc_url( posbank_vn_tech_support_url() ); ?>">Chuyển sang Form Kỹ thuật →</a></p>
+					<p>Vui lòng gửi phiếu kỹ thuật kèm mã máy, số sê-ri (S/N) và ảnh chụp lỗi để được kỹ thuật viên xử lý nhanh hơn.</p>
+					<p style="margin-top:8px;"><a href="<?php echo esc_url( posbank_vn_tech_support_url() ); ?>">Chuyển sang Biểu mẫu Kỹ thuật →</a></p>
 				</div>
 			</div>
 		</aside>

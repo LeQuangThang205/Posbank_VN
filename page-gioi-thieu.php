@@ -29,12 +29,12 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 	<div class="pbvn-container">
 		<span class="pbvn-eyebrow">POSBANK Việt Nam · Giới thiệu</span>
 		<h1>Giới thiệu POSBANK &amp; Multimex Việt Nam</h1>
-		<p>Thương hiệu thiết bị POS, Kiosk và giải pháp phần cứng bán lẻ – F&amp;B toàn cầu từ Hàn Quốc, đồng hành cùng doanh nghiệp Việt Nam qua nhà phân phối chính thức Multimex.</p>
+		<p>Thương hiệu thiết bị POS, Kiosk và giải pháp phần cứng bán lẻ – nhà hàng toàn cầu từ Hàn Quốc, đồng hành cùng doanh nghiệp Việt Nam qua nhà phân phối chính thức Multimex.</p>
 	</div>
 </section>
 
 <div class="pbvn-container">
-	<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+	<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 		<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 		<span class="sep">/</span>
 		<span>Giới thiệu</span>
@@ -48,7 +48,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 		<div class="pbvn-prose">
 			<span class="pbvn-kicker">Tổng quan thương hiệu</span>
 			<h2 style="margin-top:0;">Đối tác phần cứng POS tin cậy trên toàn cầu</h2>
-			<p><strong>POSBANK</strong> (Hàn Quốc) là nhà sản xuất chuyên sâu thiết bị <strong>All-in-One POS</strong>, <strong>Kiosk tự phục vụ</strong>, <strong>Panel PC</strong>, <strong>KDS</strong>, <strong>Tablet</strong>, <strong>Table Ordering</strong>, <strong>Box PC</strong>, màn hình và máy in POS phục vụ ngành bán lẻ, F&amp;B, khách sạn và dịch vụ.</p>
+			<p><strong>POSBANK</strong> (Hàn Quốc) là nhà sản xuất chuyên sâu thiết bị <strong>máy POS cảm ứng</strong>, <strong>Kiosk tự phục vụ</strong>, <strong>máy tính công nghiệp</strong>, <strong>màn hình hiển thị bếp</strong>, <strong>máy tính bảng thu ngân</strong>, <strong>thiết bị gọi món tại bàn</strong>, <strong>máy tính nhúng mini</strong>, màn hình và máy in hóa đơn phục vụ ngành bán lẻ, ẩm thực, khách sạn và dịch vụ.</p>
 			<p>Tại thị trường Việt Nam, <strong><?php echo esc_html( $pbvn_c['distributor'] ); ?></strong> (<strong><?php echo esc_html( $pbvn_c['short'] ); ?></strong>, MST: <?php echo esc_html( $pbvn_c['tax'] ); ?>) là đơn vị phụ trách phân phối chính thức, tư vấn giải pháp, bảo hành và hỗ trợ kỹ thuật trên toàn quốc.</p>
 			<div class="pbvn-cta-actions" style="margin-top:22px;">
 				<a class="pbvn-btn pbvn-btn-primary" href="<?php echo esc_url( home_url( '/san-pham/' ) ); ?>">Xem danh mục sản phẩm</a>
@@ -56,7 +56,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 			</div>
 		</div>
 		<div class="pbvn-media-card">
-			<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/etc-provider-bg.jpg' ); ?>" alt="POSBANK Global Provider" loading="lazy"/>
+			<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/etc-provider-bg.jpg' ); ?>" alt="Tập đoàn giải pháp phần cứng POSBANK toàn cầu" loading="lazy"/>
 		</div>
 	</div>
 </section>
@@ -87,31 +87,75 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 <section class="pbvn-section">
 	<div class="pbvn-container">
 		<div class="pbvn-section-head">
-			<span class="pbvn-kicker">Hệ sinh thái công nghệ</span>
-			<h2>Từ phần cứng tiêu chuẩn đến giải pháp dự án</h2>
-			<p>POSBANK kết hợp năng lực R&amp;D nội bộ với tiêu chuẩn kiểm định quốc tế để phục vụ linh hoạt từng mô hình doanh nghiệp.</p>
+			<span class="pbvn-kicker">Triết lý &amp; Tầm nhìn POSBANK</span>
+			<h2>Giá trị cốt lõi từ nhà sản xuất toàn cầu</h2>
+			<p>POSBANK phát triển dựa trên nền tảng nghiên cứu phần cứng chuyên sâu, quy trình kiểm định quốc tế và cam kết đồng hành lâu dài cùng đối tác.</p>
 		</div>
 
-		<div class="pbvn-cap-grid">
-			<article class="pbvn-cap-card pbvn-hub-card">
-				<div class="pbvn-cap-icon"><i class="el-icon-cpu" aria-hidden="true"></i></div>
-				<h3>Giải pháp IoT nhúng</h3>
-				<p>Bo mạch chủ Mini-ITX/SOM, máy tính nhúng không quạt và Touch Computer phục vụ tự động hóa và bán lẻ thông minh.</p>
-				<a class="pbvn-news-more pbvn-hub-cta" href="<?php echo esc_url( home_url( '/giai-phap-iot/' ) ); ?>">Khám phá Giải pháp IoT →</a>
+		<div class="pbvn-phil-grid">
+			<article class="pbvn-phil-card">
+				<div class="pbvn-phil-thumb">
+					<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/etc-comp-phil-list01.jpg' ); ?>" alt="Chất lượng &amp; độ tin cậy chuẩn POSBANK" loading="lazy" decoding="async"/>
+				</div>
+				<div class="pbvn-phil-body">
+					<h3>Chất lượng &amp; Độ tin cậy</h3>
+					<p>Thiết kế bền bỉ chuẩn công nghiệp, kiểm thử nghiêm ngặt từng lô xuất xưởng nhằm đảm bảo vận hành liên tục 24/7.</p>
+				</div>
 			</article>
 
-			<article class="pbvn-cap-card pbvn-hub-card">
-				<div class="pbvn-cap-icon"><i class="el-icon-setting" aria-hidden="true"></i></div>
-				<h3>Dịch vụ OEM · ODM</h3>
-				<p>Tùy biến thiết kế cơ khí, nhận diện thương hiệu, cấu hình phần cứng và tích hợp ngoại vi riêng cho các dự án chuỗi lớn.</p>
-				<a class="pbvn-news-more pbvn-hub-cta" href="<?php echo esc_url( home_url( '/oem-odm/' ) ); ?>">Tìm hiểu OEM · ODM →</a>
+			<article class="pbvn-phil-card">
+				<div class="pbvn-phil-thumb">
+					<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/etc-comp-phil-list02.jpg' ); ?>" alt="Đổi mới công nghệ phần cứng POS &amp; Kiosk" loading="lazy" decoding="async"/>
+				</div>
+				<div class="pbvn-phil-body">
+					<h3>Đổi mới công nghệ</h3>
+					<p>Liên tục nâng cấp kiến trúc vi xử lý, thiết kế tản nhiệt không quạt và giải pháp Kiosk, IoT thích ứng mô hình bán lẻ hiện đại.</p>
+				</div>
 			</article>
 
-			<article class="pbvn-cap-card pbvn-hub-card">
-				<div class="pbvn-cap-icon"><i class="el-icon-monitor" aria-hidden="true"></i></div>
-				<h3>MDM &amp; Chứng nhận quốc tế</h3>
-				<p>Quản trị thiết bị Android POS tập trung (PCCL) trên nền tảng phần cứng đạt chuẩn ISO 9001/14001, CE, FCC, KC.</p>
-				<a class="pbvn-news-more pbvn-hub-cta" href="<?php echo esc_url( home_url( '/chung-nhan/' ) ); ?>">Xem Chứng nhận chất lượng →</a>
+			<article class="pbvn-phil-card">
+				<div class="pbvn-phil-thumb">
+					<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/etc-comp-phil-list03.jpg' ); ?>" alt="Đồng hành cùng đối tác và doanh nghiệp" loading="lazy" decoding="async"/>
+				</div>
+				<div class="pbvn-phil-body">
+					<h3>Đồng hành cùng khách hàng</h3>
+					<p>Lắng nghe thực tế vận hành để tùy biến cấu hình, hỗ trợ kỹ thuật nhanh chóng và tối ưu tổng chi phí sở hữu.</p>
+				</div>
+			</article>
+		</div>
+
+		<div class="pbvn-vision-grid">
+			<article class="pbvn-vision-card">
+				<div class="pbvn-vision-icon">
+					<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-comp-vision-list01.jpg' ); ?>" alt="Giải pháp hệ thống nhúng IoT" loading="lazy" decoding="async"/>
+				</div>
+				<div>
+					<h3>Giải pháp hệ thống nhúng IoT</h3>
+					<p>Bo mạch chủ công nghiệp, máy tính nhúng không quạt và máy tính màn hình cảm ứng phục vụ tự động hóa và bán lẻ thông minh.</p>
+					<a class="pbvn-inline-link" href="<?php echo esc_url( home_url( '/giai-phap-iot/' ) ); ?>">Khám phá Giải pháp IoT →</a>
+				</div>
+			</article>
+
+			<article class="pbvn-vision-card">
+				<div class="pbvn-vision-icon">
+					<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-comp-vision-list02.jpg' ); ?>" alt="Thiết kế &amp; Sản xuất theo yêu cầu" loading="lazy" decoding="async"/>
+				</div>
+				<div>
+					<h3>Thiết kế &amp; Sản xuất theo yêu cầu</h3>
+					<p>Tùy biến thiết kế cơ khí, màu sắc thương hiệu, cấu hình phần cứng và tích hợp ngoại vi riêng cho dự án chuỗi lớn.</p>
+					<a class="pbvn-inline-link" href="<?php echo esc_url( home_url( '/oem-odm/' ) ); ?>">Tìm hiểu dịch vụ gia công →</a>
+				</div>
+			</article>
+
+			<article class="pbvn-vision-card">
+				<div class="pbvn-vision-icon">
+					<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-comp-vision-list03.jpg' ); ?>" alt="Quản trị từ xa &amp; Chứng nhận quốc tế" loading="lazy" decoding="async"/>
+				</div>
+				<div>
+					<h3>Quản trị từ xa &amp; Chứng nhận quốc tế</h3>
+					<p>Quản trị thiết bị Android POS tập trung (PCCL) trên nền tảng phần cứng đạt chuẩn ISO 9001/14001, CE, FCC, KC.</p>
+					<a class="pbvn-inline-link" href="<?php echo esc_url( home_url( '/chung-nhan/' ) ); ?>">Xem Chứng nhận chất lượng →</a>
+				</div>
 			</article>
 		</div>
 	</div>
@@ -119,27 +163,24 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 
 <section class="pbvn-section is-soft">
 	<div class="pbvn-container">
-		<div class="pbvn-two-col" style="margin-bottom:32px;">
+		<div class="pbvn-two-col">
 			<div class="pbvn-prose">
 				<span class="pbvn-kicker">Đại diện tại Việt Nam</span>
-				<h2 style="margin-top:0;"><?php echo esc_html( $pbvn_c['short'] ); ?> – Đồng hành trọn vòng đời thiết bị</h2>
-				<p>Từ tư vấn chọn model, cung cấp hàng chính hãng đầy đủ CO/CQ đến bảo hành trực tiếp tại Hà Nội, Đà Nẵng và TP. Hồ Chí Minh.</p>
+				<h2 style="margin-top:0;"><?php echo esc_html( $pbvn_c['short'] ); ?> – Nhà phân phối chính thức POSBANK</h2>
+				<p><strong><?php echo esc_html( $pbvn_c['distributor'] ); ?></strong> (MST: <?php echo esc_html( $pbvn_c['tax'] ); ?>) đồng hành trọn vòng đời thiết bị từ tư vấn chọn dòng máy, cung cấp hàng chính hãng đầy đủ CO/CQ đến bảo hành trực tiếp tại Hà Nội, Đà Nẵng và TP. Hồ Chí Minh.</p>
 				<p>Hotline: <a href="tel:<?php echo esc_attr( $pbvn_c['hotline_tel'] ); ?>"><strong><?php echo esc_html( $pbvn_c['hotline'] ); ?></strong></a> · Email: <a href="mailto:<?php echo esc_attr( $pbvn_c['email'] ); ?>"><?php echo esc_html( $pbvn_c['email'] ); ?></a></p>
-				<div class="pbvn-cta-actions" style="margin-top:18px;">
+				<?php if ( ! empty( $pbvn_c['distributor_url'] ) ) : ?>
+					<p><a class="pbvn-inline-link" href="<?php echo esc_url( $pbvn_c['distributor_url'] ); ?>" target="_blank" rel="noopener noreferrer">Xem thông cáo Multimex là nhà phân phối chính thức của POSBANK ↗</a></p>
+				<?php endif; ?>
+				<div class="pbvn-cta-actions" style="margin-top:20px;">
 					<a class="pbvn-btn pbvn-btn-primary pbvn-btn-sm" href="<?php echo esc_url( home_url( '/phan-phoi-viet-nam/' ) ); ?>">Xem mạng lưới 3 chi nhánh</a>
 					<a class="pbvn-btn pbvn-btn-outline pbvn-btn-sm" href="<?php echo esc_url( home_url( '/du-an/' ) ); ?>">Xem Dự án tiêu biểu</a>
 				</div>
 			</div>
-			<div class="pbvn-media-card" style="background:#fff;padding:28px;text-align:center;">
-				<img src="<?php echo esc_url( posbank_vn_vn_asset( 'img/multimex-logo.png' ) ); ?>" alt="<?php echo esc_attr( $pbvn_c['short'] ); ?>" style="max-height:110px;width:auto;margin:0 auto 14px;" loading="lazy"/>
-				<p style="margin:0;color:#4b5563;font-size:15px;">Đơn vị phân phối chính thức &amp; hỗ trợ kỹ thuật POSBANK tại Việt Nam</p>
+			<div class="pbvn-media-card pbvn-distributor-box">
+				<img src="<?php echo esc_url( posbank_vn_vn_asset( 'img/multimex-logo.png' ) ); ?>" alt="<?php echo esc_attr( $pbvn_c['short'] ); ?>" style="max-height:106px;width:auto;margin:0 auto 14px;" loading="lazy"/>
+				<p style="margin:0;color:#3c3c3b;font-size:14.5px;">Đơn vị phân phối chính thức &amp; trung tâm hỗ trợ kỹ thuật POSBANK tại Việt Nam</p>
 			</div>
-		</div>
-
-		<div class="pbvn-cap-grid">
-			<div class="pbvn-media-card"><img src="<?php echo esc_url( posbank_vn_vn_asset( 'img/vn-activity-1.jpg' ) ); ?>" alt="Hoạt động triển khai POSBANK tại Việt Nam" loading="lazy"/></div>
-			<div class="pbvn-media-card"><img src="<?php echo esc_url( posbank_vn_vn_asset( 'img/vn-activity-2.jpg' ) ); ?>" alt="Giải pháp thiết bị POSBANK cho doanh nghiệp" loading="lazy"/></div>
-			<div class="pbvn-media-card"><img src="<?php echo esc_url( posbank_vn_vn_asset( 'img/vn-activity-3.jpg' ) ); ?>" alt="Đội ngũ kỹ thuật Multimex Việt Nam" loading="lazy"/></div>
 		</div>
 	</div>
 </section>
@@ -148,7 +189,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 	<div class="pbvn-container pbvn-cta-inner">
 		<div>
 			<h2>Cần tư vấn giải pháp POSBANK hoặc hợp tác phân phối?</h2>
-			<p>Liên hệ Multimex Việt Nam để nhận báo giá, tư vấn cấu hình và chính sách đối tác B2B.</p>
+			<p>Liên hệ Multimex Việt Nam để nhận báo giá, tư vấn cấu hình và chính sách hợp tác đại lý dự án.</p>
 		</div>
 		<a class="pbvn-btn" href="<?php echo esc_url( posbank_vn_quote_url() ); ?>">Yêu cầu tư vấn / báo giá</a>
 	</div>

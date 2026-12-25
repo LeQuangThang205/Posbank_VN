@@ -43,14 +43,14 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 
 <section class="pbvn-hero is-compact">
 	<div class="pbvn-container">
-		<span class="pbvn-eyebrow">POSBANK Việt Nam · Case Study</span>
+		<span class="pbvn-eyebrow">POSBANK Việt Nam · Dự án thực tế</span>
 		<h1><?php echo esc_html( $pbvn_title ); ?></h1>
 		<p><?php echo esc_html( $pbvn_desc ); ?></p>
 	</div>
 </section>
 
 <div class="pbvn-container">
-	<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+	<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 		<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 		<span class="sep">/</span>
 		<?php if ( $pbvn_is_tax && $pbvn_term ) : ?>
@@ -92,7 +92,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 	<div class="pbvn-container pbvn-cta-inner">
 		<div>
 			<h2>Bạn đang lên kế hoạch triển khai dự án POS / Kiosk?</h2>
-			<p>Liên hệ Multimex Việt Nam để nhận tư vấn cấu hình, thiết bị demo và báo giá dự án.</p>
+			<p>Liên hệ Multimex Việt Nam để nhận tư vấn cấu hình, mượn thiết bị mẫu thử nghiệm và báo giá dự án.</p>
 		</div>
 		<a class="pbvn-btn" href="<?php echo esc_url( posbank_vn_quote_url( 'Dự án triển khai' ) ); ?>">Yêu cầu tư vấn / báo giá</a>
 	</div>

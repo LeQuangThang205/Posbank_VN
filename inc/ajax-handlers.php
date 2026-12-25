@@ -22,7 +22,7 @@ function posbank_vn_ajax_filter_products() {
 		'os'       => isset( $_POST['os'] ) ? sanitize_title( wp_unslash( $_POST['os'] ) ) : '',
 		'kw'       => isset( $_POST['kw'] ) ? sanitize_text_field( wp_unslash( $_POST['kw'] ) ) : '',
 		'paged'    => isset( $_POST['paged'] ) ? max( 1, absint( $_POST['paged'] ) ) : 1,
-		'per_page' => 12,
+		'per_page' => 36,
 	);
 
 	$result = posbank_vn_render_product_grid( $args );
@@ -118,7 +118,7 @@ function posbank_vn_ajax_subscribe_newsletter() {
 		array(
 			'post_type'   => 'posbank_lead',
 			'post_status' => 'publish',
-			'post_title'  => '[Newsletter] ' . $email,
+			'post_title'  => '[Bản tin] ' . $email,
 		),
 		true
 	);

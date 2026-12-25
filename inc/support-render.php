@@ -370,9 +370,9 @@ function posbank_vn_render_downloads_table( $args = array() ) {
 		<div class="pbvn-empty-state">
 			<p>
 				<?php if ( $has_filter ) : ?>
-					Không tìm thấy tài liệu phù hợp với bộ lọc hiện tại. Quý khách có thể thử điều chỉnh điều kiện lọc hoặc <a href="<?php echo esc_url( $tech_url ); ?>">liên hệ kỹ thuật Multimex</a> để được gửi đúng tài liệu/driver.
+					Không tìm thấy tài liệu phù hợp với bộ lọc hiện tại. Quý khách có thể thử điều chỉnh điều kiện lọc hoặc <a href="<?php echo esc_url( $tech_url ); ?>">liên hệ kỹ thuật Multimex</a> để được gửi đúng tài liệu hoặc trình điều khiển.
 				<?php else : ?>
-					Hiện chưa có tài liệu nào được xuất bản trong Trung tâm tải về. Quý khách vui lòng <a href="<?php echo esc_url( $tech_url ); ?>">liên hệ đội ngũ kỹ thuật Multimex</a> để nhận Datasheet / Driver theo model.
+					Hiện chưa có tài liệu nào được xuất bản trong Trung tâm tải về. Quý khách vui lòng <a href="<?php echo esc_url( $tech_url ); ?>">liên hệ đội ngũ kỹ thuật Multimex</a> để nhận tài liệu thông số và trình điều khiển theo dòng máy.
 				<?php endif; ?>
 			</p>
 			<?php if ( $has_filter ) : ?>

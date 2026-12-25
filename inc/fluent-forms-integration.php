@@ -336,9 +336,9 @@ function posbank_vn_ff_build_quote_form_schema() {
 			),
 			'settings'       => array(
 				'container_class'    => '',
-				'label'              => 'Model đang xem',
+				'label'              => 'Mã máy đang quan tâm',
 				'label_placement'    => 'top',
-				'admin_field_label'  => 'Model đang xem',
+				'admin_field_label'  => 'Mã máy đang quan tâm',
 				'validation_rules'   => array(
 					'required' => array(
 						'value'   => false,
@@ -479,15 +479,30 @@ function posbank_vn_ff_build_quote_form_schema() {
 /**
  * Tự động tạo Form 1 (Tư vấn & Báo giá) trong Fluent Forms nếu chưa có (chạy 1 lần, không tạo trùng).
  *
+ * @param bool $force_sync Có đồng bộ lại schema biểu mẫu đã tồn tại hay không (chỉ bật khi nâng cấp phiên bản setup).
  * @return int ID form (0 nếu không thể tạo hoặc plugin chưa active).
  */
-function posbank_vn_ff_maybe_create_quote_form() {
+function posbank_vn_ff_maybe_create_quote_form( $force_sync = false ) {
 	if ( ! posbank_vn_ff_is_active() ) {
 		return 0;
 	}
 
 	$saved_id = (int) get_option( 'pbvn_ff_quote_form_id', 0 );
 	if ( $saved_id > 0 && posbank_vn_ff_form_exists( $saved_id ) ) {
+		if ( $force_sync ) {
+			try {
+				wpFluent()->table( 'fluentform_forms' )
+					->where( 'id', $saved_id )
+					->update(
+						array(
+							'form_fields' => wp_json_encode( posbank_vn_ff_build_quote_form_schema() ),
+							'updated_at'  => current_time( 'mysql' ),
+						)
+					);
+			} catch ( \Exception $e ) {
+				// Bỏ qua nếu không thể cập nhật schema.
+			}
+		}
 		return $saved_id;
 	}
 

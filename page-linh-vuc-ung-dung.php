@@ -15,34 +15,34 @@ $pbvn_all_cats = posbank_vn_product_categories();
 $pbvn_industries = array(
 	array(
 		'slug'     => 'ban-le',
-		'kicker'   => 'Retail',
-		'title'    => 'Bán lẻ (Retail)',
+		'kicker'   => 'Bán lẻ',
+		'title'    => 'Chuỗi cửa hàng Bán lẻ',
 		'desc'     => 'Tối ưu tốc độ thanh toán, nâng tầm thẩm mỹ quầy thu ngân và đồng bộ kết nối máy quét mã vạch, máy in hóa đơn cho chuỗi cửa hàng thời trang, mỹ phẩm, điện máy và nhà thuốc.',
-		'cats'     => array( 'all-in-one-pos', 'pos-monitor', 'pos-printer', 'peripherals' ),
-		'interest' => 'Giải pháp Bán lẻ (Retail)',
+		'cats'     => array( 'pos', 'all-in-one-pos', 'pos-monitor', 'pos-printer', 'peripherals' ),
+		'interest' => 'Giải pháp Chuỗi cửa hàng Bán lẻ',
 	),
 	array(
 		'slug'     => 'fb-nha-hang',
-		'kicker'   => 'F&B',
-		'title'    => 'F&B (Nhà hàng & Chuỗi cà phê)',
-		'desc'     => 'Vận hành bền bỉ giờ cao điểm với máy POS không quạt, màn hình bếp KDS chống bụi nước IP54, thiết bị gọi món tại bàn Table Ordering và máy in nhãn Linerless.',
-		'cats'     => array( 'all-in-one-pos', 'kds', 'table-ordering', 'kiosk', 'linerless-printer' ),
-		'interest' => 'Giải pháp F&B / Nhà hàng',
+		'kicker'   => 'Ẩm thực & Đồ uống',
+		'title'    => 'Nhà hàng, Quán ăn & Chuỗi cà phê',
+		'desc'     => 'Vận hành bền bỉ giờ cao điểm với máy POS thu ngân không quạt, màn hình bếp KDS chống bụi nước IP54, màn hình gọi món tại bàn và máy in tem dán ly không giấy đế.',
+		'cats'     => array( 'pos', 'all-in-one-pos', 'kds', 'table-ordering', 'kiosk', 'linerless-printer' ),
+		'interest' => 'Giải pháp Nhà hàng & Đồ uống',
 	),
 	array(
 		'slug'     => 'khach-san',
-		'kicker'   => 'Hospitality',
-		'title'    => 'Khách sạn (Hospitality)',
-		'desc'     => 'Đồng bộ trải nghiệm dịch vụ từ quầy lễ tân, kiosk tự check-in, máy tính bảng gọi món khu vực lounge/bể bơi tới hệ thống Box PC điều khiển màn hình thông tin sảnh.',
-		'cats'     => array( 'all-in-one-pos', 'kiosk', 'tablet', 'box-pc' ),
-		'interest' => 'Giải pháp Khách sạn (Hospitality)',
+		'kicker'   => 'Lưu trú & Nghỉ dưỡng',
+		'title'    => 'Khách sạn & Khu nghỉ dưỡng',
+		'desc'     => 'Đồng bộ trải nghiệm dịch vụ từ quầy lễ tân, Kiosk tự nhận phòng, máy tính bảng gọi món khu vực sảnh chờ/bể bơi tới máy tính nhúng điều khiển màn hình thông tin sảnh.',
+		'cats'     => array( 'pos', 'kiosk', 'tablet', 'box-pc' ),
+		'interest' => 'Giải pháp Khách sạn & Khu nghỉ dưỡng',
 	),
 	array(
 		'slug'     => 'sieu-thi',
-		'kicker'   => 'Supermarket & CVS',
+		'kicker'   => 'Siêu thị & Tiện lợi',
 		'title'    => 'Siêu thị & Cửa hàng tiện lợi',
-		'desc'     => 'Xử lý lưu lượng khách liên tục 24/7 với cụm quầy thu ngân hiệu năng cao kết hợp Kiosk tự thanh toán (Self-Checkout) giảm thiểu thời gian xếp hàng chờ đợi.',
-		'cats'     => array( 'all-in-one-pos', 'kiosk', 'pos-monitor', 'pos-printer' ),
+		'desc'     => 'Xử lý lưu lượng khách liên tục 24/7 với cụm quầy thu ngân hiệu năng cao kết hợp làn Kiosk tự thanh toán nhanh giúp giảm tối đa thời gian xếp hàng chờ đợi.',
+		'cats'     => array( 'pos', 'kiosk', 'pos-monitor', 'pos-printer' ),
 		'interest' => 'Giải pháp Siêu thị & Cửa hàng tiện lợi',
 	),
 );
@@ -50,7 +50,7 @@ $pbvn_industries = array(
 posbank_vn_head(
 	array(
 		'title'       => 'Lĩnh vực ứng dụng – POSBANK Việt Nam',
-		'description' => 'Giải pháp thiết bị POSBANK chuyên biệt cho ngành Bán lẻ, F&B/Nhà hàng, Khách sạn và Siêu thị tại Việt Nam.',
+		'description' => 'Giải pháp thiết bị POSBANK chuyên biệt cho ngành Bán lẻ, Nhà hàng & Đồ uống, Khách sạn và Siêu thị tại Việt Nam.',
 		'body_class'  => 'pbvn-industries-page',
 	)
 );
@@ -66,7 +66,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 </section>
 
 <div class="pbvn-container">
-	<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+	<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 		<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 		<span class="sep">/</span>
 		<a href="<?php echo esc_url( home_url( '/gioi-thieu/' ) ); ?>">Giới thiệu</a>

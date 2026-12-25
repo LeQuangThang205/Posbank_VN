@@ -25,7 +25,7 @@ while ( have_posts() ) :
 	$n = posbank_vn_get_news_data( get_the_ID(), 40 );
 	?>
 	<div class="pbvn-container">
-		<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+		<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 			<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 			<span class="sep">/</span>
 			<a href="<?php echo esc_url( home_url( '/tin-tuc/' ) ); ?>">Tin tức</a>
@@ -97,7 +97,7 @@ endwhile;
 			<h2>Cần thêm thông tin hoặc báo giá sản phẩm POSBANK?</h2>
 			<p>Liên hệ Multimex Việt Nam – nhà phân phối chính thức POSBANK tại Việt Nam.</p>
 		</div>
-		<a class="pbvn-btn" href="<?php echo esc_url( home_url( '/lien-he/#bao-gia' ) ); ?>">Yêu cầu tư vấn / báo giá</a>
+		<a class="pbvn-btn" href="<?php echo esc_url( posbank_vn_quote_url() ); ?>">Yêu cầu tư vấn / báo giá</a>
 	</div>
 </section>
 

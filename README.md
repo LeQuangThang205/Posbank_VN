@@ -2,7 +2,7 @@
 
 Custom WordPress Child Theme (phát triển trên nền **Hello Elementor**) cho website phân phối thiết bị phần cứng B2B của **POSBANK Việt Nam (Multimex)** (`posbank.com.vn`), đồng bộ nhận diện hãng POSBANK Hàn Quốc và tối ưu quy trình quản trị, tìm kiếm thiết bị, tài liệu kỹ thuật cùng tiếp nhận yêu cầu B2B tại Việt Nam.
 
-> **Trạng thái:** Sẵn sàng kiểm thử UAT & triển khai thực tế (Go-Live) — v1.0.14 (`POSBANK_VN_SETUP_VERSION = 1.0.8`).
+> **Trạng thái:** Sẵn sàng kiểm thử UAT & triển khai thực tế (Go-Live) — v1.0.21 (`POSBANK_VN_SETUP_VERSION = 1.0.14`).
 
 ---
 
@@ -44,7 +44,7 @@ hello-elementor-child/
 │   ├── cpt.php                         # Đăng ký CPT & Taxonomy
 │   ├── acf-fields.php                  # Khai báo field groups ACF Free (6 nhóm thông số, metrics, CPU...)
 │   ├── meta.php                        # Meta box tương thích ngược & hiển thị chi tiết posbank_lead
-│   ├── catalog-data.php                # Ánh xạ model & dữ liệu blueprint 14 sản phẩm chuẩn hãng
+│   ├── catalog-data.php                # Đọc 30 dòng máy (46 model thật) từ posbank-official-products.json
 │   ├── setup.php                       # Auto-seed idempotent trang, sản phẩm, tải về, FAQ, dự án
 │   ├── site-settings.php               # Trang cấu hình POSBANK VN (Settings API: 2 tab)
 │   ├── helpers.php                     # Helper URL trung tâm, dữ liệu 63 tỉnh/TP, parser thông số, map URL
@@ -79,7 +79,7 @@ hello-elementor-child/
 
 - **5 Custom Post Types nội dung chính:** `posbank_product`, `posbank_news`, `posbank_case_study`, `posbank_download`, `posbank_faq`
 - **1 CPT lưu trữ yêu cầu:** `posbank_lead` (lưu yêu cầu hỗ trợ kỹ thuật kèm mã tiếp nhận, đăng ký bản tin và fallback báo giá)
-- **8 Taxonomies:** `posbank_product_cat` (11 nhóm sản phẩm), `posbank_product_series`, `posbank_product_os`, `posbank_product_badge`, `posbank_news_cat` (4 nhóm tin tức), `posbank_download_type` (5 nhóm), `posbank_faq_cat` (5 nhóm), `posbank_case_industry` (4 ngành)
+- **8 Taxonomies:** `posbank_product_cat` (12 nhóm sản phẩm), `posbank_product_series`, `posbank_product_os`, `posbank_product_badge`, `posbank_news_cat` (4 nhóm tin tức), `posbank_download_type` (5 nhóm), `posbank_faq_cat` (5 nhóm), `posbank_case_industry` (4 ngành)
 
 ---
 
@@ -104,7 +104,7 @@ hello-elementor-child/
    - `inc/helpers.php` lọc URL `<iframe>` Google Maps chỉ chấp nhận `https://` (`esc_url(..., ['https'])`).
 
 6. **Auto-seed an toàn & Không hardcode domain**
-   - `inc/setup.php` tự tạo trang, seed có điều kiện (14 sản phẩm mẫu, 6 tài liệu, 8 FAQ, 4 dự án tiêu biểu) và chỉ điền vào các field đang trống — không ghi đè dữ liệu Admin đã sửa.
+   - `inc/setup.php` tự tạo trang, seed có điều kiện (30 dòng máy / 46 model hiển thị thật từ `posbank.com`, 6 tài liệu, 8 FAQ, 4 dự án tiêu biểu) và đồng bộ ảnh thật cục bộ tại `assets/posbank/products/`.
    - Toàn bộ đường dẫn nội bộ dùng `home_url()` / `get_permalink()` (0 chuỗi hardcode `posbank-vn.local`), chuyển hướng 301 đường dẫn cũ (`/ve-posbank/` → `/gioi-thieu/`, `/iot/` → `/giai-phap-iot/`).
 
 ---

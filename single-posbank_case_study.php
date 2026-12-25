@@ -27,7 +27,7 @@ while ( have_posts() ) :
 	$related = posbank_vn_get_related_case_studies( $post_id, 3 );
 	?>
 	<div class="pbvn-container">
-		<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+		<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 			<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 			<span class="sep">/</span>
 			<a href="<?php echo esc_url( home_url( '/du-an/' ) ); ?>">Dự án tiêu biểu</a>
@@ -136,7 +136,7 @@ endwhile;
 	<div class="pbvn-container pbvn-cta-inner">
 		<div>
 			<h2>Muốn triển khai giải pháp tương tự cho doanh nghiệp?</h2>
-			<p>Liên hệ Multimex Việt Nam để nhận tư vấn cấu hình, báo giá và lịch demo thiết bị.</p>
+			<p>Liên hệ Multimex Việt Nam để nhận tư vấn cấu hình, báo giá và lịch trải nghiệm thiết bị mẫu.</p>
 		</div>
 		<a class="pbvn-btn" href="<?php echo esc_url( posbank_vn_quote_url() ); ?>">Yêu cầu tư vấn / báo giá</a>
 	</div>

@@ -116,7 +116,7 @@ function posbank_vn_query_filtered_products( $args = array() ) {
 			'os'       => '',
 			'kw'       => '',
 			'paged'    => 1,
-			'per_page' => 12,
+			'per_page' => 24,
 		)
 	);
 
@@ -125,7 +125,7 @@ function posbank_vn_query_filtered_products( $args = array() ) {
 	$os       = sanitize_title( (string) $args['os'] );
 	$kw       = sanitize_text_field( (string) $args['kw'] );
 	$paged    = max( 1, absint( $args['paged'] ) );
-	$per_page = max( 1, min( 48, absint( $args['per_page'] ) ) );
+	$per_page = max( 1, min( 200, absint( $args['per_page'] ) ) );
 
 	$tax_query = array();
 	if ( '' !== $cat ) {
@@ -183,10 +183,14 @@ function posbank_vn_query_filtered_products( $args = array() ) {
 }
 
 /**
- * Render HTML lưới sản phẩm + phân trang dùng chung cho cả SSR và AJAX.
+ * Render HTML lưới sản phẩm gom theo dòng máy chuẩn posbank.com (dùng chung SSR & AJAX).
+ *
+ * Ví dụ mục Máy POS hiển thị đúng 7 thẻ dòng máy (FORGED, MAZIC PRIME, MAZIC,
+ * APEXA CORE, APEXA, EDGE, ACT), mỗi thẻ có ảnh thật riêng và danh sách nút
+ * "Xem chi tiết →" cho từng phiên bản kích thước bên trong.
  *
  * @param array $args Tham số lọc (cat, series, os, kw, paged, per_page).
- * @return array { html, found_posts, max_num_pages, paged }
+ * @return array { html, found_posts, group_count, count_label, max_num_pages, paged }
  */
 function posbank_vn_render_product_grid( $args = array() ) {
 	$args = wp_parse_args(
@@ -197,29 +201,148 @@ function posbank_vn_render_product_grid( $args = array() ) {
 			'os'       => '',
 			'kw'       => '',
 			'paged'    => 1,
-			'per_page' => 12,
+			'per_page' => 36,
 		)
 	);
 
-	$query       = posbank_vn_query_filtered_products( $args );
+	// Lấy đủ toàn bộ phiên bản khớp bộ lọc (tối đa 120) rồi gom theo dòng máy.
+	$query_args             = $args;
+	$query_args['paged']    = 1;
+	$query_args['per_page'] = 120;
+
+	$query       = posbank_vn_query_filtered_products( $query_args );
 	$found_posts = (int) $query->found_posts;
-	$max_pages   = (int) $query->max_num_pages;
-	$current     = max( 1, absint( $args['paged'] ) );
 	$has_filter  = ( '' !== $args['cat'] || '' !== $args['series'] || '' !== $args['os'] || '' !== $args['kw'] );
+	$all_cats    = function_exists( 'posbank_vn_product_categories' ) ? posbank_vn_product_categories() : array();
+
+	$groups = array();
+	if ( $query->have_posts() ) {
+		while ( $query->have_posts() ) {
+			$query->the_post();
+			$pid   = (int) get_the_ID();
+			$p     = posbank_vn_get_product_data( $pid );
+			$terms = get_the_terms( $pid, 'posbank_product_cat' );
+			$cat_s = ( $terms && ! is_wp_error( $terms ) ) ? (string) $terms[0]->slug : 'other';
+			$cat_n = ( $terms && ! is_wp_error( $terms ) ) ? (string) $terms[0]->name : '';
+
+			$card_group     = trim( (string) get_post_meta( $pid, '_pbvn_card_group', true ) );
+			$card_subtitle  = trim( (string) get_post_meta( $pid, '_pbvn_card_subtitle', true ) );
+			$series_heading = trim( (string) get_post_meta( $pid, '_pbvn_series_heading', true ) );
+
+			// Sản phẩm Admin tự tạo mới chưa có _pbvn_card_group sẽ hiển thị thành thẻ riêng.
+			$g_key = ( '' !== $card_group ) ? ( $cat_s . '|' . strtolower( $card_group ) ) : ( 'post_' . $pid );
+
+			$badges = get_the_terms( $pid, 'posbank_product_badge' );
+			$b_arr  = array();
+			if ( $badges && ! is_wp_error( $badges ) ) {
+				foreach ( $badges as $b ) {
+					$b_arr[ $b->slug ] = posbank_vn_translate_badge_label( $b->name );
+				}
+			}
+
+			if ( ! isset( $groups[ $g_key ] ) ) {
+				$groups[ $g_key ] = array(
+					'cat_slug'       => $cat_s,
+					'cat_name'       => $cat_n ? $cat_n : ( isset( $all_cats[ $cat_s ]['name'] ) ? $all_cats[ $cat_s ]['name'] : '' ),
+					'series_heading' => $series_heading,
+					'title'          => '' !== $card_group ? $card_group : $p['title'],
+					'subtitle'       => '' !== $card_subtitle ? $card_subtitle : $cat_n,
+					'image'          => ! empty( $p['image'] ) ? $p['image'] : posbank_vn_fallback_image(),
+					'primary_link'   => $p['link'],
+					'badges'         => $b_arr,
+					'variants'       => array(),
+				);
+			} else {
+				foreach ( $b_arr as $bslug => $bname ) {
+					$groups[ $g_key ]['badges'][ $bslug ] = $bname;
+				}
+			}
+
+			$groups[ $g_key ]['variants'][] = array(
+				'id'    => $pid,
+				'title' => ! empty( $p['model'] ) ? $p['model'] : $p['title'],
+				'link'  => $p['link'],
+			);
+		}
+		wp_reset_postdata();
+	}
+
+	$group_list  = array_values( $groups );
+	$group_count = count( $group_list );
+	$per_page    = max( 1, absint( $args['per_page'] ) );
+	$max_pages   = max( 1, (int) ceil( $group_count / $per_page ) );
+	$current     = min( $max_pages, max( 1, absint( $args['paged'] ) ) );
+	$offset      = ( $current - 1 ) * $per_page;
+	$page_groups = array_slice( $group_list, $offset, $per_page );
+
+	if ( $group_count === $found_posts ) {
+		$count_label = 'Hiển thị ' . $group_count . ' sản phẩm';
+	} else {
+		$count_label = 'Hiển thị ' . $group_count . ' dòng máy (' . $found_posts . ' phiên bản)';
+	}
+
+	// Khi đang xem 1 danh mục cụ thể, gom các thẻ theo tiêu đề nhóm series (VD: FORGED, MAZIC, APEXA CORE · APEXA, EDGE · ACT).
+	$use_sections = ( '' !== $args['cat'] && '' === $args['series'] && '' === $args['kw'] );
+	$sections     = array();
+	if ( $use_sections ) {
+		foreach ( $page_groups as $g ) {
+			$sec_title = '' !== $g['series_heading'] ? $g['series_heading'] : $g['title'];
+			if ( ! isset( $sections[ $sec_title ] ) ) {
+				$sections[ $sec_title ] = array();
+			}
+			$sections[ $sec_title ][] = $g;
+		}
+	} else {
+		$sections[''] = $page_groups;
+	}
 
 	ob_start();
-	if ( $query->have_posts() ) :
-		?>
-		<div class="pbvn-products-grid">
-			<?php
-			while ( $query->have_posts() ) {
-				$query->the_post();
-				posbank_vn_render_product_card( get_the_ID() );
-			}
-			wp_reset_postdata();
+	if ( ! empty( $page_groups ) ) :
+		foreach ( $sections as $sec_title => $sec_items ) :
 			?>
-		</div>
-		<?php if ( $max_pages > 1 ) : ?>
+			<div class="pbvn-group-section">
+				<?php if ( '' !== $sec_title ) : ?>
+					<h3 class="pbvn-group-heading"><?php echo esc_html( $sec_title ); ?></h3>
+				<?php endif; ?>
+				<div class="pbvn-group-grid">
+					<?php foreach ( $sec_items as $g ) : ?>
+						<article class="pbvn-group-card">
+							<div class="pbvn-group-card__info">
+								<?php if ( ! empty( $g['badges'] ) ) : ?>
+									<div class="pbvn-group-card__badges">
+										<?php foreach ( $g['badges'] as $b_slug => $b_name ) : ?>
+											<span class="pbvn-badge <?php echo esc_attr( 'is-' . sanitize_html_class( strtolower( $b_slug ) ) ); ?>"><?php echo esc_html( $b_name ); ?></span>
+										<?php endforeach; ?>
+									</div>
+								<?php endif; ?>
+								<?php if ( '' !== $g['subtitle'] ) : ?>
+									<div class="pbvn-group-card__sub"><?php echo esc_html( $g['subtitle'] ); ?></div>
+								<?php endif; ?>
+								<h4 class="pbvn-group-card__title">
+									<a href="<?php echo esc_url( $g['primary_link'] ); ?>"><?php echo esc_html( $g['title'] ); ?></a>
+								</h4>
+								<div class="pbvn-group-card__rule" aria-hidden="true"></div>
+								<ul class="pbvn-group-variants">
+									<?php foreach ( $g['variants'] as $v ) : ?>
+										<li>
+											<a class="pbvn-variant-name" href="<?php echo esc_url( $v['link'] ); ?>"><?php echo esc_html( $v['title'] ); ?></a>
+											<a class="pbvn-variant-btn" href="<?php echo esc_url( $v['link'] ); ?>">Xem chi tiết →</a>
+										</li>
+									<?php endforeach; ?>
+								</ul>
+							</div>
+							<a class="pbvn-group-card__media" href="<?php echo esc_url( $g['primary_link'] ); ?>" aria-label="<?php echo esc_attr( $g['title'] ); ?>">
+								<img src="<?php echo esc_url( $g['image'] ); ?>" alt="<?php echo esc_attr( $g['title'] ); ?>" loading="lazy" decoding="async"/>
+							</a>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			</div>
+			<?php
+		endforeach;
+
+		if ( $max_pages > 1 ) :
+			?>
 			<nav class="pbvn-pagination pbvn-ajax-pagination" aria-label="Phân trang sản phẩm">
 				<?php
 				$base_args = array_filter(
@@ -251,14 +374,16 @@ function posbank_vn_render_product_grid( $args = array() ) {
 				}
 				?>
 			</nav>
-		<?php endif; ?>
-	<?php else : ?>
+			<?php
+		endif;
+	else :
+		?>
 		<div class="pbvn-empty-state">
 			<p>
 				<?php if ( $has_filter ) : ?>
 					Không tìm thấy sản phẩm phù hợp với bộ lọc hiện tại.
 				<?php else : ?>
-					Hiện chưa có sản phẩm chi tiết nào được xuất bản trong hệ thống quản trị. Quý khách có thể tham khảo danh mục dòng máy POSBANK bên dưới hoặc <a href="<?php echo esc_url( posbank_vn_quote_url() ); ?>">liên hệ Multimex</a>.
+					Hiện chưa có sản phẩm chi tiết nào được xuất bản trong hệ thống quản trị. Quý khách có thể <a href="<?php echo esc_url( posbank_vn_quote_url() ); ?>">liên hệ Multimex</a> để được tư vấn trực tiếp.
 				<?php endif; ?>
 			</p>
 			<?php if ( $has_filter ) : ?>
@@ -271,6 +396,8 @@ function posbank_vn_render_product_grid( $args = array() ) {
 	return array(
 		'html'          => ob_get_clean(),
 		'found_posts'   => $found_posts,
+		'group_count'   => $group_count,
+		'count_label'   => $count_label,
 		'max_num_pages' => $max_pages,
 		'paged'         => $current,
 	);

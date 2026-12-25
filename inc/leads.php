@@ -247,7 +247,7 @@ function posbank_vn_handle_lead() {
 		'Email'              => $email ? $email : '—',
 		'Tỉnh / Thành phố'   => $province ? $province : '—',
 		'Địa chỉ'            => $address ? $address : '—',
-		'Model đang xem'     => $model ? $model : '—',
+		'Mã máy đang xem'    => $model ? $model : '—',
 		'Sản phẩm / nhu cầu' => $interest ? $interest : '—',
 		'Nội dung'           => $message ? $message : '—',
 		'Đăng ký bản tin'    => '1' === $newsletter ? 'Có' : 'Không',
@@ -430,9 +430,9 @@ function posbank_vn_handle_tech_lead() {
 		'Tỉnh / Thành phố' => $province,
 		'Địa chỉ'          => $address ? $address : '—',
 		'Mã sản phẩm'      => $model,
-		'Số Serial (S/N)'  => $serial,
+		'Số sê-ri (S/N)'   => $serial,
 		'Mô tả sự cố'      => $message,
-		'File đính kèm'    => $upload['url'] ? $upload['url'] : 'Không có',
+		'Tệp đính kèm'     => $upload['url'] ? $upload['url'] : 'Không có',
 		'Thời gian'        => $now,
 	);
 
@@ -453,8 +453,8 @@ function posbank_vn_handle_tech_lead() {
 	$auto_body    = '<p>Chào <strong>' . esc_html( $name ) . '</strong>,</p>'
 		. '<p>Đội ngũ kỹ thuật <strong>' . esc_html( $contact['short'] ) . '</strong> đã tiếp nhận yêu cầu hỗ trợ của quý khách.</p>'
 		. '<p><strong>Mã tiếp nhận:</strong> <span style="color:#006bcc;font-weight:700;">' . esc_html( $ticket ) . '</span><br/>'
-		. '<strong>Model:</strong> ' . esc_html( $model ) . '<br/>'
-		. '<strong>Số Serial (S/N):</strong> ' . esc_html( $serial ) . '</p>'
+		. '<strong>Mã máy:</strong> ' . esc_html( $model ) . '<br/>'
+		. '<strong>Số sê-ri (S/N):</strong> ' . esc_html( $serial ) . '</p>'
 		. '<p>Kỹ thuật viên sẽ liên hệ chẩn đoán và hướng dẫn xử lý trong giờ hành chính. Vui lòng lưu lại mã tiếp nhận để tiện tra cứu.</p>'
 		. '<p>Hotline kỹ thuật: <strong>' . esc_html( $contact['hotline'] ) . '</strong> · Email: <a href="mailto:' . esc_attr( $to_support ) . '">' . esc_html( $to_support ) . '</a></p>'
 		. '<p>Trân trọng,<br/>' . esc_html( $contact['short'] ) . '</p>';
@@ -484,7 +484,7 @@ function posbank_vn_lead_columns( $columns ) {
 		'pbvn_type'     => 'Loại',
 		'pbvn_phone'    => 'Điện thoại',
 		'pbvn_email'    => 'Email',
-		'pbvn_interest' => 'Model / Nhu cầu',
+		'pbvn_interest' => 'Mã máy / Nhu cầu',
 		'pbvn_status'   => 'Trạng thái',
 		'date'          => isset( $columns['date'] ) ? $columns['date'] : 'Ngày gửi',
 	);
@@ -641,7 +641,7 @@ function posbank_vn_export_leads_csv() {
 
 	fputcsv(
 		$out,
-		array( 'ID', 'Loại', 'Mã tiếp nhận', 'Họ tên', 'Công ty', 'Điện thoại', 'Email', 'Tỉnh/TP', 'Địa chỉ', 'Model', 'S/N', 'Nhu cầu', 'Nội dung', 'File đính kèm', 'Trạng thái', 'Thời gian' )
+		array( 'ID', 'Loại', 'Mã tiếp nhận', 'Họ tên', 'Công ty', 'Điện thoại', 'Email', 'Tỉnh/TP', 'Địa chỉ', 'Mã máy', 'S/N', 'Nhu cầu', 'Nội dung', 'Tệp đính kèm', 'Trạng thái', 'Thời gian' )
 	);
 
 	foreach ( $leads as $lead ) {

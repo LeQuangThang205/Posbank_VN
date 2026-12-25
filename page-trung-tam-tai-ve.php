@@ -46,7 +46,7 @@ $pbvn_initial_table = posbank_vn_render_downloads_table(
 posbank_vn_head(
 	array(
 		'title'       => 'Trung tâm tải về – POSBANK Việt Nam',
-		'description' => 'Tải Catalogue, Datasheet, Firmware & Drivers, hình ảnh và tài liệu hướng dẫn chính hãng POSBANK tại Việt Nam.',
+		'description' => 'Tải ấn phẩm giới thiệu, thông số kỹ thuật, trình điều khiển, phần mềm, hình ảnh và tài liệu hướng dẫn chính hãng POSBANK tại Việt Nam.',
 		'body_class'  => 'pbvn-download-center',
 	)
 );
@@ -57,12 +57,12 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 	<div class="pbvn-container">
 		<span class="pbvn-eyebrow">POSBANK Việt Nam · Hỗ trợ</span>
 		<h1>Trung tâm tải về</h1>
-		<p>Tra cứu và tải trực tiếp Catalogue, Datasheet, Firmware, Driver, hình ảnh sản phẩm và tài liệu hướng dẫn chính hãng POSBANK theo đúng danh mục và model thiết bị.</p>
+		<p>Tra cứu và tải trực tiếp ấn phẩm giới thiệu, tài liệu thông số kỹ thuật, trình điều khiển, phần mềm hệ thống, hình ảnh sản phẩm và hướng dẫn sử dụng chính hãng POSBANK theo đúng danh mục và dòng thiết bị.</p>
 	</div>
 </section>
 
 <div class="pbvn-container">
-	<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+	<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 		<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 		<span class="sep">/</span>
 		<a href="<?php echo esc_url( home_url( '/ho-tro/' ) ); ?>">Hỗ trợ</a>
@@ -97,7 +97,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 				</div>
 
 				<div class="pbvn-filter-field">
-					<label for="pbvn-dl-product">3. Tên sản phẩm / Model</label>
+					<label for="pbvn-dl-product">3. Tên sản phẩm / Mã máy</label>
 					<select id="pbvn-dl-product" name="product_id">
 						<option value="">Tất cả sản phẩm</option>
 						<?php foreach ( $pbvn_products as $pbvn_p ) : ?>
@@ -114,7 +114,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 
 				<div class="pbvn-filter-field is-grow">
 					<label for="pbvn-dl-kw">Từ khóa / Phiên bản</label>
-					<input type="search" id="pbvn-dl-kw" name="kw" value="<?php echo esc_attr( $pbvn_init_kw ); ?>" placeholder="Tìm tên tài liệu, phiên bản (VD: v2.1, Driver)..."/>
+					<input type="search" id="pbvn-dl-kw" name="kw" value="<?php echo esc_attr( $pbvn_init_kw ); ?>" placeholder="Tìm tên tài liệu, phiên bản (VD: v2.1, trình điều khiển)..."/>
 				</div>
 
 				<div class="pbvn-filter-actions">
@@ -140,8 +140,8 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 <section class="pbvn-cta-band">
 	<div class="pbvn-container pbvn-cta-inner">
 		<div>
-			<h2>Không tìm thấy Driver hoặc Firmware phù hợp?</h2>
-			<p>Gửi mã model và số Serial (S/N) cho đội ngũ kỹ thuật Multimex Việt Nam để nhận đúng bộ tài liệu chuẩn hãng.</p>
+			<h2>Không tìm thấy trình điều khiển hoặc tài liệu phù hợp?</h2>
+			<p>Gửi mã máy và số sê-ri (S/N) cho đội ngũ kỹ thuật Multimex Việt Nam để nhận đúng bộ cài đặt chuẩn hãng.</p>
 		</div>
 		<a class="pbvn-btn" href="<?php echo esc_url( posbank_vn_tech_support_url() ); ?>">Liên hệ kỹ thuật</a>
 	</div>

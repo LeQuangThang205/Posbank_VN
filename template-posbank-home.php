@@ -65,7 +65,6 @@ if ( function_exists( 'posbank_vn_render_seo_head' ) ) {
             <ul id="nav-menu">
                 <li data-menuanchor="main"><a href="#main">TRANG CHỦ</a></li>
                 <li data-menuanchor="products"><a href="#products">SẢN PHẨM</a></li>
-                <li data-menuanchor="solutions"><a href="#solutions">GIẢI PHÁP</a></li>
                 <li data-menuanchor="company"><a href="#company">CÔNG TY</a></li>
                 <li data-menuanchor="news"><a href="#news">TIN TỨC</a></li>
             </ul>
@@ -89,12 +88,9 @@ if ( function_exists( 'posbank_vn_render_seo_head' ) ) {
                         <div class="swiper-wrapper">
                             <?php posbank_vn_render_home_products(); ?>
                         </div>
+                        <div class="swiper-pagination"></div>
                     </div>
                 </div>
-            </section>
-
-            <section class="pbvn-home-solutions hei-100vh section">
-                <?php posbank_vn_render_home_solutions(); ?>
             </section>
 
             <section class="main-company-wrap hei-100vh section">
@@ -115,10 +111,10 @@ if ( function_exists( 'posbank_vn_render_seo_head' ) ) {
         <div class="rela">
             <div class="cont-header">
                 <h2>Tin tức</h2>
-                <span>Cập nhật tin tức, dự án và hoạt động của POSBANK tại Việt Nam –<br>đồng hành cùng doanh nghiệp bán lẻ, nhà hàng và khách sạn.</span>
+                <span>Cập nhật sự kiện toàn cầu và giải pháp phần cứng POSBANK –<br>đồng hành cùng doanh nghiệp bán lẻ, nhà hàng và khách sạn.</span>
             </div>
             <div class="view-more"><a href="%%HOME%%tin-tuc/">Xem thêm <img src="%%ASSET%%assets/image/ico/arrow-right-ico.png" alt=""/></a></div>
-            <div id="page-tab01" class="page-area on" style="padding-top:50px;">
+            <div id="page-tab01" class="page-area on pbvn-home-news-area">
                 <div class="news-list-wrap">
                     <ul>
                         <?php posbank_vn_render_home_news(); ?>
@@ -134,7 +130,6 @@ if ( function_exists( 'posbank_vn_render_seo_head' ) ) {
         </div>
     </div><!-- end : container -->
 <?php posbank_vn_render_event_popup(); ?>
-<?php posbank_vn_render_floating_actions(); ?>
 <script src="%%ASSET%%js/custom.js"></script>
 <script src="%%ASSET%%js/fullpage.js"></script>
 <script src="%%ASSET%%js/home.js"></script>

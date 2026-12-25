@@ -152,10 +152,7 @@ a.cubic:hover{opacity:.8;-webkit-transform: scale(0.95);-webkit-transition-timin
 select {cursor:pointer;outline:none;background:url(../assets/image/bg/bg-select01.png) no-repeat right center;appearance: none;-moz-appearance:none;-webkit-appearance: none;}
 select::-ms-expand {display:none}
 
-input[type=checkbox]{outline:none;float:left;background:url(../assets/image/bg/bg-chk-off.png) no-repeat;background-size:16px 16px;border:0;width:16px;height:16px;overflow:hidden;appearance: none;-moz-appearance: none;-webkit-appearance: none;}
-input[type=checkbox]:checked{width:16px;height:16px;background:url(../assets/image/bg/bg-chk-on.png) no-repeat;background-size:16px 16px;}
-input[type=checkbox]::-ms-check{border:0;outline:none;appearance: none;-moz-appearance: none;-webkit-appearance: none;width:16px;height:16px;content:"";background:url(../assets/image/bg/bg-chk-off.png) no-repeat;background-size:16px 16px;}
-input[type=checkbox]:checked::-ms-check{color:transparent;background:url(../assets/image/bg/bg-chk-on.png) no-repeat;background-size:16px 16px;}
+input[type=checkbox]{outline:none;width:16px;height:16px;accent-color:#006bcc;cursor:pointer;}
 
 input.chk-like[type=checkbox]{outline:none;float:left;background:url(../assets/image/bg/bg-like-off.png) no-repeat;background-size:20px 20px;border:0;width:20px;height:20px;overflow:hidden;appearance: none;-moz-appearance: none;-webkit-appearance: none;}
 input.chk-like[type=checkbox]:checked{width:20px;height:20px;background:url(../assets/image/bg/bg-like-on.png) no-repeat;background-size:20px 20px;}

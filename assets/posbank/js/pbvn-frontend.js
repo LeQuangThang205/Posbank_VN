@@ -252,7 +252,7 @@
         return;
       }
       if (file.size > maxBytes) {
-        setErr('Dung lượng file vượt quá giới hạn 5MB. Vui lòng chọn file nhỏ hơn.');
+        setErr('Dung lượng tệp vượt quá giới hạn 5MB. Vui lòng chọn tệp nhỏ hơn.');
         input.value = '';
         return;
       }

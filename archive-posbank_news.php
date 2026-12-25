@@ -50,7 +50,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 </section>
 
 <div class="pbvn-container">
-	<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+	<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 		<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 		<span class="sep">/</span>
 		<a href="<?php echo esc_url( home_url( '/tin-tuc/' ) ); ?>">Tin tức</a>
@@ -83,51 +83,23 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 		<?php posbank_vn_pagination(); ?>
 	<?php else : ?>
 		<?php
-		$pbvn_fallback_news = array(
-			array(
-				'cat'     => 'Tin tức',
-				'date'    => '12/2026',
-				'title'   => 'Multimex Việt Nam phân phối chính thức giải pháp POSBANK tại Việt Nam',
-				'excerpt' => 'POSBANK đồng hành cùng Multimex Việt Nam cung cấp các dòng máy POS, Kiosk tự phục vụ và KDS chính hãng cùng dịch vụ bảo hành tại Hà Nội, TP.HCM và Đà Nẵng.',
-				'image'   => posbank_vn_vn_asset( 'img/vn-activity-1.jpg' ),
-			),
-			array(
-				'cat'     => 'Dự án',
-				'date'    => '12/2026',
-				'title'   => 'Triển khai hệ thống hiển thị bếp KDS & POS cho chuỗi F&B',
-				'excerpt' => 'Thiết bị KDS chuẩn chống bụi nước IP54 kết hợp máy POS FORGED và MAZIC PRIME giúp tối ưu quy trình order – chế biến tại nhà hàng, quán cà phê.',
-				'image'   => posbank_vn_vn_asset( 'img/vn-activity-2.jpg' ),
-			),
-			array(
-				'cat'     => 'Sản phẩm',
-				'date'    => '12/2026',
-				'title'   => 'Kiosk MAZIC K & BIGPOS – Giải pháp tự phục vụ thế hệ mới',
-				'excerpt' => 'Thiết kế hiện đại, màn hình cảm ứng đa điểm 15.6" đến 27" cùng tùy chọn tích hợp máy in, đầu đọc mã vạch 2D và thanh toán không tiền mặt.',
-				'image'   => posbank_vn_vn_asset( 'img/vn-activity-3.jpg' ),
-			),
-			array(
-				'cat'     => 'Hoạt động',
-				'date'    => '12/2026',
-				'title'   => 'POSBANK giới thiệu hệ sinh thái Embedded IoT & MDM PCCL',
-				'excerpt' => 'Mở rộng giải pháp phần cứng nhúng công nghiệp (PMC BOX, CR Box, Panel PC) và phần mềm quản trị thiết bị Android tập trung cho doanh nghiệp bán lẻ.',
-				'image'   => posbank_vn_asset( 'uploads/news_th/Newsroom_NRF%202027.jpg' ),
-			),
-		);
+		$pbvn_fallback_news = function_exists( 'posbank_vn_official_news_samples' ) ? posbank_vn_official_news_samples() : array();
 		?>
 		<div class="pbvn-news-grid">
 			<?php foreach ( $pbvn_fallback_news as $pbvn_item ) : ?>
+				<?php $pbvn_img_url = posbank_vn_asset( $pbvn_item['image'] ); ?>
 				<article class="pbvn-news-card">
-					<a class="pbvn-news-thumb" href="<?php echo esc_url( home_url( '/lien-he/#bao-gia' ) ); ?>">
-						<img src="<?php echo esc_url( $pbvn_item['image'] ); ?>" alt="<?php echo esc_attr( $pbvn_item['title'] ); ?>" loading="lazy"/>
+					<a class="pbvn-news-thumb" href="<?php echo esc_url( posbank_vn_quote_url() ); ?>">
+						<img src="<?php echo esc_url( $pbvn_img_url ); ?>" alt="<?php echo esc_attr( $pbvn_item['title'] ); ?>" loading="lazy" decoding="async"/>
 					</a>
 					<div class="pbvn-news-body">
 						<div class="pbvn-news-meta">
-							<span class="pbvn-news-cat"><?php echo esc_html( $pbvn_item['cat'] ); ?></span>
-							<span><?php echo esc_html( $pbvn_item['date'] ); ?></span>
+							<span class="pbvn-news-cat">Sự kiện</span>
+							<span><?php echo esc_html( date_i18n( 'd/m/Y', strtotime( $pbvn_item['date'] ) ) ); ?></span>
 						</div>
-						<h3><a href="<?php echo esc_url( home_url( '/lien-he/#bao-gia' ) ); ?>"><?php echo esc_html( $pbvn_item['title'] ); ?></a></h3>
+						<h3><a href="<?php echo esc_url( posbank_vn_quote_url() ); ?>"><?php echo esc_html( $pbvn_item['title'] ); ?></a></h3>
 						<p><?php echo esc_html( $pbvn_item['excerpt'] ); ?></p>
-						<a class="pbvn-news-more" href="<?php echo esc_url( home_url( '/lien-he/#bao-gia' ) ); ?>">Tìm hiểu thêm →</a>
+						<a class="pbvn-news-more" href="<?php echo esc_url( posbank_vn_quote_url() ); ?>">Đọc thêm</a>
 					</div>
 				</article>
 			<?php endforeach; ?>
@@ -141,7 +113,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 			<h2>Bạn đang tìm giải pháp cho dự án của mình?</h2>
 			<p>Liên hệ Multimex Việt Nam để được tư vấn thiết bị POSBANK phù hợp với mô hình bán lẻ, nhà hàng, khách sạn.</p>
 		</div>
-		<a class="pbvn-btn" href="<?php echo esc_url( home_url( '/lien-he/#bao-gia' ) ); ?>">Yêu cầu tư vấn / báo giá</a>
+		<a class="pbvn-btn" href="<?php echo esc_url( posbank_vn_quote_url() ); ?>">Yêu cầu tư vấn / báo giá</a>
 	</div>
 </section>
 

@@ -77,7 +77,7 @@ function posbank_child_enqueue_styles()
 }
 add_action('wp_enqueue_scripts', 'posbank_child_enqueue_styles', 20);
 
-define( 'POSBANK_VN_VERSION', '1.0.14' );
+define( 'POSBANK_VN_VERSION', '1.0.21' );
 
 require_once get_stylesheet_directory() . '/inc/helpers.php';
 require_once get_stylesheet_directory() . '/inc/product-render.php';
@@ -169,6 +169,10 @@ add_filter( 'document_title_parts', function ( $parts ) {
 		$parts['title'] = 'Phân phối tại Việt Nam';
 	} elseif ( is_page( 'giai-phap-iot' ) ) {
 		$parts['title'] = 'Giải pháp IoT – Hệ thống nhúng';
+	} elseif ( is_page( 'oem-odm' ) ) {
+		$parts['title'] = 'Thiết kế & Sản xuất theo yêu cầu';
+	} elseif ( is_page( 'mdm' ) ) {
+		$parts['title'] = 'Quản lý thiết bị POS tập trung từ xa';
 	} elseif ( is_post_type_archive( 'posbank_case_study' ) ) {
 		$parts['title'] = 'Dự án tiêu biểu';
 	} elseif ( is_tax( 'posbank_case_industry' ) ) {
@@ -180,7 +184,7 @@ add_filter( 'document_title_parts', function ( $parts ) {
 	} elseif ( is_page( 'trung-tam-tai-ve' ) ) {
 		$parts['title'] = 'Trung tâm tải về';
 	} elseif ( is_page( 'faq' ) ) {
-		$parts['title'] = 'Câu hỏi thường gặp (FAQ)';
+		$parts['title'] = 'Câu hỏi thường gặp';
 	} elseif ( is_page( 'ho-tro-ky-thuat' ) ) {
 		$parts['title'] = 'Hỗ trợ kỹ thuật & Bảo hành';
 	} elseif ( is_search() ) {
@@ -212,7 +216,7 @@ add_action( 'pre_get_posts', function ( $query ) {
 		);
 	}
 	if ( $query->is_post_type_archive( 'posbank_product' ) || $query->is_tax( 'posbank_product_cat' ) ) {
-		$query->set( 'posts_per_page', 12 );
+		$query->set( 'posts_per_page', 24 );
 		$query->set( 'orderby', array( 'menu_order' => 'ASC', 'date' => 'DESC' ) );
 	}
 	if ( $query->is_post_type_archive( 'posbank_news' ) || $query->is_tax( 'posbank_news_cat' ) ) {

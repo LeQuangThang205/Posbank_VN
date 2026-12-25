@@ -24,13 +24,21 @@ function posbank_vn_get_case_study_data( $post = null, $words = 26 ) {
 	$id = (int) $post->ID;
 
 	$fallback_imgs = array(
-		'img/vn-activity-1.jpg',
-		'img/vn-activity-2.jpg',
-		'img/vn-activity-3.jpg',
+		'uploads/case_study/case-study-01.png',
+		'uploads/case_study/case-study-02.jpg',
+		'uploads/case_study/case-study-03.jpg',
+		'uploads/case_study/case-study-04.jpg',
+		'uploads/case_study/case-study-05.jpg',
 	);
 	$image = get_the_post_thumbnail_url( $id, 'large' );
 	if ( ! $image ) {
-		$image = posbank_vn_vn_asset( $fallback_imgs[ $id % count( $fallback_imgs ) ] );
+		$default_img = trim( (string) get_post_meta( $id, '_pbvn_default_image', true ) );
+		if ( '' !== $default_img ) {
+			$image = ( 0 === strpos( $default_img, 'http' ) || 0 === strpos( $default_img, '/' ) ) ? $default_img : posbank_vn_asset( $default_img );
+		}
+	}
+	if ( ! $image ) {
+		$image = posbank_vn_asset( $fallback_imgs[ $id % count( $fallback_imgs ) ] );
 	}
 
 	$excerpt = $post->post_excerpt ? $post->post_excerpt : wp_strip_all_tags( strip_shortcodes( $post->post_content ) );

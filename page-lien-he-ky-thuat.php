@@ -25,13 +25,13 @@ $pbvn_errors = array(
 	'phone'      => 'Vui lòng nhập số điện thoại hợp lệ.',
 	'email'      => 'Vui lòng nhập địa chỉ email hợp lệ.',
 	'province'   => 'Vui lòng chọn Tỉnh / Thành phố.',
-	'model'      => 'Vui lòng nhập mã sản phẩm (Product Model).',
-	'serial'     => 'Vui lòng nhập số Serial (S/N) của thiết bị.',
+	'model'      => 'Vui lòng nhập mã sản phẩm / dòng máy.',
+	'serial'     => 'Vui lòng nhập số sê-ri (S/N) của thiết bị.',
 	'message'    => 'Vui lòng mô tả sự cố gặp phải.',
 	'consent'    => 'Vui lòng đồng ý với Chính sách bảo mật để tiếp tục.',
-	'file_size'  => 'File đính kèm vượt quá dung lượng tối đa 5MB.',
-	'file_type'  => 'Định dạng file không được hỗ trợ. Chỉ chấp nhận: .jpg, .jpeg, .png, .pdf, .zip.',
-	'upload_err' => 'Không thể tải file đính kèm lên. Vui lòng thử lại.',
+	'file_size'  => 'Tệp đính kèm vượt quá dung lượng tối đa 5MB.',
+	'file_type'  => 'Định dạng tệp không được hỗ trợ. Chỉ chấp nhận: .jpg, .jpeg, .png, .pdf, .zip.',
+	'upload_err' => 'Không thể tải tệp đính kèm lên. Vui lòng thử lại.',
 	'save'       => 'Không thể lưu yêu cầu lúc này. Vui lòng gọi hotline ' . $pbvn_c['hotline'] . '.',
 );
 
@@ -51,7 +51,7 @@ $pbvn_ff_tech_id = function_exists( 'posbank_vn_get_active_tech_form_id' ) ? (in
 posbank_vn_head(
 	array(
 		'title'       => 'Hỗ trợ kỹ thuật & Bảo hành – Liên hệ POSBANK Việt Nam',
-		'description' => 'Gửi yêu cầu hỗ trợ kỹ thuật, bảo hành thiết bị POSBANK kèm mã model, S/N và ảnh/log lỗi tại Multimex Việt Nam.',
+		'description' => 'Gửi yêu cầu hỗ trợ kỹ thuật, bảo hành thiết bị POSBANK kèm mã máy, số sê-ri (S/N) và ảnh hoặc nhật ký lỗi tại Multimex Việt Nam.',
 		'body_class'  => 'pbvn-contact pbvn-tech-form-page',
 	)
 );
@@ -62,12 +62,12 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 	<div class="pbvn-container">
 		<span class="pbvn-eyebrow">POSBANK Việt Nam · Kỹ thuật &amp; Bảo hành</span>
 		<h1>Gửi yêu cầu Hỗ trợ kỹ thuật</h1>
-		<p>Cung cấp mã model, số Serial (S/N) và hình ảnh/log lỗi (nếu có) để kỹ thuật viên Multimex Việt Nam chẩn đoán và hỗ trợ nhanh chóng.</p>
+		<p>Cung cấp mã máy, số sê-ri (S/N) và hình ảnh hoặc nhật ký lỗi (nếu có) để kỹ thuật viên Multimex Việt Nam chẩn đoán và hỗ trợ nhanh chóng.</p>
 	</div>
 </section>
 
 <div class="pbvn-container">
-	<nav class="pbvn-crumbs" aria-label="Breadcrumb">
+	<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 		<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 		<span class="sep">/</span>
 		<a href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>">Liên hệ</a>
@@ -139,7 +139,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 							<input type="text" id="pbvn_t_address" name="pbvn_address" maxlength="200" placeholder="Số nhà, đường, quận/huyện..."/>
 						</div>
 						<div>
-							<label for="pbvn_t_model">Mã sản phẩm (Product Model) <span class="req">*</span></label>
+							<label for="pbvn_t_model">Mã sản phẩm / Dòng máy <span class="req">*</span></label>
 							<input type="text" id="pbvn_t_model" name="pbvn_model" class="pbvn-ff-model-input" list="pbvn-model-suggestions" required maxlength="150" value="<?php echo esc_attr( $pbvn_prefill ); ?>" placeholder="VD: FORGED 1560, KDS 2700..."/>
 							<datalist id="pbvn-model-suggestions">
 								<?php foreach ( $pbvn_model_list as $p_item ) : ?>
@@ -149,8 +149,8 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 							</datalist>
 						</div>
 						<div>
-							<label for="pbvn_t_serial">Số Serial (S/N) <span class="req">*</span></label>
-							<input type="text" id="pbvn_t_serial" name="pbvn_serial" required maxlength="100" placeholder="Xem tem dán mặt sau/đáy thiết bị"/>
+							<label for="pbvn_t_serial">Số sê-ri thiết bị (S/N) <span class="req">*</span></label>
+							<input type="text" id="pbvn_t_serial" name="pbvn_serial" required maxlength="100" placeholder="Xem tem dán mặt sau hoặc đáy thiết bị"/>
 						</div>
 
 						<div class="pbvn-field-full">
@@ -159,7 +159,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 						</div>
 
 						<div class="pbvn-field-full">
-							<label for="pbvn_t_file">Đính kèm ảnh / log lỗi (tùy chọn, tối đa 5MB)</label>
+							<label for="pbvn_t_file">Đính kèm ảnh chụp / tệp nhật ký lỗi (tùy chọn, tối đa 5MB)</label>
 							<input type="file" id="pbvn_t_file" name="pbvn_attachment" accept=".jpg,.jpeg,.png,.pdf,.zip" data-pbvn-max-bytes="5242880"/>
 							<p class="pbvn-field-hint">Chấp nhận: <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.pdf</code>, <code>.zip</code> — dung lượng tối đa <strong>5MB</strong>.</p>
 							<p id="pbvn-file-error" class="pbvn-file-error" role="alert" hidden></p>
@@ -205,8 +205,8 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 				<div class="icon"><i class="el-icon-download" aria-hidden="true"></i></div>
 				<div>
 					<h3>Tự tra cứu nhanh</h3>
-					<p><a href="<?php echo esc_url( home_url( '/trung-tam-tai-ve/' ) ); ?>">Tải Driver / Firmware / Datasheet →</a></p>
-					<p><a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">Xem Top 10 câu hỏi FAQ →</a></p>
+					<p><a href="<?php echo esc_url( home_url( '/trung-tam-tai-ve/' ) ); ?>">Tải trình điều khiển &amp; tài liệu kỹ thuật →</a></p>
+					<p><a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">Xem 10 câu hỏi phổ biến nhất →</a></p>
 					<p><a href="<?php echo esc_url( home_url( '/ho-tro-ky-thuat/' ) ); ?>">Quy trình bảo hành 4 bước →</a></p>
 				</div>
 			</div>
