@@ -6907,3 +6907,175 @@ body.pbvn-mdm-page .mdm-sub .cs-pic img {
     min-height: 240px;
   }
 }
+
+/* Trang Tổng quan (overview.php 1:1 posbank.com) — căn chuẩn chữ trắng trong 3 ô vuông xanh .comp-phil & responsive */
+body.pbvn-overview-page .sub-header {
+  padding: 56px 20px 44px;
+  text-align: center;
+}
+body.pbvn-overview-page .sub-header .sub-tit {
+  margin: 0 0 16px;
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 600;
+  color: #000000;
+}
+body.pbvn-overview-page .sub-header .sub-desc {
+  max-width: 820px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #3c3c3b;
+}
+body.pbvn-overview-page .comp-msg,
+body.pbvn-overview-page .comp-vision {
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+body.pbvn-overview-page .comp-phil,
+body.pbvn-overview-page .comp-corp {
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+body.pbvn-overview-page .comp-phil ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+body.pbvn-overview-page .comp-phil ul li {
+  width: 100%;
+  height: auto;
+  padding-bottom: 36px;
+  box-sizing: border-box;
+}
+body.pbvn-overview-page .comp-phil ul li .pic {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+body.pbvn-overview-page .comp-phil ul li .pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  float: none;
+}
+body.pbvn-overview-page .comp-phil ul li .pic .etc {
+  position: absolute;
+  left: 0;
+  top: 79.4%;
+  transform: translateY(-50%);
+  width: 100%;
+  text-align: center;
+  font-size: clamp(14px, 1.25vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  z-index: 2;
+  pointer-events: none;
+}
+body.pbvn-overview-page .comp-phil ul li .cont {
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+body.pbvn-overview-page .comp-phil ul li .cont .tit {
+  margin-top: 24px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #111111;
+}
+body.pbvn-overview-page .comp-phil ul li .cont .desc {
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+body.pbvn-overview-page .comp-vision > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+body.pbvn-overview-page .comp-vision > ul > li {
+  width: 100%;
+  height: auto;
+  min-height: 460px;
+  padding-bottom: 36px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #e5e7eb;
+  box-sizing: border-box;
+}
+body.pbvn-overview-page .comp-vision ul li .ico img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+}
+body.pbvn-overview-page .comp-vision ul li .cont .tit {
+  margin-top: 28px;
+  margin-bottom: 16px;
+  font-size: 23px;
+}
+body.pbvn-overview-page .comp-vision ul li .cont ul li {
+  line-height: 1.65;
+  margin-bottom: 8px;
+}
+body.pbvn-overview-page .comp-vision ul li .cont ul li:before {
+  top: 11px;
+}
+body.pbvn-overview-page .comp-corp .download-btn .pbvn-ci-dl-link {
+  border: 1px solid #dddcdc;
+  background: #ffffff;
+  width: min(492px, 100%);
+  height: 80px;
+  margin: 0 auto;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  color: #111111;
+  transition: border-color 0.2s ease;
+}
+body.pbvn-overview-page .comp-corp .download-btn .pbvn-ci-dl-link:hover {
+  border-color: #00448d;
+  color: #00448d;
+}
+body.pbvn-overview-page .comp-corp .download-btn .pbvn-ci-dl-link span {
+  margin-left: 30px;
+  font-size: 17px;
+  font-weight: 500;
+}
+body.pbvn-overview-page .comp-corp .download-btn .pbvn-ci-dl-link img {
+  width: 80px;
+  height: 80px;
+  display: block;
+  flex-shrink: 0;
+}
+@media (max-width: 1024px) {
+  body.pbvn-overview-page .comp-msg dl,
+  body.pbvn-overview-page .comp-phil dl,
+  body.pbvn-overview-page .comp-corp dl {
+    display: block;
+  }
+  body.pbvn-overview-page .comp-msg dl dt,
+  body.pbvn-overview-page .comp-phil dl dt,
+  body.pbvn-overview-page .comp-corp dl dt {
+    width: 100%;
+    margin-bottom: 18px;
+  }
+  body.pbvn-overview-page .comp-phil ul,
+  body.pbvn-overview-page .comp-vision > ul {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  body.pbvn-overview-page .comp-vision > ul > li {
+    min-height: 0;
+  }
+  body.pbvn-overview-page .comp-corp .logo-list {
+    flex-direction: column;
+    gap: 16px;
+  }
+  body.pbvn-overview-page .comp-corp .logo-list li {
+    width: 100%;
+  }
+}
