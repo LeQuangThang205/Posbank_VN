@@ -77,7 +77,7 @@ function posbank_child_enqueue_styles()
 }
 add_action('wp_enqueue_scripts', 'posbank_child_enqueue_styles', 20);
 
-define( 'POSBANK_VN_VERSION', '1.0.36' );
+define( 'POSBANK_VN_VERSION', '1.0.37' );
 
 require_once get_stylesheet_directory() . '/inc/helpers.php';
 require_once get_stylesheet_directory() . '/inc/news-official-data.php';
