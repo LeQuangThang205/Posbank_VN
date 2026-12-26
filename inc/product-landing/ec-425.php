@@ -1,6 +1,6 @@
 <?php
 /**
- * Dá»¯ liá»‡u Landing Page 1:1 posbank.com (Ä‘Ă£ Viá»‡t hĂ³a 100%) cho EC 425.
+ * Dữ liệu Landing Page 1:1 posbank.com (đã Việt hóa 100%) cho EC 425.
  *
  * @package hello-elementor-child
  */
@@ -13,70 +13,70 @@ return array(
 	'slug' => 'ec-425',
 	'css_class' => 'm8577',
 	'model' => 'EC 425',
-	'cat_label' => 'THIáº¾T Bá» NGOáº I VI',
+	'cat_label' => 'THIẾT BỊ NGOẠI VI',
 	'cat_icon' => 'assets/image/ico/ico-hardware-list03.png',
 	'datasheet_url' => '',
-	'datasheet_title' => 'TĂ i liá»‡u thĂ´ng sá»‘ ká»¹ thuáº­t KĂ©t Ä‘á»±ng tiá»n EC 425',
-	'datasheet_desc' => 'ThĂ´ng sá»‘ ká»¹ thuáº­t chĂ­nh hĂ£ng cho kĂ©t Ä‘á»±ng tiá»n thu ngĂ¢n háº¡ng náº·ng EC 425.',
+	'datasheet_title' => 'Tài liệu thông số kỹ thuật Két đựng tiền EC 425',
+	'datasheet_desc' => 'Thông số kỹ thuật chính hãng cho két đựng tiền thu ngân hạng nặng EC 425.',
 	'datasheet_date' => '01/03/2026',
 	'hero' => array(
-		'title' => 'KĂ‰T Äá»°NG TIá»€N EC 425',
-		'desc' => 'EC 425 lĂ  dĂ²ng kĂ©t Ä‘á»±ng tiá»n kim loáº¡i háº¡ng náº·ng chĂ­nh hĂ£ng POSBANK vá»›i máº·t trÆ°á»›c thĂ©p khĂ´ng gá»‰ sang trá»ng, ray trÆ°á»£t bi chá»‹u táº£i Ăªm Ă¡i vĂ  Ä‘á»™ bá»n lĂªn tá»›i 1 triá»‡u chu ká»³ Ä‘Ă³ng má»Ÿ â€” tá»‘i Æ°u cho cĂ¡c quáº§y thu ngĂ¢n bĂ¡n láº», siĂªu thá»‹ vĂ  nhĂ  hĂ ng.',
+		'title' => 'KÉT ĐỰNG TIỀN EC 425',
+		'desc' => 'EC 425 là dòng két đựng tiền kim loại hạng nặng chính hãng POSBANK với mặt trước thép không gỉ sang trọng, ray trượt bi chịu tải êm ái và độ bền lên tới 1 triệu chu kỳ đóng mở — tối ưu cho các quầy thu ngân bán lẻ, siêu thị và nhà hàng.',
 		'bg' => 'products/cash-drawer/bg-fea-intro-M8577.jpg',
 	),
 	'versatile' => array(
-		'slogan' => 'CHá»U Táº¢I CAO Â· Váº¬N HĂ€NH ĂM ĂI Â· SIĂU Bá»€N Bá»ˆ',
+		'slogan' => 'CHỊU TẢI CAO · VẬN HÀNH ÊM ÁI · SIÊU BỀN BỈ',
 		'desc' => '',
 		'items' => array(
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list26.png',
-				'label' => 'ThĂ¢n kĂ©t kim loáº¡i cháº¯c cháº¯n<br>Ray trÆ°á»£t bi chá»‹u táº£i náº·ng',
+				'label' => 'Thân két kim loại chắc chắn<br>Ray trượt bi chịu tải nặng',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-cash-drawer-list03.png',
-				'label' => 'Máº·t trÆ°á»›c á»‘p thĂ©p<br>khĂ´ng gá»‰ cao cáº¥p',
+				'label' => 'Mặt trước ốp thép<br>không gỉ cao cấp',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list25-1.png',
-				'label' => 'Trang bá»‹ 1 khe nhĂ©t<br>chá»©ng tá»« / phiáº¿u thu',
+				'label' => 'Trang bị 1 khe nhét<br>chứng từ / phiếu thu',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list76.png',
-				'label' => 'Khay chia ngÄƒn tiá»n giáº¥y<br>& tiá»n xu thĂ¡o láº¯p linh hoáº¡t',
+				'label' => 'Khay chia ngăn tiền giấy<br>& tiền xu tháo lắp linh hoạt',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-cash-drawer-list06.png',
-				'label' => 'Cáº¥u hĂ¬nh ngÄƒn tiá»n:<br>4 ngÄƒn giáº¥y / 8 xu hoáº·c 5 / 5',
+				'label' => 'Cấu hình ngăn tiền:<br>4 ngăn giấy / 8 xu hoặc 5 / 5',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list27.png',
-				'label' => 'Khe nhĂ©t tiá»n má»‡nh giĂ¡ lá»›n<br>an toĂ n, tiá»‡n lá»£i',
+				'label' => 'Khe nhét tiền mệnh giá lớn<br>an toàn, tiện lợi',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-cash-drawer-list14.png',
-				'label' => 'á»” khĂ³a cÆ¡ an toĂ n<br>3 vá»‹ trĂ­ (KhĂ³a / Má»Ÿ tay / Tá»± Ä‘á»™ng)',
+				'label' => 'Ổ khóa cơ an toàn<br>3 vị trí (Khóa / Mở tay / Tự động)',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list28.png',
-				'label' => 'Äá»™ bá»n vÆ°á»£t trá»™i<br>1.000.000 chu ká»³ Ä‘Ă³ng má»Ÿ',
+				'label' => 'Độ bền vượt trội<br>1.000.000 chu kỳ đóng mở',
 			),
 		),
 	),
 	'key_features' => array(
-		'title' => 'TĂNH NÄ‚NG Ná»”I Báº¬T',
-		'headline' => 'AN TOĂ€N & Bá»€N Bá»ˆ Táº I QUáº¦Y THU NGĂ‚N',
+		'title' => 'TÍNH NĂNG NỔI BẬT',
+		'headline' => 'AN TOÀN & BỀN BỈ TẠI QUẦY THU NGÂN',
 		'items' => array(
 			array(
-				'cate' => 'Káº¾T Cáº¤U CÆ  KHĂ',
-				'title' => 'Váº­n hĂ nh mÆ°á»£t mĂ  vá»›i ray bi chá»‹u táº£i & máº·t thĂ©p khĂ´ng gá»‰',
-				'desc' => 'Há»‡ thá»‘ng con lÄƒn vĂ²ng bi chá»‹u táº£i náº·ng káº¿t há»£p khung thĂ©p sÆ¡n tÄ©nh Ä‘iá»‡n vĂ  máº·t á»‘p thĂ©p khĂ´ng gá»‰ giĂºp ngÄƒn kĂ©o trÆ°á»£t má»Ÿ Ăªm Ă¡i, chá»‘ng mĂ i mĂ²n vĂ  giá»¯ váº» ngoĂ i chuyĂªn nghiá»‡p sau thá»i gian dĂ i sá»­ dá»¥ng.',
+				'cate' => 'KẾT CẤU CƠ KHÍ',
+				'title' => 'Vận hành mượt mà với ray bi chịu tải & mặt thép không gỉ',
+				'desc' => 'Hệ thống con lăn vòng bi chịu tải nặng kết hợp khung thép sơn tĩnh điện và mặt ốp thép không gỉ giúp ngăn kéo trượt mở êm ái, chống mài mòn và giữ vẻ ngoài chuyên nghiệp sau thời gian dài sử dụng.',
 				'image' => 'products/cash-drawer/etc-fea-m8577-key-item01.jpg',
 				'even' => false,
 			),
 			array(
-				'cate' => 'QUáº¢N LĂ TIá»€N Máº¶T',
-				'title' => 'Khe tháº£ tiá»n má»‡nh giĂ¡ lá»›n tá»‘i Æ°u hiá»‡u quáº£ thu ngĂ¢n',
-				'desc' => 'Khe nhĂ©t chá»©ng tá»« & tiá»n má»‡nh giĂ¡ lá»›n á»Ÿ máº·t trÆ°á»›c giĂºp thu ngĂ¢n cáº¥t giá»¯ nhanh cĂ¡c tá» tiá»n lá»›n hoáº·c hĂ³a Ä‘Æ¡n tháº» mĂ  khĂ´ng cáº§n má»Ÿ ngÄƒn kĂ©o, tÄƒng Ä‘á»™ an toĂ n trong giá» cao Ä‘iá»ƒm.',
+				'cate' => 'QUẢN LÝ TIỀN MẶT',
+				'title' => 'Khe thả tiền mệnh giá lớn tối ưu hiệu quả thu ngân',
+				'desc' => 'Khe nhét chứng từ & tiền mệnh giá lớn ở mặt trước giúp thu ngân cất giữ nhanh các tờ tiền lớn hoặc hóa đơn thẻ mà không cần mở ngăn kéo, tăng độ an toàn trong giờ cao điểm.',
 				'image' => 'products/cash-drawer/etc-fea-m8577-key-item02.jpg',
 				'even' => true,
 			),
@@ -85,71 +85,71 @@ return array(
 	'proc_rows' => array(),
 	'specs' => array(
 		array(
-			'group' => 'Cáº¥u táº¡o & NgÄƒn tiá»n (Structure)',
+			'group' => 'Cấu tạo & Ngăn tiền (Structure)',
 			'rows' => array(
 				array(
-					'key' => 'Cháº¥t liá»‡u thĂ¢n vá»',
-					'val' => 'ThĂ©p sÆ¡n tÄ©nh Ä‘iá»‡n háº¡ng náº·ng, máº·t trÆ°á»›c thĂ©p khĂ´ng gá»‰',
+					'key' => 'Chất liệu thân vỏ',
+					'val' => 'Thép sơn tĩnh điện hạng nặng, mặt trước thép không gỉ',
 				),
 				array(
-					'key' => 'CÆ¡ cháº¿ trÆ°á»£t',
-					'val' => 'Ray trÆ°á»£t con lÄƒn vĂ²ng bi chá»‹u táº£i náº·ng, váº­n hĂ nh Ăªm Ă¡i',
+					'key' => 'Cơ chế trượt',
+					'val' => 'Ray trượt con lăn vòng bi chịu tải nặng, vận hành êm ái',
 				),
 				array(
-					'key' => 'Khay tiá»n',
-					'val' => '4 ngÄƒn tiá»n giáº¥y / 8 ngÄƒn xu hoáº·c 5 ngÄƒn tiá»n giáº¥y / 5 ngÄƒn xu (vĂ¡ch chia thĂ¡o rá»i Ä‘Æ°á»£c)',
+					'key' => 'Khay tiền',
+					'val' => '4 ngăn tiền giấy / 8 ngăn xu hoặc 5 ngăn tiền giấy / 5 ngăn xu (vách chia tháo rời được)',
 				),
 				array(
-					'key' => 'Khe chá»©ng tá»«',
-					'val' => '1 khe nhĂ©t chá»©ng tá»« & khe tháº£ tiá»n má»‡nh giĂ¡ lá»›n phĂ­a trÆ°á»›c',
+					'key' => 'Khe chứng từ',
+					'val' => '1 khe nhét chứng từ & khe thả tiền mệnh giá lớn phía trước',
 				),
 			),
 		),
 		array(
-			'group' => 'Báº£o máº­t & Äá»™ bá»n (Security & Durability)',
+			'group' => 'Bảo mật & Độ bền (Security & Durability)',
 			'rows' => array(
 				array(
-					'key' => 'á»” khĂ³a',
-					'val' => 'á»” khĂ³a cÆ¡ 3 vá»‹ trĂ­ (KhĂ³a cháº·t, Má»Ÿ tá»± Ä‘á»™ng qua POS/MĂ¡y in, Má»Ÿ thá»§ cĂ´ng)',
+					'key' => 'Ổ khóa',
+					'val' => 'Ổ khóa cơ 3 vị trí (Khóa chặt, Mở tự động qua POS/Máy in, Mở thủ công)',
 				),
 				array(
-					'key' => 'Äá»™ bá»n cÆ¡ há»c',
-					'val' => 'Tá»‘i thiá»ƒu 1.000.000 chu ká»³ Ä‘Ă³ng má»Ÿ',
+					'key' => 'Độ bền cơ học',
+					'val' => 'Tối thiểu 1.000.000 chu kỳ đóng mở',
 				),
 			),
 		),
 		array(
-			'group' => 'Káº¿t ná»‘i & Äiá»‡n Ă¡p (Interface & Power)',
+			'group' => 'Kết nối & Điện áp (Interface & Power)',
 			'rows' => array(
 				array(
-					'key' => 'Cá»•ng káº¿t ná»‘i',
-					'val' => 'RJ-11 / RJ-12 chuáº©n POS (káº¿t ná»‘i mĂ¡y in hĂ³a Ä‘Æ¡n hoáº·c mĂ¡y POS)',
+					'key' => 'Cổng kết nối',
+					'val' => 'RJ-11 / RJ-12 chuẩn POS (kết nối máy in hóa đơn hoặc máy POS)',
 				),
 				array(
-					'key' => 'Äiá»‡n Ă¡p kĂ­ch má»Ÿ',
-					'val' => '12V / 24V DC tiĂªu chuáº©n',
+					'key' => 'Điện áp kích mở',
+					'val' => '12V / 24V DC tiêu chuẩn',
 				),
 			),
 		),
 		array(
-			'group' => 'ThĂ´ng sá»‘ váº­t lĂ½ (Physical)',
+			'group' => 'Thông số vật lý (Physical)',
 			'rows' => array(
 				array(
-					'key' => 'á»¨ng dá»¥ng',
-					'val' => 'BĂ¡n láº», SiĂªu thá»‹, Chuá»—i F&B, Cá»­a hĂ ng tiá»‡n lá»£i',
+					'key' => 'Ứng dụng',
+					'val' => 'Bán lẻ, Siêu thị, Chuỗi F&B, Cửa hàng tiện lợi',
 				),
 				array(
-					'key' => 'MĂ u sáº¯c',
-					'val' => 'Äen / Máº·t thĂ©p khĂ´ng gá»‰',
+					'key' => 'Màu sắc',
+					'val' => 'Đen / Mặt thép không gỉ',
 				),
 			),
 		),
 		array(
-			'group' => 'TÆ°Æ¡ng thĂ­ch (Compatibility)',
+			'group' => 'Tương thích (Compatibility)',
 			'rows' => array(
 				array(
-					'key' => 'Thiáº¿t bá»‹ tÆ°Æ¡ng thĂ­ch',
-					'val' => 'TÆ°Æ¡ng thĂ­ch hoĂ n toĂ n mĂ¡y POS vĂ  mĂ¡y in hĂ³a Ä‘Æ¡n POSBANK (A400, A250, A6E, A8, A11)',
+					'key' => 'Thiết bị tương thích',
+					'val' => 'Tương thích hoàn toàn máy POS và máy in hóa đơn POSBANK (A400, A250, A6E, A8, A11)',
 				),
 			),
 		),

@@ -1,6 +1,6 @@
 <?php
 /**
- * Dá»¯ liá»‡u Landing Page 1:1 posbank.com (Ä‘Ă£ Viá»‡t hĂ³a 100%) cho A400.
+ * Dữ liệu Landing Page 1:1 posbank.com (đã Việt hóa 100%) cho A400.
  *
  * @package hello-elementor-child
  */
@@ -13,86 +13,86 @@ return array(
 	'slug' => 'a400',
 	'css_class' => 'a400-pos-printer',
 	'model' => 'A400',
-	'cat_label' => 'MĂY IN HĂ“A ÄÆ N',
+	'cat_label' => 'MÁY IN HÓA ĐƠN',
 	'cat_icon' => 'assets/image/ico/ico-hardware-list12.png',
 	'datasheet_url' => 'https://file.spqms.co.kr/download/down.html?4294_198794',
-	'datasheet_title' => 'TĂ i liá»‡u thĂ´ng sá»‘ ká»¹ thuáº­t A400 (Data Sheet)',
-	'datasheet_desc' => 'TĂ i liá»‡u thĂ´ng sá»‘ ká»¹ thuáº­t chĂ­nh hĂ£ng cho mĂ¡y in hĂ³a Ä‘Æ¡n nhiá»‡t tá»‘c Ä‘á»™ cao A400.',
+	'datasheet_title' => 'Tài liệu thông số kỹ thuật A400 (Data Sheet)',
+	'datasheet_desc' => 'Tài liệu thông số kỹ thuật chính hãng cho máy in hóa đơn nhiệt tốc độ cao A400.',
 	'datasheet_date' => '02/02/2026',
 	'hero' => array(
-		'title' => 'MĂY IN HĂ“A ÄÆ N A400',
-		'desc' => 'A400 lĂ  mĂ¡y in hĂ³a Ä‘Æ¡n nhiá»‡t tá»‘c Ä‘á»™ siĂªu nhanh lĂªn tá»›i 400 mm/giĂ¢y, Ä‘Ă¡p á»©ng xuáº¥t sáº¯c nhu cáº§u in hĂ³a Ä‘Æ¡n cÆ°á»ng Ä‘á»™ cao táº¡i nhĂ  hĂ ng vĂ  chuá»—i bĂ¡n láº». MĂ¡y há»— trá»£ cáº£ khá»• giáº¥y 2 inch (58 mm) vĂ  3 inch (80 mm), Ä‘i kĂ¨m Ä‘áº§y Ä‘á»§ bá»™ SDK cho Windows, Android vĂ  iOS.',
+		'title' => 'MÁY IN HÓA ĐƠN A400',
+		'desc' => 'A400 là máy in hóa đơn nhiệt tốc độ siêu nhanh lên tới 400 mm/giây, đáp ứng xuất sắc nhu cầu in hóa đơn cường độ cao tại nhà hàng và chuỗi bán lẻ. Máy hỗ trợ cả khổ giấy 2 inch (58 mm) và 3 inch (80 mm), đi kèm đầy đủ bộ SDK cho Windows, Android và iOS.',
 		'bg' => 'products/a400/bg-fea-intro-A400-pos-printer.jpg',
 	),
 	'versatile' => array(
-		'slogan' => 'HIá»†N Äáº I Â· SIĂU NHANH Â· HIá»†U QUáº¢',
+		'slogan' => 'HIỆN ĐẠI · SIÊU NHANH · HIỆU QUẢ',
 		'desc' => '',
 		'items' => array(
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-a8-pos-printer-list03.png',
-				'label' => 'In nhiá»‡t trá»±c tiáº¿p 2" & 3"<br>tĂ­ch há»£p dao cáº¯t tá»± Ä‘á»™ng',
+				'label' => 'In nhiệt trực tiếp 2" & 3"<br>tích hợp dao cắt tự động',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list73.png',
-				'label' => 'Thiáº¿t káº¿ khá»‘i vuĂ´ng gá»n gĂ ng<br>cho quáº§y thu ngĂ¢n nhá» háº¹p',
+				'label' => 'Thiết kế khối vuông gọn gàng<br>cho quầy thu ngân nhỏ hẹp',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list20.png',
-				'label' => 'Äa cáº£m biáº¿n thĂ´ng minh<br>(Háº¿t giáº¥y, Má»Ÿ náº¯p, Váº¡ch Ä‘en)',
+				'label' => 'Đa cảm biến thông minh<br>(Hết giấy, Mở nắp, Vạch đen)',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list75.png',
-				'label' => 'Tá»‘c Ä‘á»™ in vÆ°á»£t trá»™i<br>lĂªn tá»›i 400 mm/giĂ¢y',
+				'label' => 'Tốc độ in vượt trội<br>lên tới 400 mm/giây',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list48.png',
-				'label' => 'Äá»™ phĂ¢n giáº£i sáº¯c nĂ©t<br>203 dpi (8 dots/mm)',
+				'label' => 'Độ phân giải sắc nét<br>203 dpi (8 dots/mm)',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list34.png',
-				'label' => 'Thay giáº¥y tháº£ cuá»™n<br>Drop-in cá»±c nhanh',
+				'label' => 'Thay giấy thả cuộn<br>Drop-in cực nhanh',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list32.png',
-				'label' => 'Há»— trá»£ cĂ²i bĂ¡o<br>bĂªn ngoĂ i (Buzzer)',
+				'label' => 'Hỗ trợ còi báo<br>bên ngoài (Buzzer)',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list36.png',
-				'label' => 'Äá»§ 3 cá»•ng tiĂªu chuáº©n<br>USB + Serial + Ethernet',
+				'label' => 'Đủ 3 cổng tiêu chuẩn<br>USB + Serial + Ethernet',
 			),
 		),
 	),
 	'display' => array(
-		'title' => 'HIá»†U NÄ‚NG IN',
-		'headline' => 'Hiá»‡u nÄƒng in áº¥n siĂªu tá»‘c 400 mm/giĂ¢y',
-		'desc' => 'Vá»›i tá»‘c Ä‘á»™ in lĂªn tá»›i 400 mm/giĂ¢y, A400 lĂ  giáº£i phĂ¡p lĂ½ tÆ°á»Ÿng cho nhá»¯ng cá»­a hĂ ng cĂ³ lÆ°u lÆ°á»£ng Ä‘Æ¡n hĂ ng cao cáº§n xuáº¥t hĂ³a Ä‘Æ¡n tá»©c thĂ¬. Äá»™ phĂ¢n giáº£i 203 dpi káº¿t há»£p há»— trá»£ linh hoáº¡t khá»• giáº¥y 50 mm, 58 mm vĂ  80 mm Ä‘áº£m báº£o báº£n in sáº¯c nĂ©t, rĂµ rĂ ng.',
+		'title' => 'HIỆU NĂNG IN',
+		'headline' => 'Hiệu năng in ấn siêu tốc 400 mm/giây',
+		'desc' => 'Với tốc độ in lên tới 400 mm/giây, A400 là giải pháp lý tưởng cho những cửa hàng có lưu lượng đơn hàng cao cần xuất hóa đơn tức thì. Độ phân giải 203 dpi kết hợp hỗ trợ linh hoạt khổ giấy 50 mm, 58 mm và 80 mm đảm bảo bản in sắc nét, rõ ràng.',
 		'bg' => 'products/a400/bg-fea-display-a400-pos-printer.jpg',
 		'metrics' => array(),
 	),
 	'key_features' => array(
-		'title' => 'TĂNH NÄ‚NG Ná»”I Báº¬T',
-		'headline' => 'Bá»€N Bá»ˆ & HIá»†U QUáº¢ VÆ¯á»¢T TRá»˜I',
+		'title' => 'TÍNH NĂNG NỔI BẬT',
+		'headline' => 'BỀN BỈ & HIỆU QUẢ VƯỢT TRỘI',
 		'items' => array(
 			array(
-				'cate' => 'Äá»˜ Bá»€N CAO',
-				'title' => 'Tin cáº­y tá»‘i Ä‘a cho cÆ°á»ng Ä‘á»™ in lá»›n',
-				'desc' => 'A400 Ä‘Æ°á»£c cháº¿ táº¡o Ä‘á»ƒ hoáº¡t Ä‘á»™ng bá»n bá»‰ lĂ¢u dĂ i trong mĂ´i trÆ°á»ng in hĂ³a Ä‘Æ¡n liĂªn tá»¥c vá»›i Ä‘á»™ tin cáº­y MCBF 60 triá»‡u dĂ²ng, tuá»•i thá» Ä‘áº§u in nhiá»‡t 150 km vĂ  dao cáº¯t tá»± Ä‘á»™ng lĂªn tá»›i 1,5 â€“ 2 triá»‡u láº§n cáº¯t.',
+				'cate' => 'ĐỘ BỀN CAO',
+				'title' => 'Tin cậy tối đa cho cường độ in lớn',
+				'desc' => 'A400 được chế tạo để hoạt động bền bỉ lâu dài trong môi trường in hóa đơn liên tục với độ tin cậy MCBF 60 triệu dòng, tuổi thọ đầu in nhiệt 150 km và dao cắt tự động lên tới 1,5 – 2 triệu lần cắt.',
 				'image' => 'products/a400/etc-a400-pos-printer-key-item01.jpg',
 				'even' => false,
 			),
 			array(
-				'cate' => 'THĂ‚N THIá»†N NGÆ¯á»œI DĂ™NG',
-				'title' => 'Dá»… sá»­ dá»¥ng & láº¯p Ä‘áº·t linh hoáº¡t',
-				'desc' => 'Há»— trá»£ linh hoáº¡t cáº£ 2 khá»• giáº¥y nhiá»‡t phá»• biáº¿n 2 inch vĂ  3 inch vá»›i thao tĂ¡c má»Ÿ náº¯p tháº£ cuá»™n Ä‘Æ¡n giáº£n. MĂ¡y cĂ³ thá»ƒ Ä‘áº·t gá»n trĂªn quáº§y thu ngĂ¢n hoáº·c treo tÆ°á»ng (tĂ¹y chá»n) phĂ¹ há»£p vá»›i má»i bá»‘ trĂ­ cá»­a hĂ ng.',
+				'cate' => 'THÂN THIỆN NGƯỜI DÙNG',
+				'title' => 'Dễ sử dụng & lắp đặt linh hoạt',
+				'desc' => 'Hỗ trợ linh hoạt cả 2 khổ giấy nhiệt phổ biến 2 inch và 3 inch với thao tác mở nắp thả cuộn đơn giản. Máy có thể đặt gọn trên quầy thu ngân hoặc treo tường (tùy chọn) phù hợp với mọi bố trí cửa hàng.',
 				'image' => 'products/a400/etc-a400-pos-printer-key-item02.jpg',
 				'even' => true,
 			),
 		),
 	),
 	'options' => array(
-		'cate' => 'Káº¾T Ná»I',
-		'title' => 'Káº¿t ná»‘i Ä‘a dáº¡ng & tÆ°Æ¡ng thĂ­ch rá»™ng rĂ£i',
-		'desc' => 'A400 dá»… dĂ ng tĂ­ch há»£p vĂ o nhiá»u há»‡ thá»‘ng POS cháº¡y Windows, Linux, Android vĂ  iOS. NgoĂ i bá»™ 3 cá»•ng USB, Serial, Ethernet tiĂªu chuáº©n, mĂ¡y há»— trá»£ má»Ÿ rá»™ng káº¿t ná»‘i khĂ´ng dĂ¢y Bluetooth 5.2 vĂ  Wi-Fi 2.4GHz.',
+		'cate' => 'KẾT NỐI',
+		'title' => 'Kết nối đa dạng & tương thích rộng rãi',
+		'desc' => 'A400 dễ dàng tích hợp vào nhiều hệ thống POS chạy Windows, Linux, Android và iOS. Ngoài bộ 3 cổng USB, Serial, Ethernet tiêu chuẩn, máy hỗ trợ mở rộng kết nối không dây Bluetooth 5.2 và Wi-Fi 2.4GHz.',
 		'bg' => 'products/a400/bg-fea-options-a400-pos-printer-ETC.jpg',
 		'cards' => array(
 			array(
@@ -118,192 +118,192 @@ return array(
 		),
 	),
 	'applications' => array(
-		'title' => 'á»¨ng dá»¥ng láº¯p Ä‘áº·t',
-		'desc' => 'Sá»Ÿ há»¯u thiáº¿t káº¿ hiá»‡n Ä‘áº¡i, gá»n Ä‘áº¹p, mĂ¡y in A400 cho phĂ©p Ä‘áº·t trá»±c tiáº¿p trĂªn bĂ n quáº§y hoáº·c gáº¯n tÆ°á»ng (tĂ¹y chá»n giĂ¡ treo), giĂºp khĂ´ng gian thu ngĂ¢n luĂ´n ngÄƒn náº¯p vĂ  chuyĂªn nghiá»‡p.',
+		'title' => 'Ứng dụng lắp đặt',
+		'desc' => 'Sở hữu thiết kế hiện đại, gọn đẹp, máy in A400 cho phép đặt trực tiếp trên bàn quầy hoặc gắn tường (tùy chọn giá treo), giúp không gian thu ngân luôn ngăn nắp và chuyên nghiệp.',
 		'items' => array(
 			array(
 				'image' => 'products/a400/etc-a400-printer-applications01.jpg',
-				'label' => 'Äáº·t quáº§y (Counter Top)',
+				'label' => 'Đặt quầy (Counter Top)',
 			),
 			array(
 				'image' => 'products/a400/etc-a400-printer-applications02.jpg',
-				'label' => 'Treo tÆ°á»ng (Wall Mount)',
+				'label' => 'Treo tường (Wall Mount)',
 			),
 		),
 	),
 	'proc_rows' => array(),
 	'specs' => array(
 		array(
-			'group' => 'In áº¥n (Print)',
+			'group' => 'In ấn (Print)',
 			'rows' => array(
 				array(
-					'key' => 'PhÆ°Æ¡ng thá»©c in',
-					'val' => 'In nhiá»‡t trá»±c tiáº¿p (Direct Thermal)',
+					'key' => 'Phương thức in',
+					'val' => 'In nhiệt trực tiếp (Direct Thermal)',
 				),
 				array(
-					'key' => 'Tá»‘c Ä‘á»™ in',
+					'key' => 'Tốc độ in',
 					'val' => '400mm/s',
 				),
 				array(
-					'key' => 'Äá»™ phĂ¢n giáº£i in',
+					'key' => 'Độ phân giải in',
 					'val' => '203 dpi (8dots/mm)',
 				),
 				array(
-					'key' => 'Khá»• in',
+					'key' => 'Khổ in',
 					'val' => '- 3inch :79.5 +/- 0.5mm(3.13 +/- 0.02inch)
 - 2inch: 57.5 +/- 0.5mm(2.26 +/- 0.02inch)
-(TĂ¹y chá»n) 50 +/- 0.5mm(1.96 +/- 0.02inch)',
+(Tùy chọn) 50 +/- 0.5mm(1.96 +/- 0.02inch)',
 				),
 			),
 		),
 		array(
-			'group' => 'PhĂ´ng chá»¯ & MĂ£ váº¡ch (Print Font)',
+			'group' => 'Phông chữ & Mã vạch (Print Font)',
 			'rows' => array(
 				array(
-					'key' => 'KĂ­ch thÆ°á»›c kĂ½ tá»±',
+					'key' => 'Kích thước ký tự',
 					'val' => 'Font A 12 x 24 dots, Font B 9 x 24 dots, Font C 9 x 17 dots',
 				),
 				array(
-					'key' => 'Sá»‘ kĂ½ tá»± má»—i dĂ²ng',
+					'key' => 'Số ký tự mỗi dòng',
 					'val' => 'Font A 48, Font B 64, Font C 64',
 				),
 				array(
-					'key' => 'Bá»™ kĂ½ tá»± há»— trá»£',
+					'key' => 'Bộ ký tự hỗ trợ',
 					'val' => 'Alphanumeric: 95
 Extended Graphics: 128 x 37 Page
 International: 32
 Unicode : UTF-8',
 				),
 				array(
-					'key' => 'Loáº¡i mĂ£ váº¡ch há»— trá»£',
+					'key' => 'Loại mã vạch hỗ trợ',
 					'val' => '1D : CODABAR, CODE39, CODE93, CODE128, EAN-8, EAN-13, ITF, UPC-A, UPC-E
 2D : PDF417, QR Code',
 				),
 				array(
-					'key' => 'Äá»“ há»a & Logo',
+					'key' => 'Đồ họa & Logo',
 					'val' => 'Supporting User-Defined Fonts, Graphics, Logos',
 				),
 			),
 		),
 		array(
-			'group' => 'Giáº¥y in & Váº­t tÆ° (Media)',
+			'group' => 'Giấy in & Vật tư (Media)',
 			'rows' => array(
 				array(
-					'key' => 'Loáº¡i',
-					'val' => 'Giáº¥y in nhiá»‡t dáº¡ng cuá»™n',
+					'key' => 'Loại',
+					'val' => 'Giấy in nhiệt dạng cuộn',
 				),
 				array(
-					'key' => 'CÆ¡ cháº¿ náº¡p giáº¥y',
-					'val' => 'Náº¡p giáº¥y ma sĂ¡t (Ma sĂ¡t (Friction) Feed)',
+					'key' => 'Cơ chế nạp giấy',
+					'val' => 'Nạp giấy ma sát (Ma sát (Friction) Feed)',
 				),
 				array(
-					'key' => 'Kiá»ƒu láº¯p giáº¥y',
-					'val' => 'Tháº£ cuá»™n tiá»‡n lá»£i (Drop-in)',
+					'key' => 'Kiểu lắp giấy',
+					'val' => 'Thả cuộn tiện lợi (Drop-in)',
 				),
 				array(
-					'key' => 'Khá»• giáº¥y há»— trá»£',
+					'key' => 'Khổ giấy hỗ trợ',
 					'val' => '50mm, 58mm, 80mm',
 				),
 				array(
-					'key' => 'ÄÆ°á»ng kĂ­nh cuá»™n giáº¥y',
+					'key' => 'Đường kính cuộn giấy',
 					'val' => 'Max. 83mm',
 				),
 				array(
-					'key' => 'Äá»™ dĂ y giáº¥y',
-					'val' => '70Î¼m',
+					'key' => 'Độ dày giấy',
+					'val' => '70μm',
 				),
 				array(
-					'key' => 'Dao cáº¯t tá»± Ä‘á»™ng',
-					'val' => 'Cáº¯t má»™t pháº§n (Partial cut)',
+					'key' => 'Dao cắt tự động',
+					'val' => 'Cắt một phần (Partial cut)',
 				),
 				array(
-					'key' => 'VĂ¡ch ngÄƒn khá»• giáº¥y',
-					'val' => '2 inch (58mm) (TĂ¹y chá»n)',
+					'key' => 'Vách ngăn khổ giấy',
+					'val' => '2 inch (58mm) (Tùy chọn)',
 				),
 			),
 		),
 		array(
-			'group' => 'Äá»™ bá»n & Tuá»•i thá» (Reliability)',
+			'group' => 'Độ bền & Tuổi thọ (Reliability)',
 			'rows' => array(
 				array(
-					'key' => 'Tuá»•i thá» Ä‘áº§u in (TPH)',
+					'key' => 'Tuổi thọ đầu in (TPH)',
 					'val' => '150km',
 				),
 				array(
-					'key' => 'Dao cáº¯t tá»± Ä‘á»™ng',
-					'val' => '1,5 triá»‡u láº§n cáº¯t',
+					'key' => 'Dao cắt tự động',
+					'val' => '1,5 triệu lần cắt',
 				),
 			),
 		),
 		array(
-			'group' => 'ThĂ´ng sá»‘ chung (General)',
+			'group' => 'Thông số chung (General)',
 			'rows' => array(
 				array(
-					'key' => 'Cá»•ng káº¿t ná»‘i',
+					'key' => 'Cổng kết nối',
 					'val' => '1 x Serial, 1 x USB 2.0, 1 x Ethernet (10/100M)',
 				),
 				array(
-					'key' => 'Há»— trá»£ há»‡ Ä‘iá»u hĂ nh di Ä‘á»™ng',
+					'key' => 'Hỗ trợ hệ điều hành di động',
 					'val' => 'Android, iOS (SDK)',
 				),
 				array(
-					'key' => 'Bá»™ Ä‘á»‡m nháº­n dá»¯ liá»‡u',
+					'key' => 'Bộ đệm nhận dữ liệu',
 					'val' => '2MByte',
 				),
 				array(
-					'key' => 'TrĂ¬nh Ä‘iá»u khiá»ƒn (Driver)',
+					'key' => 'Trình điều khiển (Driver)',
 					'val' => 'Windows Driver, OPOS Driver, Linux CUPS Driver, Virtual COM USB Driver, Utility Program',
 				),
 				array(
-					'key' => 'Pháº§n má»m tiá»‡n Ă­ch',
+					'key' => 'Phần mềm tiện ích',
 					'val' => 'NV',
 				),
 				array(
-					'key' => 'Cáº£m biáº¿n tĂ­ch há»£p',
-					'val' => 'Háº¿t giáº¥y, Má»Ÿ náº¯p,Gáº§n háº¿t giáº¥y',
+					'key' => 'Cảm biến tích hợp',
+					'val' => 'Hết giấy, Mở nắp,Gần hết giấy',
 				),
 				array(
-					'key' => 'Cá»•ng kĂ©t Ä‘á»±ng tiá»n',
+					'key' => 'Cổng két đựng tiền',
 					'val' => '1 Port',
 				),
 				array(
-					'key' => 'Nguá»“n Ä‘iá»‡n',
+					'key' => 'Nguồn điện',
 					'val' => 'Adapter 24V, 2.5A (3Pin DIN Plug)',
 				),
 				array(
-					'key' => 'Nhiá»‡t Ä‘á»™ & Äá»™ áº©m',
-					'val' => 'Hoáº¡t Ä‘á»™ng: 0 ~ 45ÂºC, 10 ~ 80% RH
-Báº£o quáº£n: -20 ~ 60ÂºC, 10 ~ 90% RH',
+					'key' => 'Nhiệt độ & Độ ẩm',
+					'val' => 'Hoạt động: 0 ~ 45ºC, 10 ~ 80% RH
+Bảo quản: -20 ~ 60ºC, 10 ~ 90% RH',
 				),
 				array(
-					'key' => 'TiĂªu chuáº©n an toĂ n',
+					'key' => 'Tiêu chuẩn an toàn',
 					'val' => 'CB, PSE, TELEC, FCC, CE, ENERGY STAR',
 				),
 				array(
-					'key' => 'KĂ­ch thÆ°á»›c (R x C x S)',
+					'key' => 'Kích thước (R x C x S)',
 					'val' => '127 x 133 x 129 (mm), 5 x 5.24 x 5.08 (in)',
 				),
 				array(
-					'key' => 'KĂ­ch thÆ°á»›c Ä‘Ă³ng gĂ³i',
+					'key' => 'Kích thước đóng gói',
 					'val' => '267 x 186 x 187 (mm), 10.51 x 7.32 x 7.36 (in)',
 				),
 				array(
-					'key' => 'Trá»ng lÆ°á»£ng',
+					'key' => 'Trọng lượng',
 					'val' => 'Prime Model : 752g, 1.65 lbs
 Standard Model : 746g, 1.64 lbs',
 				),
 				array(
-					'key' => 'MĂ u sáº¯c',
-					'val' => 'XĂ¡m Ä‘áº­m (Dark Grey), Tráº¯ng',
+					'key' => 'Màu sắc',
+					'val' => 'Xám đậm (Dark Grey), Trắng',
 				),
 				array(
-					'key' => 'TĂ¹y chá»n má»Ÿ rá»™ng',
+					'key' => 'Tùy chọn mở rộng',
 					'val' => 'Wi-Fi : IEEE 802.11 b/g/n(2.4GHz only) support Wi-Fi optional customization
 Bluetooth : V5.2 support Wi-Fi optional customization',
 				),
 				array(
-					'key' => 'GiĂ¡ treo tÆ°á»ng VESA',
-					'val' => 'TĂ¹y chá»n',
+					'key' => 'Giá treo tường VESA',
+					'val' => 'Tùy chọn',
 				),
 			),
 		),

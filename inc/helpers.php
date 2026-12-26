@@ -124,7 +124,7 @@ function posbank_vn_default_settings() {
 		'company_name'          => 'Công Ty TNHH Thương Mại Và Dịch Vụ Tổng Hợp Multimex Việt Nam',
 		'short_name'            => 'Multimex Việt Nam',
 		'tax_code'              => '0107267493',
-		'address_hn'            => 'Lô 18 Khu Đô Thị Định Công, Quận Hoàng Mai, Tp. Hà Nội',
+		'address_hn'            => 'Số 24 ngách 1/34 Phan Đình Giót, Phường Phương Liệt, TP. Hà Nội',
 		'map_hn'                => '',
 		'address_dn'            => 'Số 276/5 đường Hải Phòng, Quận Thanh Khê, Tp. Đà Nẵng',
 		'map_dn'                => '',

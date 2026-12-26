@@ -1,6 +1,6 @@
 <?php
 /**
- * Dá»¯ liá»‡u Landing Page 1:1 posbank.com (Ä‘Ă£ Viá»‡t hĂ³a 100%) cho A6E.
+ * Dữ liệu Landing Page 1:1 posbank.com (đã Việt hóa 100%) cho A6E.
  *
  * @package hello-elementor-child
  */
@@ -13,86 +13,86 @@ return array(
 	'slug' => 'a6e',
 	'css_class' => 'a6e-pos-printer',
 	'model' => 'A6E',
-	'cat_label' => 'MĂY IN HĂ“A ÄÆ N',
+	'cat_label' => 'MÁY IN HÓA ĐƠN',
 	'cat_icon' => 'assets/image/ico/ico-hardware-list12.png',
 	'datasheet_url' => '',
-	'datasheet_title' => 'TĂ i liá»‡u thĂ´ng sá»‘ ká»¹ thuáº­t A6E (Data Sheet)',
-	'datasheet_desc' => 'TĂ i liá»‡u thĂ´ng sá»‘ ká»¹ thuáº­t chĂ­nh hĂ£ng cho mĂ¡y in hĂ³a Ä‘Æ¡n nhiá»‡t A6E.',
+	'datasheet_title' => 'Tài liệu thông số kỹ thuật A6E (Data Sheet)',
+	'datasheet_desc' => 'Tài liệu thông số kỹ thuật chính hãng cho máy in hóa đơn nhiệt A6E.',
 	'datasheet_date' => '01/03/2026',
 	'hero' => array(
-		'title' => 'MĂY IN HĂ“A ÄÆ N A6E',
-		'desc' => 'A6E lĂ  máº«u mĂ¡y in hĂ³a Ä‘Æ¡n POS thiáº¿t káº¿ thanh lá»‹ch, nhá» gá»n cá»§a POSBANK, giĂºp quáº§y thu ngĂ¢n thĂªm gá»n Ä‘áº¹p vĂ  tinh táº¿. Há»— trá»£ 2 khá»• giáº¥y 2 inch & 3 inch, tá»‘c Ä‘á»™ in nhanh 220 mm/giĂ¢y á»Ÿ Ä‘á»™ phĂ¢n giáº£i 203 dpi, tĂ­ch há»£p dao cáº¯t tá»± Ä‘á»™ng vĂ  3 kiá»ƒu chuĂ´ng bĂ¡o giai Ä‘iá»‡u tiá»‡n lá»£i.',
+		'title' => 'MÁY IN HÓA ĐƠN A6E',
+		'desc' => 'A6E là mẫu máy in hóa đơn POS thiết kế thanh lịch, nhỏ gọn của POSBANK, giúp quầy thu ngân thêm gọn đẹp và tinh tế. Hỗ trợ 2 khổ giấy 2 inch & 3 inch, tốc độ in nhanh 220 mm/giây ở độ phân giải 203 dpi, tích hợp dao cắt tự động và 3 kiểu chuông báo giai điệu tiện lợi.',
 		'bg' => 'products/a6e/bg-fea-intro-a6s-pos-printer.jpg',
 	),
 	'versatile' => array(
-		'slogan' => 'Gá»ŒN GĂ€NG Â· ÄÆ N GIáº¢N Â· THANH Lá»CH',
+		'slogan' => 'GỌN GÀNG · ĐƠN GIẢN · THANH LỊCH',
 		'desc' => '',
 		'items' => array(
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-a8-pos-printer-list03.png',
-				'label' => 'In nhiá»‡t trá»±c tiáº¿p 2" & 3"<br>tĂ­ch há»£p dao cáº¯t tá»± Ä‘á»™ng',
+				'label' => 'In nhiệt trực tiếp 2" & 3"<br>tích hợp dao cắt tự động',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list73.png',
-				'label' => 'Thiáº¿t káº¿ nhá» gá»n tiáº¿t kiá»‡m<br>diá»‡n tĂ­ch máº·t quáº§y',
+				'label' => 'Thiết kế nhỏ gọn tiết kiệm<br>diện tích mặt quầy',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list20.png',
-				'label' => 'Äa cáº£m biáº¿n thĂ´ng minh<br>(Háº¿t giáº¥y, Má»Ÿ náº¯p, Váº¡ch Ä‘en)',
+				'label' => 'Đa cảm biến thông minh<br>(Hết giấy, Mở nắp, Vạch đen)',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list75.png',
-				'label' => 'Tá»‘c Ä‘á»™ in nhanh<br>220 mm/giĂ¢y',
+				'label' => 'Tốc độ in nhanh<br>220 mm/giây',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list48.png',
-				'label' => 'Äá»™ phĂ¢n giáº£i sáº¯c nĂ©t<br>lĂªn tá»›i 203 dpi',
+				'label' => 'Độ phân giải sắc nét<br>lên tới 203 dpi',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list34.png',
-				'label' => 'Thay giáº¥y tháº£ cuá»™n<br>Drop-in tiá»‡n lá»£i',
+				'label' => 'Thay giấy thả cuộn<br>Drop-in tiện lợi',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list32.png',
-				'label' => 'TĂ­ch há»£p 3 kiá»ƒu chuĂ´ng<br>nháº¡c bĂ¡o Ä‘Æ¡n hĂ ng',
+				'label' => 'Tích hợp 3 kiểu chuông<br>nhạc báo đơn hàng',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list36.png',
-				'label' => 'Äá»§ 3 cá»•ng tiĂªu chuáº©n<br>USB + Serial + Ethernet',
+				'label' => 'Đủ 3 cổng tiêu chuẩn<br>USB + Serial + Ethernet',
 			),
 		),
 	),
 	'display' => array(
-		'title' => 'HIá»†U NÄ‚NG IN',
-		'headline' => 'Tá»‘c Ä‘á»™ in nhanh 220 mm/giĂ¢y sáº¯c nĂ©t',
-		'desc' => 'A6E Ä‘áº¡t tá»‘c Ä‘á»™ in 220 mm/giĂ¢y giĂºp phá»¥c vá»¥ khĂ¡ch hĂ ng nhanh chĂ³ng trong cĂ¡c cá»­a hĂ ng bĂ¡n láº» vĂ  nhĂ  hĂ ng Ä‘Ă´ng khĂ¡ch. Äá»™ phĂ¢n giáº£i 203 dpi Ä‘áº£m báº£o kĂ½ tá»±, mĂ£ váº¡ch vĂ  logo hiá»ƒn thá»‹ sáº¯c nĂ©t trĂªn tá»«ng tá» hĂ³a Ä‘Æ¡n.',
+		'title' => 'HIỆU NĂNG IN',
+		'headline' => 'Tốc độ in nhanh 220 mm/giây sắc nét',
+		'desc' => 'A6E đạt tốc độ in 220 mm/giây giúp phục vụ khách hàng nhanh chóng trong các cửa hàng bán lẻ và nhà hàng đông khách. Độ phân giải 203 dpi đảm bảo ký tự, mã vạch và logo hiển thị sắc nét trên từng tờ hóa đơn.',
 		'bg' => 'products/a6e/bg-fea-display-a6s-pos-printer.jpg',
 		'metrics' => array(),
 	),
 	'key_features' => array(
-		'title' => 'TĂNH NÄ‚NG Ná»”I Báº¬T',
-		'headline' => 'Tá»I Æ¯U CHI PHĂ & TIá»†N Dá»¤NG',
+		'title' => 'TÍNH NĂNG NỔI BẬT',
+		'headline' => 'TỐI ƯU CHI PHÍ & TIỆN DỤNG',
 		'items' => array(
 			array(
-				'cate' => 'Äá»˜ TIN Cáº¬Y',
-				'title' => 'Váº­n hĂ nh bá»n bá»‰ lĂ¢u dĂ i',
-				'desc' => 'Vá»›i tuá»•i thá» MCBF 80.000 giá», Ä‘áº§u in nhiá»‡t bá»n bá»‰ 100 km vĂ  dao cáº¯t tá»± Ä‘á»™ng 1,5 triá»‡u láº§n cáº¯t, A6E Ä‘Ă¡p á»©ng á»•n Ä‘á»‹nh nhu cáº§u in hĂ³a Ä‘Æ¡n liĂªn tá»¥c má»—i ngĂ y.',
+				'cate' => 'ĐỘ TIN CẬY',
+				'title' => 'Vận hành bền bỉ lâu dài',
+				'desc' => 'Với tuổi thọ MCBF 80.000 giờ, đầu in nhiệt bền bỉ 100 km và dao cắt tự động 1,5 triệu lần cắt, A6E đáp ứng ổn định nhu cầu in hóa đơn liên tục mỗi ngày.',
 				'image' => 'products/a6e/etc-a6s-pos-printer-key-item01.jpg',
 				'even' => false,
 			),
 			array(
-				'cate' => 'LINH HOáº T',
-				'title' => 'ThĂ¢n thiá»‡n & dá»… dĂ ng tĂ¹y chá»‰nh',
-				'desc' => 'Cho phĂ©p chuyá»ƒn Ä‘á»•i linh hoáº¡t giá»¯a cuá»™n giáº¥y 58 mm (2 inch) vĂ  80 mm (3 inch) báº±ng vĂ¡ch ngÄƒn Ä‘i kĂ¨m, Ä‘á»“ng thá»i há»— trá»£ cáº£ kiá»ƒu Ä‘áº·t quáº§y láº«n treo tÆ°á»ng gá»n gĂ ng.',
+				'cate' => 'LINH HOẠT',
+				'title' => 'Thân thiện & dễ dàng tùy chỉnh',
+				'desc' => 'Cho phép chuyển đổi linh hoạt giữa cuộn giấy 58 mm (2 inch) và 80 mm (3 inch) bằng vách ngăn đi kèm, đồng thời hỗ trợ cả kiểu đặt quầy lẫn treo tường gọn gàng.',
 				'image' => 'products/a6e/etc-a6s-pos-printer-key-item02.jpg',
 				'even' => true,
 			),
 		),
 	),
 	'options' => array(
-		'cate' => 'Káº¾T Ná»I',
-		'title' => 'Káº¿t ná»‘i Ä‘a dáº¡ng & dá»… tĂ­ch há»£p',
-		'desc' => 'A6E tĂ­ch há»£p sáºµn 3 chuáº©n giao tiáº¿p USB 2.0, Serial (DB9) vĂ  Ethernet (10/100M), cung cáº¥p Ä‘áº§y Ä‘á»§ trĂ¬nh Ä‘iá»u khiá»ƒn cho Windows, OPOS, JPOS, Linux CUPS, Mac vĂ  Android.',
+		'cate' => 'KẾT NỐI',
+		'title' => 'Kết nối đa dạng & dễ tích hợp',
+		'desc' => 'A6E tích hợp sẵn 3 chuẩn giao tiếp USB 2.0, Serial (DB9) và Ethernet (10/100M), cung cấp đầy đủ trình điều khiển cho Windows, OPOS, JPOS, Linux CUPS, Mac và Android.',
 		'bg' => 'products/a6e/bg-fea-options-a6s-pos-printer.jpg',
 		'cards' => array(
 			array(
@@ -110,174 +110,174 @@ return array(
 		),
 	),
 	'applications' => array(
-		'title' => 'á»¨ng dá»¥ng láº¯p Ä‘áº·t',
-		'desc' => 'A6E cĂ³ thá»ƒ Ä‘áº·t gá»n trĂªn máº·t quáº§y hoáº·c treo tÆ°á»ng linh hoáº¡t theo bá»‘ trĂ­ cá»­a hĂ ng, mang Ä‘áº¿n tráº£i nghiá»‡m váº­n hĂ nh tin cáº­y vá»›i Ä‘áº§y Ä‘á»§ tĂ­nh nÄƒng cá»§a má»™t mĂ¡y in POS tiĂªu chuáº©n.',
+		'title' => 'Ứng dụng lắp đặt',
+		'desc' => 'A6E có thể đặt gọn trên mặt quầy hoặc treo tường linh hoạt theo bố trí cửa hàng, mang đến trải nghiệm vận hành tin cậy với đầy đủ tính năng của một máy in POS tiêu chuẩn.',
 		'items' => array(
 			array(
 				'image' => 'products/a6e/etc-a6s-printer-applications01.jpg',
-				'label' => 'Äáº·t quáº§y (Counter Top)',
+				'label' => 'Đặt quầy (Counter Top)',
 			),
 			array(
 				'image' => 'products/a6e/etc-a6s-printer-applications02.jpg',
-				'label' => 'Treo tÆ°á»ng (Wall Mount)',
+				'label' => 'Treo tường (Wall Mount)',
 			),
 		),
 	),
 	'proc_rows' => array(),
 	'specs' => array(
 		array(
-			'group' => 'In áº¥n (Print)',
+			'group' => 'In ấn (Print)',
 			'rows' => array(
 				array(
-					'key' => 'PhÆ°Æ¡ng thá»©c in',
-					'val' => 'In nhiá»‡t trá»±c tiáº¿p (Direct Thermal)',
+					'key' => 'Phương thức in',
+					'val' => 'In nhiệt trực tiếp (Direct Thermal)',
 				),
 				array(
-					'key' => 'Tá»‘c Ä‘á»™ in',
+					'key' => 'Tốc độ in',
 					'val' => '220 mm/s',
 				),
 				array(
-					'key' => 'Äá»™ phĂ¢n giáº£i in',
+					'key' => 'Độ phân giải in',
 					'val' => '203 dpi (8dots/mm)',
 				),
 				array(
-					'key' => 'Khá»• in',
+					'key' => 'Khổ in',
 					'val' => '72mm / 48mm',
 				),
 			),
 		),
 		array(
-			'group' => 'PhĂ´ng chá»¯ & MĂ£ váº¡ch (Print Font)',
+			'group' => 'Phông chữ & Mã vạch (Print Font)',
 			'rows' => array(
 				array(
-					'key' => 'KĂ­ch thÆ°á»›c kĂ½ tá»±',
+					'key' => 'Kích thước ký tự',
 					'val' => 'Font A 12 x 24 dots, Font B 9 x 17 dots',
 				),
 				array(
-					'key' => 'Sá»‘ kĂ½ tá»± má»—i dĂ²ng',
+					'key' => 'Số ký tự mỗi dòng',
 					'val' => 'Font A 48, Font B 64',
 				),
 				array(
-					'key' => 'Bá»™ kĂ½ tá»± há»— trá»£',
+					'key' => 'Bộ ký tự hỗ trợ',
 					'val' => 'Alphanumeric : 95,
 Extended Graphics : 128 x 18 Page
 International : 16',
 				),
 				array(
-					'key' => 'Loáº¡i mĂ£ váº¡ch há»— trá»£',
+					'key' => 'Loại mã vạch hỗ trợ',
 					'val' => '1D : UPC-A, UPC-E, EAN8, EAN13, CODE39, ITF, CODEBAR, CODE193, CODE128
 2D : QR Code, PDF417',
 				),
 				array(
-					'key' => 'Äá»“ há»a & Logo',
+					'key' => 'Đồ họa & Logo',
 					'val' => 'Supporting User-Defined Fonts, Graphics, Logos',
 				),
 			),
 		),
 		array(
-			'group' => 'Giáº¥y in & Váº­t tÆ° (Media)',
+			'group' => 'Giấy in & Vật tư (Media)',
 			'rows' => array(
 				array(
-					'key' => 'Loáº¡i',
-					'val' => 'Giáº¥y in nhiá»‡t dáº¡ng cuá»™n',
+					'key' => 'Loại',
+					'val' => 'Giấy in nhiệt dạng cuộn',
 				),
 				array(
-					'key' => 'CÆ¡ cháº¿ náº¡p giáº¥y',
-					'val' => 'Ma sĂ¡t (Friction)',
+					'key' => 'Cơ chế nạp giấy',
+					'val' => 'Ma sát (Friction)',
 				),
 				array(
-					'key' => 'Kiá»ƒu láº¯p giáº¥y',
-					'val' => 'Tháº£ cuá»™n tiá»‡n lá»£i (Drop-in)',
+					'key' => 'Kiểu lắp giấy',
+					'val' => 'Thả cuộn tiện lợi (Drop-in)',
 				),
 				array(
-					'key' => 'Khá»• giáº¥y há»— trá»£',
+					'key' => 'Khổ giấy hỗ trợ',
 					'val' => '80mm / 58mm',
 				),
 				array(
-					'key' => 'ÄÆ°á»ng kĂ­nh cuá»™n giáº¥y',
+					'key' => 'Đường kính cuộn giấy',
 					'val' => 'Max. 80mm',
 				),
 				array(
-					'key' => 'Äá»™ dĂ y giáº¥y',
+					'key' => 'Độ dày giấy',
 					'val' => '0.06 ~ 0.08mm',
 				),
 				array(
-					'key' => 'Dao cáº¯t tá»± Ä‘á»™ng',
-					'val' => 'Cáº¯t má»™t pháº§n (Partial cut)',
+					'key' => 'Dao cắt tự động',
+					'val' => 'Cắt một phần (Partial cut)',
 				),
 				array(
-					'key' => 'VĂ¡ch ngÄƒn khá»• giáº¥y',
+					'key' => 'Vách ngăn khổ giấy',
 					'val' => '2 inch (58mm)',
 				),
 			),
 		),
 		array(
-			'group' => 'Äá»™ bá»n & Tuá»•i thá» (Reliability)',
+			'group' => 'Độ bền & Tuổi thọ (Reliability)',
 			'rows' => array(
 				array(
-					'key' => 'Äá»™ tin cáº­y (MCBF)',
+					'key' => 'Độ tin cậy (MCBF)',
 					'val' => '80,000H',
 				),
 				array(
-					'key' => 'Tuá»•i thá» Ä‘áº§u in (TPH)',
+					'key' => 'Tuổi thọ đầu in (TPH)',
 					'val' => '100km',
 				),
 				array(
-					'key' => 'Dao cáº¯t tá»± Ä‘á»™ng',
-					'val' => '1,5 triá»‡u láº§n cáº¯t',
+					'key' => 'Dao cắt tự động',
+					'val' => '1,5 triệu lần cắt',
 				),
 			),
 		),
 		array(
-			'group' => 'ThĂ´ng sá»‘ chung (General)',
+			'group' => 'Thông số chung (General)',
 			'rows' => array(
 				array(
-					'key' => 'Cá»•ng káº¿t ná»‘i',
+					'key' => 'Cổng kết nối',
 					'val' => '1 x USB 2.0, 1 x Serial(DB9), 1 x Ethernet(10/100M)',
 				),
 				array(
-					'key' => 'Há»— trá»£ há»‡ Ä‘iá»u hĂ nh di Ä‘á»™ng',
+					'key' => 'Hỗ trợ hệ điều hành di động',
 					'val' => 'Android',
 				),
 				array(
-					'key' => 'TrĂ¬nh Ä‘iá»u khiá»ƒn (Driver)',
+					'key' => 'Trình điều khiển (Driver)',
 					'val' => 'Windows / OPOS / JPOS / Linux Cups / Mac/ Virtual COM USB Driver',
 				),
 				array(
-					'key' => 'Pháº§n má»m tiá»‡n Ă­ch',
+					'key' => 'Phần mềm tiện ích',
 					'val' => 'Configuration Utility (Config, Interface, NV, Blackmark)',
 				),
 				array(
-					'key' => 'Cáº£m biáº¿n tĂ­ch há»£p',
-					'val' => 'Háº¿t giáº¥y, Má»Ÿ náº¯p, Äen Mark',
+					'key' => 'Cảm biến tích hợp',
+					'val' => 'Hết giấy, Mở nắp, Đen Mark',
 				),
 				array(
-					'key' => 'Nguá»“n Ä‘iá»‡n',
+					'key' => 'Nguồn điện',
 					'val' => 'Adapter 24V, 2.5A (3Pin DIN Plug)',
 				),
 				array(
-					'key' => 'Nhiá»‡t Ä‘á»™ & Äá»™ áº©m',
-					'val' => 'Hoáº¡t Ä‘á»™ng: 0 ~ 45ÂºC, 10 ~ 80% RH
-Báº£o quáº£n: -10 ~ 60ÂºC, 10 ~ 90% RH',
+					'key' => 'Nhiệt độ & Độ ẩm',
+					'val' => 'Hoạt động: 0 ~ 45ºC, 10 ~ 80% RH
+Bảo quản: -10 ~ 60ºC, 10 ~ 90% RH',
 				),
 				array(
-					'key' => 'TiĂªu chuáº©n an toĂ n',
-					'val' => 'Theo cáº¥u hĂ¬nh dá»± Ă¡n',
+					'key' => 'Tiêu chuẩn an toàn',
+					'val' => 'Theo cấu hình dự án',
 				),
 				array(
-					'key' => 'KĂ­ch thÆ°á»›c (R x S x C)',
+					'key' => 'Kích thước (R x S x C)',
 					'val' => '130 x 131 x 173 (mm), 5.12 x 5.16 x 6.81 (in)',
 				),
 				array(
-					'key' => 'KĂ­ch thÆ°á»›c Ä‘Ă³ng gĂ³i',
+					'key' => 'Kích thước đóng gói',
 					'val' => '291 x 178 x 170 (mm), 11.46 x 7.01 x 6.69 (in)',
 				),
 				array(
-					'key' => 'Trá»ng lÆ°á»£ng',
+					'key' => 'Trọng lượng',
 					'val' => '938g, 2.07 lbs',
 				),
 				array(
-					'key' => 'MĂ u sáº¯c',
+					'key' => 'Màu sắc',
 					'val' => '1,816g, 4.00 lbs',
 				),
 			),

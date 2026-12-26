@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'POSBANK_VN_SETUP_VERSION', '1.0.18' );
+define( 'POSBANK_VN_SETUP_VERSION', '1.0.20' );
 
 /**
  * Lưu field ACF an toàn khi auto-seed (hoạt động ngay cả khi ACF chưa nạp hook).
@@ -1445,7 +1445,10 @@ function posbank_vn_migrate_sync_official_home_113() {
 			$saved[ $k ] = $defaults[ $k ];
 		}
 	}
-	// Reset link map cũ nếu từng lưu map của địa chỉ cũ.
+	// Reset link map HN cũ nếu từng lưu map của địa chỉ cũ.
+	if ( ! empty( $saved['map_hn'] ) && false !== stripos( (string) $saved['map_hn'], 'Dinh+Cong' ) ) {
+		$saved['map_hn'] = '';
+	}
 	update_option( 'pbvn_site_settings', $saved );
 
 	// 2. Đồng bộ 4 bài tin chính gốc từ posbank.com vào CPT posbank_news.

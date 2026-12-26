@@ -1,6 +1,6 @@
 <?php
 /**
- * Dá»¯ liá»‡u Landing Page 1:1 posbank.com (Ä‘Ă£ Viá»‡t hĂ³a 100%) cho A250.
+ * Dữ liệu Landing Page 1:1 posbank.com (đã Việt hóa 100%) cho A250.
  *
  * @package hello-elementor-child
  */
@@ -13,86 +13,86 @@ return array(
 	'slug' => 'a250',
 	'css_class' => 'a250-pos-printer',
 	'model' => 'A250',
-	'cat_label' => 'MĂY IN HĂ“A ÄÆ N',
+	'cat_label' => 'MÁY IN HÓA ĐƠN',
 	'cat_icon' => 'assets/image/ico/ico-hardware-list12.png',
 	'datasheet_url' => 'https://file.spqms.co.kr/download/down.html?4303_201538',
-	'datasheet_title' => 'TĂ i liá»‡u thĂ´ng sá»‘ ká»¹ thuáº­t A250 (Data Sheet)',
-	'datasheet_desc' => 'TĂ i liá»‡u thĂ´ng sá»‘ ká»¹ thuáº­t chĂ­nh hĂ£ng cho mĂ¡y in hĂ³a Ä‘Æ¡n nhiá»‡t tá»‘c Ä‘á»™ cao A250.',
+	'datasheet_title' => 'Tài liệu thông số kỹ thuật A250 (Data Sheet)',
+	'datasheet_desc' => 'Tài liệu thông số kỹ thuật chính hãng cho máy in hóa đơn nhiệt tốc độ cao A250.',
 	'datasheet_date' => '01/03/2026',
 	'hero' => array(
-		'title' => 'MĂY IN HĂ“A ÄÆ N A250',
-		'desc' => 'A250 lĂ  dĂ²ng mĂ¡y in hĂ³a Ä‘Æ¡n nhiá»‡t hiá»‡u nÄƒng cao Ä‘áº¡t tá»‘c Ä‘á»™ in nhanh 250 mm/giĂ¢y, Ä‘Ă¡p á»©ng trá»n váº¹n nhu cáº§u váº­n hĂ nh táº¡i nhĂ  hĂ ng, quĂ¡n cĂ  phĂª vĂ  chuá»—i bĂ¡n láº». Há»— trá»£ 2 khá»• giáº¥y 2 inch vĂ  3 inch cĂ¹ng Ä‘áº§y Ä‘á»§ SDK cho Windows, Android vĂ  iOS.',
+		'title' => 'MÁY IN HÓA ĐƠN A250',
+		'desc' => 'A250 là dòng máy in hóa đơn nhiệt hiệu năng cao đạt tốc độ in nhanh 250 mm/giây, đáp ứng trọn vẹn nhu cầu vận hành tại nhà hàng, quán cà phê và chuỗi bán lẻ. Hỗ trợ 2 khổ giấy 2 inch và 3 inch cùng đầy đủ SDK cho Windows, Android và iOS.',
 		'bg' => 'products/a250/bg-intro-A250.jpg',
 	),
 	'versatile' => array(
-		'slogan' => 'HIá»†N Äáº I Â· NHANH CHĂ“NG Â· HIá»†U QUáº¢',
+		'slogan' => 'HIỆN ĐẠI · NHANH CHÓNG · HIỆU QUẢ',
 		'desc' => '',
 		'items' => array(
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-a8-pos-printer-list03.png',
-				'label' => 'In nhiá»‡t trá»±c tiáº¿p 2" & 3"<br>tĂ­ch há»£p dao cáº¯t tá»± Ä‘á»™ng',
+				'label' => 'In nhiệt trực tiếp 2" & 3"<br>tích hợp dao cắt tự động',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list73.png',
-				'label' => 'Thiáº¿t káº¿ khá»‘i vuĂ´ng gá»n gĂ ng<br>cho quáº§y thu ngĂ¢n nhá» háº¹p',
+				'label' => 'Thiết kế khối vuông gọn gàng<br>cho quầy thu ngân nhỏ hẹp',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list20.png',
-				'label' => 'Äa cáº£m biáº¿n thĂ´ng minh<br>(Háº¿t giáº¥y, Má»Ÿ náº¯p, Váº¡ch Ä‘en)',
+				'label' => 'Đa cảm biến thông minh<br>(Hết giấy, Mở nắp, Vạch đen)',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list75.png',
-				'label' => 'Tá»‘c Ä‘á»™ in nhanh<br>250 mm/giĂ¢y',
+				'label' => 'Tốc độ in nhanh<br>250 mm/giây',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list48.png',
-				'label' => 'Äá»™ phĂ¢n giáº£i sáº¯c nĂ©t<br>203 dpi (8 dots/mm)',
+				'label' => 'Độ phân giải sắc nét<br>203 dpi (8 dots/mm)',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list34.png',
-				'label' => 'Thay giáº¥y tháº£ cuá»™n<br>Drop-in cá»±c nhanh',
+				'label' => 'Thay giấy thả cuộn<br>Drop-in cực nhanh',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list32.png',
-				'label' => 'Há»— trá»£ cĂ²i bĂ¡o<br>bĂªn ngoĂ i (Buzzer)',
+				'label' => 'Hỗ trợ còi báo<br>bên ngoài (Buzzer)',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list36.png',
-				'label' => 'Äá»§ 3 cá»•ng tiĂªu chuáº©n<br>USB + Serial + Ethernet',
+				'label' => 'Đủ 3 cổng tiêu chuẩn<br>USB + Serial + Ethernet',
 			),
 		),
 	),
 	'display' => array(
-		'title' => 'HIá»†U NÄ‚NG IN',
-		'headline' => 'Tá»‘c Ä‘á»™ in á»•n Ä‘á»‹nh 250 mm/giĂ¢y',
-		'desc' => 'A250 Ä‘Ă¡p á»©ng nhanh nhu cáº§u xuáº¥t hĂ³a Ä‘Æ¡n liĂªn tá»¥c giá» cao Ä‘iá»ƒm vá»›i tá»‘c Ä‘á»™ 250 mm/giĂ¢y vĂ  Ä‘á»™ phĂ¢n giáº£i 203 dpi sáº¯c nĂ©t, há»— trá»£ linh hoáº¡t khá»• giáº¥y 50 mm, 58 mm vĂ  80 mm.',
+		'title' => 'HIỆU NĂNG IN',
+		'headline' => 'Tốc độ in ổn định 250 mm/giây',
+		'desc' => 'A250 đáp ứng nhanh nhu cầu xuất hóa đơn liên tục giờ cao điểm với tốc độ 250 mm/giây và độ phân giải 203 dpi sắc nét, hỗ trợ linh hoạt khổ giấy 50 mm, 58 mm và 80 mm.',
 		'bg' => 'products/a250/bg-performence-A250.jpg',
 		'metrics' => array(),
 	),
 	'key_features' => array(
-		'title' => 'TĂNH NÄ‚NG Ná»”I Báº¬T',
-		'headline' => 'Bá»€N Bá»ˆ & Tá»I Æ¯U CHI PHĂ Váº¬N HĂ€NH',
+		'title' => 'TÍNH NĂNG NỔI BẬT',
+		'headline' => 'BỀN BỈ & TỐI ƯU CHI PHÍ VẬN HÀNH',
 		'items' => array(
 			array(
-				'cate' => 'Äá»˜ Bá»€N CAO',
-				'title' => 'Äá»™ tin cáº­y vÆ°á»£t trá»™i cho váº­n hĂ nh dĂ i háº¡n',
-				'desc' => 'A250 Ä‘Æ°á»£c thiáº¿t káº¿ cho mĂ´i trÆ°á»ng in hĂ³a Ä‘Æ¡n cÆ°á»ng Ä‘á»™ cao vá»›i MCBF Ä‘áº¡t 60 triá»‡u dĂ²ng, tuá»•i thá» Ä‘áº§u in nhiá»‡t 150 km vĂ  Ä‘á»™ bá»n dao cáº¯t tá»± Ä‘á»™ng lĂªn tá»›i 2 triá»‡u láº§n cáº¯t.',
+				'cate' => 'ĐỘ BỀN CAO',
+				'title' => 'Độ tin cậy vượt trội cho vận hành dài hạn',
+				'desc' => 'A250 được thiết kế cho môi trường in hóa đơn cường độ cao với MCBF đạt 60 triệu dòng, tuổi thọ đầu in nhiệt 150 km và độ bền dao cắt tự động lên tới 2 triệu lần cắt.',
 				'image' => 'products/a250/etc-key-item01-A250.jpg',
 				'even' => false,
 			),
 			array(
-				'cate' => 'THĂ‚N THIá»†N NGÆ¯á»œI DĂ™NG',
-				'title' => 'Thao tĂ¡c Ä‘Æ¡n giáº£n & láº¯p Ä‘áº·t Ä‘a dáº¡ng',
-				'desc' => 'Há»— trá»£ cáº£ 2 khá»• giáº¥y nhiá»‡t 2 inch vĂ  3 inch vá»›i cÆ¡ cháº¿ tháº£ cuá»™n Drop-in tiá»‡n lá»£i. Dá»… dĂ ng bá»‘ trĂ­ Ä‘áº·t bĂ n thu ngĂ¢n hoáº·c gáº¯n tÆ°á»ng (tĂ¹y chá»n) tĂ¹y theo khĂ´ng gian cá»­a hĂ ng.',
+				'cate' => 'THÂN THIỆN NGƯỜI DÙNG',
+				'title' => 'Thao tác đơn giản & lắp đặt đa dạng',
+				'desc' => 'Hỗ trợ cả 2 khổ giấy nhiệt 2 inch và 3 inch với cơ chế thả cuộn Drop-in tiện lợi. Dễ dàng bố trí đặt bàn thu ngân hoặc gắn tường (tùy chọn) tùy theo không gian cửa hàng.',
 				'image' => 'products/a250/etc-key-item02-A250.jpg',
 				'even' => true,
 			),
 		),
 	),
 	'options' => array(
-		'cate' => 'Káº¾T Ná»I',
-		'title' => 'Káº¿t ná»‘i Ä‘a dáº¡ng & há»— trá»£ Ä‘a ná»n táº£ng',
-		'desc' => 'A250 tÆ°Æ¡ng thĂ­ch vá»›i cĂ¡c ná»n táº£ng Windows, Linux, Android vĂ  iOS. Há»— trá»£ Ä‘áº§y Ä‘á»§ USB, Serial, Ethernet cĂ¹ng tĂ¹y chá»n má»Ÿ rá»™ng khĂ´ng dĂ¢y Bluetooth 5.2 vĂ  Wi-Fi 2.4GHz.',
+		'cate' => 'KẾT NỐI',
+		'title' => 'Kết nối đa dạng & hỗ trợ đa nền tảng',
+		'desc' => 'A250 tương thích với các nền tảng Windows, Linux, Android và iOS. Hỗ trợ đầy đủ USB, Serial, Ethernet cùng tùy chọn mở rộng không dây Bluetooth 5.2 và Wi-Fi 2.4GHz.',
 		'bg' => 'products/a250/etc-key-connectivity-A250.jpg',
 		'cards' => array(
 			array(
@@ -118,115 +118,115 @@ return array(
 		),
 	),
 	'applications' => array(
-		'title' => 'á»¨ng dá»¥ng láº¯p Ä‘áº·t',
-		'desc' => 'Kiá»ƒu dĂ¡ng khá»‘i vuĂ´ng tinh táº¿ giĂºp mĂ¡y in A250 gá»n gĂ ng trĂªn má»i máº·t quáº§y hoáº·c gáº¯n tÆ°á»ng (tĂ¹y chá»n), tá»‘i Æ°u hĂ³a diá»‡n tĂ­ch khu vá»±c thu ngĂ¢n vĂ  báº¿p.',
+		'title' => 'Ứng dụng lắp đặt',
+		'desc' => 'Kiểu dáng khối vuông tinh tế giúp máy in A250 gọn gàng trên mọi mặt quầy hoặc gắn tường (tùy chọn), tối ưu hóa diện tích khu vực thu ngân và bếp.',
 		'items' => array(
 			array(
 				'image' => 'products/a250/bg-fea-application01-A250.jpg',
-				'label' => 'Äáº·t quáº§y (Counter Top)',
+				'label' => 'Đặt quầy (Counter Top)',
 			),
 			array(
 				'image' => 'products/a250/bg-fea-application02-A250.jpg',
-				'label' => 'Treo tÆ°á»ng (Wall Mount)',
+				'label' => 'Treo tường (Wall Mount)',
 			),
 		),
 	),
 	'proc_rows' => array(),
 	'specs' => array(
 		array(
-			'group' => 'In áº¥n (Print)',
+			'group' => 'In ấn (Print)',
 			'rows' => array(
 				array(
-					'key' => 'PhÆ°Æ¡ng thá»©c in',
-					'val' => 'In nhiá»‡t trá»±c tiáº¿p (Direct Thermal)',
+					'key' => 'Phương thức in',
+					'val' => 'In nhiệt trực tiếp (Direct Thermal)',
 				),
 				array(
-					'key' => 'Tá»‘c Ä‘á»™ in',
+					'key' => 'Tốc độ in',
 					'val' => '250 mm/s',
 				),
 				array(
-					'key' => 'Äá»™ phĂ¢n giáº£i in',
+					'key' => 'Độ phân giải in',
 					'val' => '203 dpi (8 dots/mm)',
 				),
 				array(
-					'key' => 'Khá»• in',
-					'val' => '3 inch: 79,5 Â± 0,5 mm / 2 inch: 57,5 Â± 0,5 mm / TĂ¹y chá»n 50 mm',
+					'key' => 'Khổ in',
+					'val' => '3 inch: 79,5 ± 0,5 mm / 2 inch: 57,5 ± 0,5 mm / Tùy chọn 50 mm',
 				),
 			),
 		),
 		array(
-			'group' => 'PhĂ´ng chá»¯ & MĂ£ váº¡ch (Print Font)',
+			'group' => 'Phông chữ & Mã vạch (Print Font)',
 			'rows' => array(
 				array(
-					'key' => 'Loáº¡i mĂ£ váº¡ch há»— trá»£',
+					'key' => 'Loại mã vạch hỗ trợ',
 					'val' => '1D (UPC-A, UPC-E, EAN-8, EAN-13, CODE39, CODE93, CODE128, ITF, CODABAR) & 2D (QR Code, PDF417)',
 				),
 				array(
-					'key' => 'Bá»™ kĂ½ tá»± há»— trá»£',
+					'key' => 'Bộ ký tự hỗ trợ',
 					'val' => 'Alphanumeric, Extended Graphics, Unicode UTF-8',
 				),
 				array(
-					'key' => 'Äá»“ há»a & Logo',
-					'val' => 'Há»— trá»£ náº¡p font, Ä‘á»“ há»a vĂ  logo tĂ¹y chá»‰nh',
+					'key' => 'Đồ họa & Logo',
+					'val' => 'Hỗ trợ nạp font, đồ họa và logo tùy chỉnh',
 				),
 			),
 		),
 		array(
-			'group' => 'Giáº¥y in & Váº­t tÆ° (Media)',
+			'group' => 'Giấy in & Vật tư (Media)',
 			'rows' => array(
 				array(
-					'key' => 'Loáº¡i',
-					'val' => 'Giáº¥y in nhiá»‡t dáº¡ng cuá»™n',
+					'key' => 'Loại',
+					'val' => 'Giấy in nhiệt dạng cuộn',
 				),
 				array(
-					'key' => 'Kiá»ƒu láº¯p giáº¥y',
-					'val' => 'Tháº£ cuá»™n tiá»‡n lá»£i (Drop-in)',
+					'key' => 'Kiểu lắp giấy',
+					'val' => 'Thả cuộn tiện lợi (Drop-in)',
 				),
 				array(
-					'key' => 'Khá»• giáº¥y há»— trá»£',
+					'key' => 'Khổ giấy hỗ trợ',
 					'val' => '50 mm, 58 mm, 80 mm',
 				),
 				array(
-					'key' => 'Dao cáº¯t tá»± Ä‘á»™ng',
-					'val' => 'TĂ­ch há»£p dao cáº¯t tá»± Ä‘á»™ng (Auto Cutter)',
+					'key' => 'Dao cắt tự động',
+					'val' => 'Tích hợp dao cắt tự động (Auto Cutter)',
 				),
 			),
 		),
 		array(
-			'group' => 'Äá»™ bá»n & Tuá»•i thá» (Reliability)',
+			'group' => 'Độ bền & Tuổi thọ (Reliability)',
 			'rows' => array(
 				array(
-					'key' => 'Äá»™ tin cáº­y (MCBF)',
-					'val' => '60 triá»‡u dĂ²ng',
+					'key' => 'Độ tin cậy (MCBF)',
+					'val' => '60 triệu dòng',
 				),
 				array(
-					'key' => 'Tuá»•i thá» Ä‘áº§u in (TPH)',
+					'key' => 'Tuổi thọ đầu in (TPH)',
 					'val' => '150 km',
 				),
 				array(
-					'key' => 'Dao cáº¯t tá»± Ä‘á»™ng',
-					'val' => '2 triá»‡u láº§n cáº¯t',
+					'key' => 'Dao cắt tự động',
+					'val' => '2 triệu lần cắt',
 				),
 			),
 		),
 		array(
-			'group' => 'ThĂ´ng sá»‘ chung (General)',
+			'group' => 'Thông số chung (General)',
 			'rows' => array(
 				array(
-					'key' => 'Cá»•ng káº¿t ná»‘i',
-					'val' => '1 Ă— USB 2.0, 1 Ă— Serial, 1 Ă— Ethernet (10/100M)',
+					'key' => 'Cổng kết nối',
+					'val' => '1 × USB 2.0, 1 × Serial, 1 × Ethernet (10/100M)',
 				),
 				array(
-					'key' => 'Há»— trá»£ há»‡ Ä‘iá»u hĂ nh',
+					'key' => 'Hỗ trợ hệ điều hành',
 					'val' => 'Windows, Linux, Android & iOS (SDK)',
 				),
 				array(
-					'key' => 'Cáº£m biáº¿n tĂ­ch há»£p',
-					'val' => 'Háº¿t giáº¥y, Má»Ÿ náº¯p, Váº¡ch Ä‘en (Black Mark)',
+					'key' => 'Cảm biến tích hợp',
+					'val' => 'Hết giấy, Mở nắp, Vạch đen (Black Mark)',
 				),
 				array(
-					'key' => 'TĂ¹y chá»n má»Ÿ rá»™ng',
-					'val' => 'Wi-Fi 2.4GHz, Bluetooth 5.2, CĂ²i bĂ¡o ngoĂ i, Bá»™ giĂ¡ treo tÆ°á»ng',
+					'key' => 'Tùy chọn mở rộng',
+					'val' => 'Wi-Fi 2.4GHz, Bluetooth 5.2, Còi báo ngoài, Bộ giá treo tường',
 				),
 			),
 		),

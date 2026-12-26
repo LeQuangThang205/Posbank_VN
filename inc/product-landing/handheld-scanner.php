@@ -1,6 +1,6 @@
 <?php
 /**
- * Dá»¯ liá»‡u Landing Page 1:1 posbank.com (Ä‘Ă£ Viá»‡t hĂ³a 100%) cho HANDHELD SCANNER.
+ * Dữ liệu Landing Page 1:1 posbank.com (đã Việt hóa 100%) cho HANDHELD SCANNER.
  *
  * @package hello-elementor-child
  */
@@ -13,107 +13,107 @@ return array(
 	'slug' => 'handheld-scanner',
 	'css_class' => 'handheld-scanner',
 	'model' => 'HANDHELD SCANNER',
-	'cat_label' => 'THIáº¾T Bá» NGOáº I VI',
+	'cat_label' => 'THIẾT BỊ NGOẠI VI',
 	'cat_icon' => 'assets/image/ico/ico-hardware-list03.png',
 	'datasheet_url' => '',
-	'datasheet_title' => 'TĂ i liá»‡u thĂ´ng sá»‘ MĂ¡y quĂ©t mĂ£ váº¡ch cáº§m tay POSBANK',
-	'datasheet_desc' => 'ThĂ´ng tin ká»¹ thuáº­t cho dĂ²ng mĂ¡y quĂ©t mĂ£ váº¡ch cáº§m tay chĂ­nh hĂ£ng POSBANK.',
+	'datasheet_title' => 'Tài liệu thông số Máy quét mã vạch cầm tay POSBANK',
+	'datasheet_desc' => 'Thông tin kỹ thuật cho dòng máy quét mã vạch cầm tay chính hãng POSBANK.',
 	'datasheet_date' => '01/03/2026',
 	'hero' => array(
-		'title' => 'MĂY QUĂ‰T MĂƒ Váº CH Cáº¦M TAY',
-		'desc' => 'MĂ¡y quĂ©t mĂ£ váº¡ch cáº§m tay chĂ­nh hĂ£ng POSBANK sá»Ÿ há»¯u thiáº¿t káº¿ cĂ´ng thĂ¡i há»c vá»«a tay, tá»‘c Ä‘á»™ giáº£i mĂ£ 1D & 2D cá»±c nhanh ngay cáº£ trĂªn mĂ n hĂ¬nh Ä‘iá»‡n thoáº¡i hoáº·c tem nhĂ£n bá»‹ má», káº¿t ná»‘i Plug & Play tiá»‡n lá»£i vá»›i toĂ n bá»™ há»‡ sinh thĂ¡i POS vĂ  Kiosk POSBANK.',
+		'title' => 'MÁY QUÉT MÃ VẠCH CẦM TAY',
+		'desc' => 'Máy quét mã vạch cầm tay chính hãng POSBANK sở hữu thiết kế công thái học vừa tay, tốc độ giải mã 1D & 2D cực nhanh ngay cả trên màn hình điện thoại hoặc tem nhãn bị mờ, kết nối Plug & Play tiện lợi với toàn bộ hệ sinh thái POS và Kiosk POSBANK.',
 		'bg' => 'products/handheld-scanner/bg-fea-intro-handheld-scanner.jpg',
 	),
 	'versatile' => array(
-		'slogan' => 'QUĂ‰T NHANH Â· CHĂNH XĂC Â· THIáº¾T Káº¾ CĂ”NG THĂI Há»ŒC',
+		'slogan' => 'QUÉT NHANH · CHÍNH XÁC · THIẾT KẾ CÔNG THÁI HỌC',
 		'desc' => '',
 		'items' => array(
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list02.png',
-				'label' => 'Giáº£i mĂ£ nháº¡y cáº£ mĂ£ váº¡ch<br>1D vĂ  2D (QR Code, PDF417)',
+				'label' => 'Giải mã nhạy cả mã vạch<br>1D và 2D (QR Code, PDF417)',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list03.png',
-				'label' => 'Äá»c tá»‘t mĂ£ trĂªn giáº¥y<br>vĂ  mĂ n hĂ¬nh Ä‘iá»‡n thoáº¡i',
+				'label' => 'Đọc tốt mã trên giấy<br>và màn hình điện thoại',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list07.png',
-				'label' => 'Káº¿t ná»‘i USB Plug & Play<br>khĂ´ng cáº§n cĂ i Ä‘áº·t phá»©c táº¡p',
+				'label' => 'Kết nối USB Plug & Play<br>không cần cài đặt phức tạp',
 			),
 			array(
 				'icon' => 'assets/image/ico/ico-versatile-list08.png',
-				'label' => 'TĂ¹y chá»n chĂ¢n Ä‘áº¿ ráº£nh tay<br>tá»± Ä‘á»™ng cáº£m biáº¿n quĂ©t',
+				'label' => 'Tùy chọn chân đế rảnh tay<br>tự động cảm biến quét',
 			),
 		),
 	),
 	'design' => array(
-		'title' => 'THIáº¾T Káº¾ & á»¨NG Dá»¤NG',
-		'headline' => 'Gá»n nháº¹, bá»n bá»‰ cho thu ngĂ¢n & kiá»ƒm kho',
+		'title' => 'THIẾT KẾ & ỨNG DỤNG',
+		'headline' => 'Gọn nhẹ, bền bỉ cho thu ngân & kiểm kho',
 		'paragraphs' => array(
-			'Tay cáº§m cĂ´ng thĂ¡i há»c giáº£m má»i khi quĂ©t hĂ ng hĂ³a liĂªn tá»¥c suá»‘t ca lĂ m viá»‡c. Khung vá» chá»‘ng va Ä‘áº­p tá»‘t, Ä‘á»“ng bá»™ mĂ u sáº¯c vĂ  kiá»ƒu dĂ¡ng hiá»‡n Ä‘áº¡i cĂ¹ng mĂ¡y POS POSBANK táº¡i quáº§y bĂ¡n láº», siĂªu thá»‹ mini, nhĂ  thuá»‘c vĂ  kho váº­n.',
+			'Tay cầm công thái học giảm mỏi khi quét hàng hóa liên tục suốt ca làm việc. Khung vỏ chống va đập tốt, đồng bộ màu sắc và kiểu dáng hiện đại cùng máy POS POSBANK tại quầy bán lẻ, siêu thị mini, nhà thuốc và kho vận.',
 		),
 		'image' => 'products/etc-all-list-handheld-scanner.jpg',
 	),
 	'proc_rows' => array(),
 	'specs' => array(
 		array(
-			'group' => 'Kháº£ nÄƒng giáº£i mĂ£ (Decoding)',
+			'group' => 'Khả năng giải mã (Decoding)',
 			'rows' => array(
 				array(
-					'key' => 'Loáº¡i mĂ£ váº¡ch há»— trá»£',
+					'key' => 'Loại mã vạch hỗ trợ',
 					'val' => '1D (EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF...) & 2D (QR Code, Data Matrix, PDF417)',
 				),
 				array(
-					'key' => 'Nguá»“n Ä‘á»c',
-					'val' => 'Äá»c mÆ°á»£t trĂªn tem nhĂ£n giáº¥y, tháº» thĂ nh viĂªn vĂ  mĂ n hĂ¬nh Ä‘iá»‡n thoáº¡i thĂ´ng minh',
+					'key' => 'Nguồn đọc',
+					'val' => 'Đọc mượt trên tem nhãn giấy, thẻ thành viên và màn hình điện thoại thông minh',
 				),
 			),
 		),
 		array(
-			'group' => 'Giao tiáº¿p (Interface)',
+			'group' => 'Giao tiếp (Interface)',
 			'rows' => array(
 				array(
-					'key' => 'Cá»•ng káº¿t ná»‘i',
+					'key' => 'Cổng kết nối',
 					'val' => 'USB HID / USB Virtual COM (Plug & Play)',
 				),
 				array(
-					'key' => 'Há»‡ Ä‘iá»u hĂ nh tÆ°Æ¡ng thĂ­ch',
+					'key' => 'Hệ điều hành tương thích',
 					'val' => 'Windows, Android, Linux',
 				),
 			),
 		),
 		array(
-			'group' => 'Cháº¿ Ä‘á»™ hoáº¡t Ä‘á»™ng (Operation)',
+			'group' => 'Chế độ hoạt động (Operation)',
 			'rows' => array(
 				array(
-					'key' => 'Cháº¿ Ä‘á»™ quĂ©t',
-					'val' => 'Nháº¥n nĂºt thá»§ cĂ´ng hoáº·c quĂ©t tá»± Ä‘á»™ng ráº£nh tay khi Ä‘áº·t trĂªn chĂ¢n Ä‘áº¿',
+					'key' => 'Chế độ quét',
+					'val' => 'Nhấn nút thủ công hoặc quét tự động rảnh tay khi đặt trên chân đế',
 				),
 				array(
-					'key' => 'TĂ­n hiá»‡u bĂ¡o',
-					'val' => 'ÄĂ¨n LED hiá»ƒn thá»‹ tráº¡ng thĂ¡i & cĂ²i bĂ­p xĂ¡c nháº­n Ä‘á»c thĂ nh cĂ´ng',
+					'key' => 'Tín hiệu báo',
+					'val' => 'Đèn LED hiển thị trạng thái & còi bíp xác nhận đọc thành công',
 				),
 			),
 		),
 		array(
-			'group' => 'Váº­t lĂ½ & Äá»™ bá»n (Physical)',
+			'group' => 'Vật lý & Độ bền (Physical)',
 			'rows' => array(
 				array(
-					'key' => 'Thiáº¿t káº¿',
-					'val' => 'Cáº§m tay cĂ´ng thĂ¡i há»c gá»n nháº¹, chá»‘ng va Ä‘áº­p chuáº©n thÆ°Æ¡ng máº¡i',
+					'key' => 'Thiết kế',
+					'val' => 'Cầm tay công thái học gọn nhẹ, chống va đập chuẩn thương mại',
 				),
 				array(
-					'key' => 'MĂ u sáº¯c',
-					'val' => 'Äen tiĂªu chuáº©n POSBANK',
+					'key' => 'Màu sắc',
+					'val' => 'Đen tiêu chuẩn POSBANK',
 				),
 			),
 		),
 		array(
-			'group' => 'á»¨ng dá»¥ng (Applications)',
+			'group' => 'Ứng dụng (Applications)',
 			'rows' => array(
 				array(
-					'key' => 'LÄ©nh vá»±c phĂ¹ há»£p',
-					'val' => 'Quáº§y thu ngĂ¢n siĂªu thá»‹, cá»­a hĂ ng bĂ¡n láº», nhĂ  thuá»‘c, quĂ©t mĂ£ voucher/thanh toĂ¡n QR táº¡i chuá»—i F&B',
+					'key' => 'Lĩnh vực phù hợp',
+					'val' => 'Quầy thu ngân siêu thị, cửa hàng bán lẻ, nhà thuốc, quét mã voucher/thanh toán QR tại chuỗi F&B',
 				),
 			),
 		),
