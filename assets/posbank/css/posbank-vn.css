@@ -6715,3 +6715,166 @@ body.pbvn-hw-official-page .pbvn-opt-pic img {
     grid-template-columns: 1fr;
   }
 }
+
+/* Trang Lĩnh vực hoạt động (business.php 1:1 posbank.com) — tối ưu chống cắt chữ Tiếng Việt & Mobile */
+body.pbvn-business-page .sub-header {
+  padding: 56px 20px 44px;
+  text-align: center;
+}
+body.pbvn-business-page .sub-header .sub-tit {
+  margin: 0 0 16px;
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 600;
+  color: #000000;
+}
+body.pbvn-business-page .sub-header .sub-desc {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #3c3c3b;
+}
+body.pbvn-business-page .page-tabs {
+  margin: 0 auto 48px;
+}
+body.pbvn-business-page .page-tabs li a {
+  text-decoration: none;
+}
+body.pbvn-business-page .biz-pic img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+body.pbvn-business-page .biz-made ul li .ico img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+body.pbvn-business-page .biz-stream ul li .item > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+body.pbvn-business-page .biz-market ul li .cont {
+  height: auto;
+  min-height: 310px;
+  padding-bottom: 36px;
+  box-sizing: border-box;
+}
+body.pbvn-business-page .biz-market ul li .etc {
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+body.pbvn-business-page .biz-rsch-wrap > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 48px;
+  width: 100%;
+  margin-left: 0;
+}
+body.pbvn-business-page .biz-rsch-wrap > ul > li {
+  float: none;
+  width: auto;
+  height: auto !important;
+  margin: 0;
+  overflow: visible;
+}
+body.pbvn-business-page .biz-rsch-wrap ul li .ico {
+  flex-shrink: 0;
+}
+body.pbvn-business-page .biz-rsch-wrap ul li .ico img,
+body.pbvn-business-page .biz-rsch-wrap ul li .cont .pic img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@media (max-width: 1024px) {
+  body.pbvn-business-page .biz-made,
+  body.pbvn-business-page .biz-smart,
+  body.pbvn-business-page .biz-passion {
+    display: block;
+  }
+  body.pbvn-business-page .biz-made .tit,
+  body.pbvn-business-page .biz-smart h3,
+  body.pbvn-business-page .biz-passion h3 {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+  body.pbvn-business-page .biz-stream ul li {
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  body.pbvn-business-page .biz-stream ul li .item .srela {
+    padding: 36px 20px;
+    box-sizing: border-box;
+  }
+  body.pbvn-business-page .biz-stream ul li .item .ico {
+    display: block !important;
+    margin-bottom: 12px;
+  }
+  body.pbvn-business-page .biz-stream ul li .item .ico img {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  body.pbvn-business-page .biz-stream ul li .item .cont .cnt {
+    font-size: 22px !important;
+  }
+  body.pbvn-business-page .biz-stream ul li .item .cont .sdesc {
+    font-size: 14px !important;
+    margin-top: 8px !important;
+  }
+  body.pbvn-business-page .biz-market ul {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    width: 100%;
+    margin-left: 0;
+  }
+  body.pbvn-business-page .biz-market ul li {
+    float: none;
+    width: 100%;
+    margin: 0;
+  }
+  body.pbvn-business-page .biz-rsch-wrap > ul {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+@media (max-width: 640px) {
+  body.pbvn-business-page .biz-made ul li {
+    display: block;
+  }
+  body.pbvn-business-page .biz-made ul li .ico {
+    width: 68px;
+    height: 68px;
+    margin: 0 0 14px;
+  }
+  body.pbvn-business-page .biz-made ul li .cont {
+    margin-left: 0;
+  }
+  body.pbvn-business-page .biz-smart .cont ul {
+    width: 100%;
+    margin-left: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  body.pbvn-business-page .biz-smart .cont ul li {
+    float: none;
+    width: 100%;
+    margin: 0;
+  }
+  body.pbvn-business-page .biz-rsch-wrap > ul > li {
+    display: block;
+  }
+  body.pbvn-business-page .biz-rsch-wrap ul li .ico {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 16px;
+  }
+  body.pbvn-business-page .biz-rsch-wrap ul li .cont {
+    margin-left: 0;
+  }
+}

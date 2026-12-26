@@ -260,6 +260,39 @@
     });
   }
 
+  function initPageTabs() {
+    var tabGroups = document.querySelectorAll('.page-tabs');
+    if (!tabGroups.length) {
+      return;
+    }
+    tabGroups.forEach(function (ul) {
+      var links = ul.querySelectorAll('a[data-id]');
+      links.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          var targetId = link.getAttribute('data-id');
+          if (!targetId) {
+            return;
+          }
+          links.forEach(function (a) {
+            a.classList.remove('on');
+            a.setAttribute('aria-selected', 'false');
+          });
+          link.classList.add('on');
+          link.setAttribute('aria-selected', 'true');
+          var wrap = ul.closest('.sub-page-wrap') || document;
+          wrap.querySelectorAll('.page-area').forEach(function (panel) {
+            if (panel.id === targetId) {
+              panel.classList.add('on');
+            } else {
+              panel.classList.remove('on');
+            }
+          });
+        });
+      });
+    });
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       initSearchOverlay();
@@ -268,6 +301,7 @@
       initNewsletterForm();
       initFormModelPrefill();
       initFileUploadGuard();
+      initPageTabs();
     });
   } else {
     initSearchOverlay();
@@ -276,5 +310,6 @@
     initNewsletterForm();
     initFormModelPrefill();
     initFileUploadGuard();
+    initPageTabs();
   }
 })();
