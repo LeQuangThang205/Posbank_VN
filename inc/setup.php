@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'POSBANK_VN_SETUP_VERSION', '1.0.21' );
+define( 'POSBANK_VN_SETUP_VERSION', '1.0.23' );
 
 /**
  * Lưu field ACF an toàn khi auto-seed (hoạt động ngay cả khi ACF chưa nạp hook).
@@ -1523,40 +1523,73 @@ function posbank_vn_migrate_sync_official_home_113() {
 }
 
 /**
- * Migration v1.0.14:
- * Đồng bộ trực tiếp ảnh đại diện chính gốc (uploads/case_study/case-study-01..05)
- * cho toàn bộ bản ghi `posbank_case_study` đang xuất bản trong DB LocalWP,
- * loại bỏ hoàn toàn ảnh ngoài luồng `vn-activity-*`.
+ * Migration v1.0.14 / v1.0.22:
+ * Đồng bộ trọn bộ 24 Dự án tiêu biểu chính gốc từ posbank.com/marketing/case.php
+ * (5 trang × 5 bài/trang, 48 ảnh cục bộ trong uploads/case_official/, Việt hóa 100%)
+ * trực tiếp vào CPT `posbank_case_study` trên LocalWP.
  */
 function posbank_vn_migrate_sync_case_studies_114() {
-	if ( ! post_type_exists( 'posbank_case_study' ) ) {
+	if ( ! post_type_exists( 'posbank_case_study' ) || ! function_exists( 'posbank_vn_official_case_studies' ) ) {
 		return;
 	}
 
-	$official_images = array(
-		'uploads/case_study/case-study-01.png',
-		'uploads/case_study/case-study-02.jpg',
-		'uploads/case_study/case-study-03.jpg',
-		'uploads/case_study/case-study-04.jpg',
-		'uploads/case_study/case-study-05.jpg',
-	);
+	$official_cases = posbank_vn_official_case_studies();
+	if ( empty( $official_cases ) ) {
+		return;
+	}
 
-	$cases = get_posts(
+	$official_slugs = array();
+
+	foreach ( $official_cases as $item ) {
+		$official_slugs[] = $item['slug'];
+		$existing         = get_page_by_path( $item['slug'], OBJECT, 'posbank_case_study' );
+
+		$postarr = array(
+			'post_type'     => 'posbank_case_study',
+			'post_status'   => 'publish',
+			'post_title'    => $item['title'],
+			'post_name'     => $item['slug'],
+			'post_excerpt'  => $item['excerpt'],
+			'post_content'  => $item['content'],
+			'post_date'     => $item['date'],
+			'post_date_gmt' => get_gmt_from_date( $item['date'] ),
+		);
+
+		if ( $existing ) {
+			$postarr['ID'] = (int) $existing->ID;
+			$cid           = (int) wp_update_post( $postarr );
+		} else {
+			$cid = (int) wp_insert_post( $postarr );
+		}
+
+		if ( $cid <= 0 || is_wp_error( $cid ) ) {
+			continue;
+		}
+
+		if ( taxonomy_exists( 'posbank_case_industry' ) && ! empty( $item['industry'] ) ) {
+			wp_set_object_terms( $cid, array( $item['industry'] ), 'posbank_case_industry', false );
+		}
+
+		delete_post_thumbnail( $cid );
+		update_post_meta( $cid, '_pbvn_default_image', $item['thumb'] );
+		update_post_meta( $cid, '_pbvn_case_hero_image', $item['hero'] );
+		posbank_vn_setup_save_acf( $cid, 'field_pbvn_cs_client_name', 'cs_client_name', $item['client'] );
+		posbank_vn_setup_save_acf( $cid, 'field_pbvn_cs_location', 'cs_location', $item['location'] );
+		posbank_vn_setup_save_acf( $cid, 'field_pbvn_cs_year', 'cs_year', $item['year'] );
+	}
+
+	// Chuyển vào thùng rác các bài dự án mẫu cũ ngoài danh sách 24 dự án chính gốc.
+	$old_cases = get_posts(
 		array(
 			'post_type'      => 'posbank_case_study',
-			'post_status'    => array( 'publish', 'draft', 'pending' ),
+			'post_status'    => 'publish',
 			'posts_per_page' => 100,
-			'orderby'        => 'ID',
-			'order'          => 'ASC',
 		)
 	);
-
-	foreach ( $cases as $idx => $cs_post ) {
-		$cid     = (int) $cs_post->ID;
-		$img_rel = $official_images[ $idx % count( $official_images ) ];
-		// Gỡ thumbnail cũ (nếu là ảnh vn-activity-* hoặc ảnh mẫu cũ) để đồng bộ bộ ảnh chính hãng.
-		delete_post_thumbnail( $cid );
-		update_post_meta( $cid, '_pbvn_default_image', $img_rel );
+	foreach ( $old_cases as $cpost ) {
+		if ( ! in_array( $cpost->post_name, $official_slugs, true ) ) {
+			wp_trash_post( (int) $cpost->ID );
+		}
 	}
 }
 

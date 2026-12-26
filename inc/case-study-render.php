@@ -62,11 +62,22 @@ function posbank_vn_get_case_study_data( $post = null, $words = 26 ) {
 	}
 	$used_products = array_values( array_unique( $used_products ) );
 
+	$hero_raw   = trim( (string) get_post_meta( $id, '_pbvn_case_hero_image', true ) );
+	$hero_image = '';
+	if ( '' !== $hero_raw ) {
+		$hero_image = ( 0 === strpos( $hero_raw, 'http' ) || 0 === strpos( $hero_raw, '/' ) ) ? $hero_raw : posbank_vn_asset( $hero_raw );
+	}
+	if ( '' === $hero_image ) {
+		$hero_image = $image;
+	}
+
 	return array(
 		'id'               => $id,
 		'title'            => get_the_title( $id ),
 		'link'             => get_permalink( $id ),
 		'image'            => $image,
+		'hero_image'       => $hero_image,
+		'date'             => get_the_date( 'Y.m.d', $id ),
 		'excerpt'          => $excerpt,
 		'content'          => apply_filters( 'the_content', $post->post_content ),
 		'client_name'      => trim( (string) posbank_vn_get_acf_or_meta( $id, 'cs_client_name', '', '' ) ),
