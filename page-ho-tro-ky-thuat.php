@@ -1,7 +1,7 @@
 <?php
 /**
- * Template Name: POSBANK VN – Hỗ trợ kỹ thuật & Bảo hành
- * Description: Quy trình tiếp nhận & bảo hành 4 bước, kênh liên hệ kỹ thuật trực tiếp và 3 trung tâm Hà Nội / Đà Nẵng / TP.HCM.
+ * Template Name: POSBANK VN – Hỗ trợ kỹ thuật & Bảo hành (Technical Support)
+ * Description: Bản dựng chuẩn 1:1 theo https://posbank.com/support/support.php (Phần cứng, Phần mềm, Quy trình 4 bước) kết hợp 3 trung tâm bảo hành Multimex Việt Nam.
  *
  * @package hello-elementor-child
  */
@@ -16,105 +16,124 @@ $pbvn_asset    = posbank_vn_asset();
 
 posbank_vn_head(
 	array(
-		'title'       => 'Hỗ trợ kỹ thuật & Bảo hành – POSBANK Việt Nam',
-		'description' => 'Dịch vụ hỗ trợ kỹ thuật, quy trình bảo hành 4 bước và 3 trung tâm tiếp nhận chính hãng POSBANK tại Hà Nội, Đà Nẵng và TP. Hồ Chí Minh.',
-		'body_class'  => 'pbvn-tech-support-page',
+		'title'       => 'Hỗ trợ kỹ thuật – POSBANK Việt Nam',
+		'description' => 'Dịch vụ hỗ trợ kỹ thuật Phần cứng, Phần mềm, quy trình tiếp nhận 4 bước và 3 trung tâm bảo hành chính hãng POSBANK tại Hà Nội, Đà Nẵng và TP. Hồ Chí Minh.',
+		'body_class'  => 'pbvn-tech-support-page pbvn-tech-official',
 	)
 );
 posbank_vn_site_header( array( 'context' => 'inner' ) );
 ?>
 
-<section class="pbvn-hero is-compact">
+<div class="container pbvn-replica-wrap" id="contents">
 	<div class="pbvn-container">
-		<span class="pbvn-eyebrow">POSBANK Việt Nam · Hậu mãi chính hãng</span>
-		<h1>Hỗ trợ kỹ thuật &amp; Bảo hành</h1>
-		<p>Multimex Việt Nam trực tiếp phụ trách tư vấn kỹ thuật, chẩn đoán từ xa, bảo hành chính hãng và cung ứng linh phụ kiện thay thế cho toàn bộ thiết bị POSBANK trên toàn quốc.</p>
+		<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
+			<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
+			<span class="sep">/</span>
+			<a href="<?php echo esc_url( home_url( '/ho-tro/' ) ); ?>">Hỗ trợ</a>
+			<span class="sep">/</span>
+			<span>Hỗ trợ kỹ thuật</span>
+		</nav>
 	</div>
-</section>
 
-<div class="pbvn-container">
-	<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
-		<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
-		<span class="sep">/</span>
-		<a href="<?php echo esc_url( home_url( '/ho-tro/' ) ); ?>">Hỗ trợ</a>
-		<span class="sep">/</span>
-		<span>Hỗ trợ kỹ thuật &amp; Bảo hành</span>
-	</nav>
+	<section class="sub-header">
+		<h1 class="sub-tit">HỖ TRỢ KỸ THUẬT</h1>
+		<div class="sub-desc">Chào mừng bạn đến với bộ phận hỗ trợ POSBANK Việt Nam. Chúng tôi luôn sẵn sàng tiếp nhận và giải đáp mọi yêu cầu của bạn.</div>
+	</section>
+
+	<section class="sub-page-wrap">
+		<div id="page-tab01" class="page-area on">
+			<div class="tech-support-wrap">
+				<!-- Khối 1: Phần cứng -->
+				<div class="tech-item">
+					<div class="cont">
+						<div class="tit">Phần cứng</div>
+						<div class="desc">Mục tiêu của chúng tôi là giúp doanh nghiệp vận hành hiệu quả và thành công hơn thông qua hệ sinh thái máy POS thông minh, Kiosk tự phục vụ, thiết bị ngoại vi cùng dịch vụ hậu mãi chuẩn mực toàn cầu.</div>
+						<ul>
+							<li>
+								<div class="spic"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-tech-list01.png' ); ?>" alt="Máy POS thu ngân"/></div>
+								<span class="txt">MÁY POS</span>
+							</li>
+							<li>
+								<div class="spic"><img src="<?php echo esc_url( $pbvn_asset . 'uploads/faq/bg-faq-ico-list03.png' ); ?>" alt="Kiosk tự phục vụ"/></div>
+								<span class="txt">KIOSK</span>
+							</li>
+							<li>
+								<div class="spic"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-tech-list03.png' ); ?>" alt="Thiết bị ngoại vi POS"/></div>
+								<span class="txt">NGOẠI VI POS</span>
+							</li>
+						</ul>
+					</div>
+					<div class="pic"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/etc-tech-list01.jpg' ); ?>" alt="Hỗ trợ kỹ thuật phần cứng POSBANK"/></div>
+				</div>
+
+				<!-- Khối 2: Phần mềm -->
+				<div class="tech-item type01">
+					<div class="cont">
+						<div class="tit">Phần mềm</div>
+						<div class="desc">Hệ thống giải pháp và dịch vụ đồng bộ, tiên tiến giúp quy trình thanh toán diễn ra nhanh chóng, bảo mật và tối ưu vận hành chuyên nghiệp cho ngành bán lẻ, nhà hàng và chuỗi nhượng quyền.</div>
+						<ul>
+							<li>
+								<div class="spic"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-tech-list04.png' ); ?>" alt="Dịch vụ ẩm thực F&amp;B" loading="lazy" decoding="async"/></div>
+								<span class="txt">ẨM THỰC (F&amp;B)</span>
+							</li>
+							<li>
+								<div class="spic"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-tech-list05.png' ); ?>" alt="Bán lẻ" loading="lazy" decoding="async"/></div>
+								<span class="txt">BÁN LẺ</span>
+							</li>
+							<li>
+								<div class="spic"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-tech-list06.png' ); ?>" alt="Chuỗi nhượng quyền" loading="lazy" decoding="async"/></div>
+								<span class="txt">NHƯỢNG QUYỀN</span>
+							</li>
+						</ul>
+					</div>
+					<div class="pic"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/etc-tech-list02.jpg' ); ?>" alt="Hỗ trợ kỹ thuật phần mềm và giải pháp POSBANK" loading="lazy" decoding="async"/></div>
+				</div>
+			</div>
+
+			<!-- Khối quy trình 4 bước chuẩn posbank.com -->
+			<div class="tech-service-wrap">
+				<dl>
+					<dt>
+						<div class="tit">ĐỘI NGŨ CHUYÊN GIA POSBANK LUÔN SẴN SÀNG GIẢI ĐÁP MỌI YÊU CẦU CỦA BẠN.</div>
+						<div class="desc">Nếu bạn có bất kỳ câu hỏi nào về sản phẩm POSBANK chưa có trong mục <a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">Câu hỏi thường gặp (FAQ)</a> hoặc trên website, vui lòng gửi yêu cầu tới bộ phận <strong>Hỗ trợ kỹ thuật</strong> của <?php echo esc_html( $pbvn_c['short'] ); ?>.</div>
+					</dt>
+					<dd>
+						<ul>
+							<li>
+								<span class="num">01</span>
+								<div class="txt">Đăng ký dịch vụ</div>
+							</li>
+							<li>
+								<span class="num">02</span>
+								<div class="txt">Tiếp nhận yêu cầu</div>
+							</li>
+							<li>
+								<span class="num">03</span>
+								<div class="txt">Xử lý kỹ thuật</div>
+							</li>
+							<li>
+								<span class="num">04</span>
+								<div class="txt">Thông báo kết quả</div>
+							</li>
+						</ul>
+
+						<a class="pbvn-tech-inquiry-btn" href="<?php echo esc_url( $pbvn_tech_url ); ?>">
+							<span>Gửi yêu cầu hỗ trợ kỹ thuật</span>
+							<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-arr-link.jpg' ); ?>" alt="" width="78" height="78" loading="lazy" decoding="async"/>
+						</a>
+					</dd>
+				</dl>
+			</div>
+		</div>
+	</section>
 </div>
 
-<section class="pbvn-section" id="quy-trinh-bao-hanh">
-	<div class="pbvn-container">
-		<div class="pbvn-two-col pbvn-tech-intro">
-			<div class="pbvn-prose">
-				<span class="pbvn-kicker">Dịch vụ hậu mãi chuẩn hãng</span>
-				<h2 style="margin-top:0;">Hỗ trợ kỹ thuật trực tiếp &amp; linh kiện chính hãng</h2>
-				<p>Đội ngũ kỹ sư của <strong><?php echo esc_html( $pbvn_c['short'] ); ?></strong> được đào tạo theo quy chuẩn kỹ thuật POSBANK Hàn Quốc, sẵn sàng hỗ trợ cài đặt trình điều khiển, chẩn đoán lỗi từ xa và bảo hành phần cứng tại cả 3 miền.</p>
-				<div class="pbvn-tech-service-strip">
-					<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-tech-list05.png' ); ?>" alt="Cam kết linh kiện chính hãng POSBANK" loading="lazy" decoding="async"/>
-					<span>Cam kết linh kiện thay thế đồng bộ chính hãng &amp; tiếp nhận phản hồi nhanh trong giờ hành chính.</span>
-				</div>
-				<div class="pbvn-cta-actions" style="margin-top:20px;">
-					<a class="pbvn-btn pbvn-btn-primary pbvn-btn-sm" href="<?php echo esc_url( $pbvn_tech_url ); ?>">Gửi phiếu hỗ trợ kỹ thuật</a>
-					<a class="pbvn-btn pbvn-btn-outline pbvn-btn-sm" href="<?php echo esc_url( home_url( '/trung-tam-tai-ve/' ) ); ?>">Tải trình điều khiển &amp; tài liệu</a>
-				</div>
-			</div>
-			<div class="pbvn-media-card">
-				<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/etc-tech-list01.jpg' ); ?>" alt="Trung tâm hỗ trợ kỹ thuật POSBANK" loading="lazy" decoding="async"/>
-			</div>
-		</div>
-
-		<div class="pbvn-section-head" style="margin-top:56px;">
-			<span class="pbvn-kicker">Quy trình tiêu chuẩn</span>
-			<h2>Quy trình tiếp nhận &amp; bảo hành 4 bước</h2>
-			<p>Minh bạch, nhanh chóng từ lúc tiếp nhận thông tin sự cố đến khi kiểm định chất lượng và bàn giao lại thiết bị.</p>
-		</div>
-
-		<div class="pbvn-steps-grid">
-			<article class="pbvn-step-card">
-				<div class="pbvn-step-head">
-					<img class="pbvn-step-icon" src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-tech-list01.png' ); ?>" alt="Tiếp nhận yêu cầu" loading="lazy" decoding="async"/>
-					<div class="pbvn-step-num">01</div>
-				</div>
-				<h3>Gửi yêu cầu kèm Mã máy &amp; Số sê-ri</h3>
-				<p>Khách hàng liên hệ qua Hotline, Email hoặc biểu mẫu kỹ thuật, cung cấp mã máy, số sê-ri (S/N) và mô tả/ảnh lỗi gặp phải.</p>
-			</article>
-
-			<article class="pbvn-step-card">
-				<div class="pbvn-step-head">
-					<img class="pbvn-step-icon" src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-tech-list02.png' ); ?>" alt="Chẩn đoán từ xa" loading="lazy" decoding="async"/>
-					<div class="pbvn-step-num">02</div>
-				</div>
-				<h3>Chẩn đoán &amp; hỗ trợ từ xa</h3>
-				<p>Kỹ thuật viên Multimex kiểm tra nhanh qua điện thoại hoặc công cụ điều khiển từ xa để xử lý các lỗi trình điều khiển, phần mềm, cấu hình cơ bản.</p>
-			</article>
-
-			<article class="pbvn-step-card">
-				<div class="pbvn-step-head">
-					<img class="pbvn-step-icon" src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-tech-list03.png' ); ?>" alt="Tiếp nhận bảo hành" loading="lazy" decoding="async"/>
-					<div class="pbvn-step-num">03</div>
-				</div>
-				<h3>Tiếp nhận tại 3 trung tâm</h3>
-				<p>Trường hợp cần kiểm tra phần cứng, thiết bị được tiếp nhận tại trung tâm bảo hành Hà Nội, Đà Nẵng hoặc TP. Hồ Chí Minh.</p>
-			</article>
-
-			<article class="pbvn-step-card">
-				<div class="pbvn-step-head">
-					<img class="pbvn-step-icon" src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-tech-list04.png' ); ?>" alt="Kiểm định và bàn giao" loading="lazy" decoding="async"/>
-					<div class="pbvn-step-num">04</div>
-				</div>
-				<h3>Kiểm tra chất lượng &amp; bàn giao</h3>
-				<p>Sau khi sửa chữa hoặc thay thế linh kiện chính hãng, thiết bị được chạy kiểm thử ổn định trước khi bàn giao lại cho khách hàng.</p>
-			</article>
-		</div>
-	</div>
-</section>
-
-<section class="pbvn-section is-soft" id="kenh-ky-thuat">
+<section class="pbvn-section" id="kenh-ky-thuat">
 	<div class="pbvn-container">
 		<div class="pbvn-section-head">
-			<span class="pbvn-kicker">Liên hệ trực tiếp</span>
-			<h2>Kênh hỗ trợ kỹ thuật &amp; 3 trung tâm bảo hành</h2>
-			<p>Liên hệ ngay trung tâm gần nhất để được đội ngũ kỹ thuật Multimex Việt Nam hỗ trợ trong giờ hành chính.</p>
+			<span class="pbvn-kicker">Bảo hành chính hãng tại Việt Nam</span>
+			<h2>Kênh hỗ trợ kỹ thuật &amp; 3 trung tâm tiếp nhận Multimex</h2>
+			<p>Liên hệ trực tiếp trung tâm gần nhất để được đội ngũ kỹ thuật của <strong><?php echo esc_html( $pbvn_c['distributor'] ); ?></strong> hỗ trợ nhanh trong giờ hành chính.</p>
 		</div>
 
 		<div class="pbvn-tech-channels">
@@ -128,48 +147,25 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 			</div>
 
 			<div class="pbvn-office-card">
-				<span class="label">Miền Bắc</span>
+				<span class="label">Miền Bắc · Trụ sở chính</span>
 				<h3>Trung tâm Hà Nội</h3>
 				<p><?php echo esc_html( $pbvn_c['address_hn'] ); ?></p>
 				<p>Điện thoại: <a href="tel:<?php echo esc_attr( $pbvn_c['phone_hn_tel'] ); ?>"><?php echo esc_html( $pbvn_c['phone_hn'] ); ?></a></p>
-				<?php if ( ! empty( $pbvn_c['map_hn'] ) ) : ?>
-					<p style="margin-top:10px;"><a href="<?php echo esc_url( $pbvn_c['map_hn'] ); ?>" target="_blank" rel="noopener noreferrer">Xem bản đồ →</a></p>
-				<?php endif; ?>
 			</div>
 
 			<div class="pbvn-office-card">
-				<span class="label">Miền Trung</span>
+				<span class="label">Miền Trung · Chi nhánh</span>
 				<h3>Trung tâm Đà Nẵng</h3>
 				<p><?php echo esc_html( $pbvn_c['address_dn'] ); ?></p>
 				<p>Hotline: <a href="tel:<?php echo esc_attr( $pbvn_c['hotline_tel'] ); ?>"><?php echo esc_html( $pbvn_c['hotline'] ); ?></a></p>
-				<?php if ( ! empty( $pbvn_c['map_dn'] ) ) : ?>
-					<p style="margin-top:10px;"><a href="<?php echo esc_url( $pbvn_c['map_dn'] ); ?>" target="_blank" rel="noopener noreferrer">Xem bản đồ →</a></p>
-				<?php endif; ?>
 			</div>
 
 			<div class="pbvn-office-card">
-				<span class="label">Miền Nam</span>
+				<span class="label">Miền Nam · Chi nhánh</span>
 				<h3>Trung tâm TP. Hồ Chí Minh</h3>
 				<p><?php echo esc_html( $pbvn_c['address_hcm'] ); ?></p>
 				<p>Điện thoại: <a href="tel:<?php echo esc_attr( $pbvn_c['phone_hcm_tel'] ); ?>"><?php echo esc_html( $pbvn_c['phone_hcm'] ); ?></a></p>
-				<?php if ( ! empty( $pbvn_c['map_hcm'] ) ) : ?>
-					<p style="margin-top:10px;"><a href="<?php echo esc_url( $pbvn_c['map_hcm'] ); ?>" target="_blank" rel="noopener noreferrer">Xem bản đồ →</a></p>
-				<?php endif; ?>
 			</div>
-		</div>
-	</div>
-</section>
-
-<section class="pbvn-cta-band">
-	<div class="pbvn-container pbvn-cta-inner">
-		<div>
-			<h2>Cần kiểm tra thiết bị hoặc hỗ trợ kỹ thuật ngay?</h2>
-			<p>Gửi phiếu yêu cầu cho Multimex hoặc tự tra cứu trình điều khiển, tài liệu và câu hỏi thường gặp.</p>
-		</div>
-		<div class="pbvn-cta-actions">
-			<a class="pbvn-btn" href="<?php echo esc_url( $pbvn_tech_url ); ?>">Gửi yêu cầu hỗ trợ kỹ thuật</a>
-			<a class="pbvn-btn pbvn-btn-outline-light" href="<?php echo esc_url( home_url( '/trung-tam-tai-ve/' ) ); ?>">Trung tâm tải về</a>
-			<a class="pbvn-btn pbvn-btn-outline-light" href="<?php echo esc_url( home_url( '/faq/' ) ); ?>">Câu hỏi thường gặp</a>
 		</div>
 	</div>
 </section>
