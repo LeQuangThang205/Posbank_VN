@@ -7079,3 +7079,95 @@ body.pbvn-overview-page .comp-corp .download-btn .pbvn-ci-dl-link img {
     width: 100%;
   }
 }
+
+/* Trang Chứng nhận (certificates.php 1:1 posbank.com) — lưới 6 cột Desktop / 4 cột Tablet / 2 cột Mobile */
+body.pbvn-certificates-official .sub-header {
+  padding: 56px 20px 44px;
+  text-align: center;
+}
+body.pbvn-certificates-official .sub-header .sub-tit {
+  margin: 0 0 16px;
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 600;
+  color: #000000;
+}
+body.pbvn-certificates-official .sub-header .sub-desc {
+  max-width: 820px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #3c3c3b;
+}
+body.pbvn-certificates-official .page-tabs {
+  margin: 0 auto 48px;
+}
+body.pbvn-certificates-official .page-tabs li a {
+  text-decoration: none;
+}
+body.pbvn-certificates-official .certificate-list-wrap {
+  padding: 0 20px 64px;
+  box-sizing: border-box;
+}
+body.pbvn-certificates-official .certificate-list-wrap ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+body.pbvn-certificates-official .certificate-list-wrap ul li {
+  float: none;
+  width: auto;
+  margin: 0;
+}
+body.pbvn-certificates-official .pbvn-cert-item-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+body.pbvn-certificates-official .certificate-list-wrap ul li .pic {
+  width: 100%;
+  border: 1px solid #dedede;
+  background: #ffffff;
+  aspect-ratio: 210 / 297;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+body.pbvn-certificates-official .pbvn-cert-item-link:hover .pic {
+  border-color: #00448d;
+}
+body.pbvn-certificates-official .certificate-list-wrap ul li .pic img {
+  float: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+body.pbvn-certificates-official .certificate-list-wrap ul li .txt {
+  padding: 12px 4px 16px;
+  height: auto;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #444444;
+  text-align: center;
+  display: block;
+}
+@media (max-width: 1200px) {
+  body.pbvn-certificates-official .certificate-list-wrap ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 768px) {
+  body.pbvn-certificates-official .certificate-list-wrap ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  body.pbvn-certificates-official .certificate-list-wrap ul li .txt {
+    font-size: 13px;
+  }
+}
