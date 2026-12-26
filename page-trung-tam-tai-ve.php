@@ -1,7 +1,7 @@
 <?php
 /**
  * Template Name: POSBANK VN – Trung tâm tải về
- * Description: Bản dựng chuẩn 1:1 theo https://posbank.com/support/download-list.php (nút Danh mục tải Catalogue 2026 POSBANK + bộ lọc AJAX phụ thuộc 3 cấp).
+ * Description: Bản dựng chuẩn 1:1 theo https://posbank.com/support/download-list.php (nút Danh mục tải Catalogue 2026 POSBANK + bộ lọc AJAX phụ thuộc 3 cấp, chỉ hiện kết quả sau khi chọn tùy chọn).
  *
  * @package hello-elementor-child
  */
@@ -17,10 +17,9 @@ $pbvn_catalogue_url = 'https://cdn.posbank.com/uploads/catalogue/2026%20POSBANK%
 $pbvn_init_type       = isset( $_GET['type'] ) ? sanitize_title( wp_unslash( $_GET['type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 $pbvn_init_cat        = isset( $_GET['cat'] ) ? sanitize_title( wp_unslash( $_GET['cat'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 $pbvn_init_product_id = isset( $_GET['product_id'] ) ? absint( $_GET['product_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-$pbvn_init_kw         = isset( $_GET['kw'] ) ? sanitize_text_field( wp_unslash( $_GET['kw'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 $pbvn_init_paged      = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-$pbvn_has_filter = ( '' !== $pbvn_init_type || '' !== $pbvn_init_cat || $pbvn_init_product_id > 0 || '' !== $pbvn_init_kw );
+$pbvn_has_filter = ( '' !== $pbvn_init_type || '' !== $pbvn_init_cat || $pbvn_init_product_id > 0 );
 
 $pbvn_dl_types = get_terms(
 	array(
@@ -35,16 +34,24 @@ if ( is_wp_error( $pbvn_dl_types ) ) {
 $pbvn_cats     = posbank_vn_product_categories();
 $pbvn_products = posbank_vn_get_products_for_download_filter( $pbvn_init_cat );
 
-$pbvn_initial_table = posbank_vn_render_downloads_table(
-	array(
-		'type'       => $pbvn_init_type,
-		'cat'        => $pbvn_init_cat,
-		'product_id' => $pbvn_init_product_id,
-		'kw'         => $pbvn_init_kw,
-		'paged'      => $pbvn_init_paged,
-		'per_page'   => 10,
-	)
+$pbvn_empty_prompt_html = '<section class="download-result-wrap"><table><colgroup><col class="mh" width="100"/><col width=""/><col width="140"/><col width="140"/></colgroup><tr><th class="mh">STT</th><th>Tài liệu</th><th colspan="2">Ngày cập nhật</th></tr><tr><td colspan="4" class="empty" style="text-align:center;height:200px;vertical-align:middle;font-size:18px;color:#666666;">Vui lòng chọn tùy chọn trước.</td></tr></table></section>';
+
+$pbvn_initial_table = array(
+	'html'  => $pbvn_empty_prompt_html,
+	'total' => 0,
 );
+if ( $pbvn_has_filter ) {
+	$pbvn_initial_table = posbank_vn_render_downloads_table(
+		array(
+			'type'       => $pbvn_init_type,
+			'cat'        => $pbvn_init_cat,
+			'product_id' => $pbvn_init_product_id,
+			'kw'         => '',
+			'paged'      => $pbvn_init_paged,
+			'per_page'   => 10,
+		)
+	);
+}
 
 posbank_vn_head(
 	array(
@@ -83,7 +90,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 			<div class="pbvn-dl-select-wrap">
 				<label class="screen-reader-text" for="pbvn-dl-type">Loại tài liệu</label>
 				<select id="pbvn-dl-type" name="type" class="select">
-					<option value="">Loại tài liệu (Tất cả)</option>
+					<option value="">Loại tài liệu</option>
 					<?php foreach ( $pbvn_dl_types as $pbvn_t ) : ?>
 						<option value="<?php echo esc_attr( $pbvn_t->slug ); ?>" <?php selected( $pbvn_init_type, $pbvn_t->slug ); ?>><?php echo esc_html( $pbvn_t->name ); ?></option>
 					<?php endforeach; ?>
@@ -122,25 +129,20 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 					<line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
 				</svg>
 			</button>
-
-			<div class="pbvn-dl-kw-row">
-				<label class="screen-reader-text" for="pbvn-dl-kw">Tìm nhanh theo từ khóa hoặc phiên bản</label>
-				<input type="search" id="pbvn-dl-kw" name="kw" value="<?php echo esc_attr( $pbvn_init_kw ); ?>" placeholder="Tìm nhanh theo tên tài liệu, mã máy hoặc phiên bản (VD: FORGED, v2.1)..."/>
-				<button type="button" id="pbvn-dl-reset" class="pbvn-btn pbvn-btn-ghost pbvn-btn-sm" <?php echo $pbvn_has_filter ? '' : 'hidden'; ?>>Xóa bộ lọc</button>
-			</div>
 		</form>
 	</section>
 
 	<section class="pbvn-section pbvn-dl-section pbvn-dl-results-section">
 		<div class="pbvn-container">
-			<div class="pbvn-filter-meta">
+			<div class="pbvn-filter-meta" id="pbvn-dl-meta" <?php echo $pbvn_has_filter ? '' : 'hidden'; ?>>
 				<span id="pbvn-dl-count">
-					<?php echo esc_html( 'Hiển thị ' . (int) $pbvn_initial_table['total'] . ' tài liệu' ); ?>
+					<?php echo $pbvn_has_filter ? esc_html( 'Hiển thị ' . (int) $pbvn_initial_table['total'] . ' tài liệu' ) : ''; ?>
 				</span>
+				<button type="button" id="pbvn-dl-reset" class="pbvn-btn pbvn-btn-ghost pbvn-btn-sm" <?php echo $pbvn_has_filter ? '' : 'hidden'; ?>>Xóa bộ lọc</button>
 				<span id="pbvn-dl-loading" class="pbvn-loading-indicator" hidden>Đang tải...</span>
 			</div>
 
-			<div id="pbvn-dl-results" class="pbvn-product-results" aria-live="polite">
+			<div id="pbvn-dl-results" class="pbvn-product-results" aria-live="polite" data-empty-prompt="<?php echo esc_attr( $pbvn_empty_prompt_html ); ?>">
 				<?php echo $pbvn_initial_table['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Đã escape bên trong posbank_vn_render_downloads_table(). ?>
 			</div>
 		</div>

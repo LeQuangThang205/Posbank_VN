@@ -15,8 +15,10 @@
     var productSelect = document.getElementById('pbvn-dl-product');
     var kwInput = document.getElementById('pbvn-dl-kw');
     var resetBtn = document.getElementById('pbvn-dl-reset');
+    var metaEl = document.getElementById('pbvn-dl-meta');
     var countEl = document.getElementById('pbvn-dl-count');
     var loaderEl = document.getElementById('pbvn-dl-loading');
+    var emptyPromptHtml = resultsEl.getAttribute('data-empty-prompt') || '';
 
     var debounceTimer = null;
     var activeFilterReq = 0;
@@ -51,11 +53,14 @@
 
     function updateUiState(state, total) {
       var hasFilter = Boolean(state.type || state.cat || (state.product_id && state.product_id !== '0') || state.kw);
+      if (metaEl) {
+        metaEl.hidden = !hasFilter;
+      }
       if (resetBtn) {
         resetBtn.hidden = !hasFilter;
       }
-      if (countEl && typeof total === 'number') {
-        countEl.textContent = 'Hiển thị ' + total + ' tài liệu';
+      if (countEl) {
+        countEl.textContent = (hasFilter && typeof total === 'number') ? ('Hiển thị ' + total + ' tài liệu') : '';
       }
     }
 
@@ -67,7 +72,7 @@
 
       var defaultOpt = document.createElement('option');
       defaultOpt.value = '';
-      defaultOpt.textContent = 'Tất cả sản phẩm';
+      defaultOpt.textContent = 'Tên sản phẩm';
       productSelect.appendChild(defaultOpt);
 
       if (!Array.isArray(products)) {
@@ -125,7 +130,17 @@
 
     function runFilter(paged, shouldScroll) {
       var state = getState(paged);
+      var hasFilter = Boolean(state.type || state.cat || (state.product_id && state.product_id !== '0') || state.kw);
       var reqId = ++activeFilterReq;
+
+      if (!hasFilter && emptyPromptHtml) {
+        resultsEl.innerHTML = emptyPromptHtml;
+        resultsEl.classList.remove('is-loading');
+        if (loaderEl) loaderEl.hidden = true;
+        updateUiState(state, 0);
+        syncUrl(state);
+        return;
+      }
 
       resultsEl.classList.add('is-loading');
       if (loaderEl) loaderEl.hidden = false;
