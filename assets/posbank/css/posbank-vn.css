@@ -7683,3 +7683,463 @@ body.pbvn-faq-official .toggle-list.faq-list dd.answer ul li {
     padding: 20px 18px 20px 52px;
   }
 }
+
+/* ==========================================================================
+   TIN TỨC & SỰ KIỆN (/tin-tuc/ & chi tiết) — CHUẨN 1:1 posbank.com/marketing/news-list.php
+   ========================================================================== */
+body.pbvn-news-official .pbvn-news-official-main {
+  background: #ffffff;
+}
+body.pbvn-news-official .sub-header {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 20px 0;
+}
+body.pbvn-news-official .sub-header .sub-tit {
+  margin-top: 32px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 600;
+  color: #000000;
+  letter-spacing: 0.02em;
+  text-align: center;
+  position: relative;
+}
+body.pbvn-news-official .sub-header .sub-tit::before {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: #919090;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+body.pbvn-news-official .sub-header .sub-desc {
+  max-width: 960px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.75;
+  color: #3c3c3b;
+  text-align: center;
+}
+body.pbvn-news-official .sub-page-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin: 56px auto 0;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+body.pbvn-news-official .sub-page-wrap .page-tabs {
+  max-width: 100%;
+  margin: 0 auto 32px;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  border-bottom: 1px solid #e5e5e5;
+  list-style: none;
+}
+body.pbvn-news-official .sub-page-wrap .page-tabs li {
+  flex: 0 0 auto;
+  width: auto;
+}
+body.pbvn-news-official .sub-page-wrap .page-tabs li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  height: 54px;
+  padding: 0 24px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #8d8d8d;
+  text-decoration: none;
+  border-bottom: 4px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+body.pbvn-news-official .sub-page-wrap .page-tabs li a.on,
+body.pbvn-news-official .sub-page-wrap .page-tabs li a:hover {
+  color: #000000;
+  border-bottom-color: #00448d;
+}
+
+/* Lưới 4 cột chuẩn posbank.com */
+body.pbvn-news-official .news-list-wrap {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  overflow: visible;
+}
+body.pbvn-news-official .news-list-wrap > ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding: 28px 0 12px;
+  margin: 0;
+  list-style: none;
+}
+body.pbvn-news-official .news-list-wrap > ul > li {
+  width: auto;
+  float: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e2e2e2;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+body.pbvn-news-official .news-list-wrap > ul > li:hover {
+  border-color: #b8c6d8;
+}
+body.pbvn-news-official .news-list-wrap ul li .pic {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 350 / 240;
+  overflow: hidden;
+  background: #f5f7fa;
+  border-bottom: 1px solid #e8e8e8;
+}
+body.pbvn-news-official .news-list-wrap ul li .pic a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+body.pbvn-news-official .news-list-wrap ul li .pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border: 0;
+  transition: transform 0.3s ease;
+}
+body.pbvn-news-official .news-list-wrap > ul > li:hover .pic img {
+  transform: scale(1.03);
+}
+body.pbvn-news-official .news-list-wrap ul li .cont {
+  position: relative;
+  border: 0;
+  width: auto;
+  height: auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 28px 30px;
+  overflow: visible;
+  box-sizing: border-box;
+}
+body.pbvn-news-official .news-list-wrap ul li .cont .tit a {
+  display: block;
+  margin-top: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #111111;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.pbvn-news-official .news-list-wrap ul li .cont .tit a:hover {
+  color: #00448d;
+}
+body.pbvn-news-official .news-list-wrap ul li .cont .desc {
+  margin-top: 16px;
+  margin-bottom: 32px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4a4a4a;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 74px;
+}
+body.pbvn-news-official .news-list-wrap ul li .cont .etc {
+  position: static;
+  margin-top: auto;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+body.pbvn-news-official .news-list-wrap ul li .cont .etc a.pbvn-news-readmore-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 128px;
+  height: 46px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  color: #333333;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+body.pbvn-news-official .news-list-wrap ul li .cont .etc a.pbvn-news-readmore-btn:hover {
+  background: #00448d;
+  border-color: #00448d;
+  color: #ffffff;
+}
+
+/* Thanh phân trang .paging-wrap chuẩn 1:1 posbank.com */
+body.pbvn-news-official .paging-wrap {
+  width: 100%;
+  margin: 56px auto 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+body.pbvn-news-official .paging-wrap a {
+  font-size: 16px;
+  color: #666666;
+  border: 1px solid #e6e6e6;
+  width: 46px;
+  height: 46px;
+  margin: 0 3px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+body.pbvn-news-official .paging-wrap a.first {
+  background: #f6f6f6;
+  margin: 0;
+}
+body.pbvn-news-official .paging-wrap a.prev {
+  background: #f6f6f6;
+  margin-left: -1px;
+  margin-right: 16px;
+}
+body.pbvn-news-official .paging-wrap a.next {
+  background: #f6f6f6;
+  margin-left: 16px;
+  margin-right: -1px;
+}
+body.pbvn-news-official .paging-wrap a.last {
+  background: #f6f6f6;
+  margin: 0;
+}
+body.pbvn-news-official .paging-wrap a.is-disabled {
+  opacity: 0.45;
+}
+body.pbvn-news-official .paging-wrap a.on,
+body.pbvn-news-official .paging-wrap a:hover {
+  color: #ffffff;
+  background: #00448d;
+  border-color: #00448d;
+  font-weight: 600;
+}
+
+/* Chi tiết tin tức .view-page-wrap chuẩn 1:1 posbank.com/marketing/news-view.php */
+body.pbvn-news-official .view-page-wrap {
+  max-width: 1200px;
+  margin: 0 auto 96px;
+}
+body.pbvn-news-official .vpw-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0;
+  border-top: 2px solid #222222;
+  border-bottom: 1px solid #dedede;
+}
+body.pbvn-news-official .vpw-header .tit {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  min-width: 0;
+}
+body.pbvn-news-official .vpw-header .tit span {
+  flex: 0 0 auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: #888888;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+body.pbvn-news-official .vpw-header .tit h1 {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 600;
+  color: #111111;
+  line-height: 1.3;
+}
+body.pbvn-news-official .vpw-header ul {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex-shrink: 0;
+}
+body.pbvn-news-official .vpw-header ul li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: #666666;
+}
+body.pbvn-news-official .vpw-cont {
+  padding: 48px 0 56px;
+  border-bottom: 1px solid #dedede;
+}
+body.pbvn-news-official .pbvn-vpw-cover {
+  margin: 0 auto 36px;
+  max-width: 720px;
+  border: 1px solid #e5e5e5;
+  background: #fafafa;
+  text-align: center;
+}
+body.pbvn-news-official .pbvn-vpw-cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+body.pbvn-news-official .pbvn-vpw-body {
+  max-width: 820px;
+  margin: 0 auto;
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: #2c2c2c;
+}
+body.pbvn-news-official .pbvn-vpw-body p {
+  margin: 0 0 16px;
+}
+body.pbvn-news-official .pbvn-vpw-body ul {
+  margin: 12px 0 22px;
+  padding-left: 22px;
+}
+body.pbvn-news-official .pbvn-vpw-body ul li {
+  margin-bottom: 8px;
+}
+body.pbvn-news-official .pbvn-vpw-gallery {
+  max-width: 820px;
+  margin: 32px auto 0;
+  display: grid;
+  gap: 20px;
+}
+body.pbvn-news-official .pbvn-vpw-gallery-item {
+  margin: 0;
+  border: 1px solid #e5e5e5;
+}
+body.pbvn-news-official .pbvn-vpw-gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+body.pbvn-news-official .list-ft-wrap {
+  margin-top: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 50px;
+}
+body.pbvn-news-official .list-ft-wrap .btn-page-prev,
+body.pbvn-news-official .list-ft-wrap .btn-page-next,
+body.pbvn-news-official .list-ft-wrap .btn-page-list {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px;
+  width: auto;
+  min-width: 140px;
+  position: static;
+  transform: none;
+  margin: 0;
+  border: 1px solid #dedede;
+  background: #ffffff;
+  color: #333333;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+body.pbvn-news-official .list-ft-wrap .btn-page-list {
+  min-width: 180px;
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+body.pbvn-news-official .list-ft-wrap .btn-page-list:hover {
+  background: #00448d;
+  border-color: #00448d;
+  color: #ffffff;
+}
+body.pbvn-news-official .list-ft-wrap .btn-page-prev:hover,
+body.pbvn-news-official .list-ft-wrap .btn-page-next:hover {
+  border-color: #00448d;
+  color: #00448d;
+}
+body.pbvn-news-official .list-ft-wrap .btn-page-prev span,
+body.pbvn-news-official .list-ft-wrap .btn-page-next span,
+body.pbvn-news-official .list-ft-wrap .btn-page-list span {
+  margin: 0;
+  font-size: 15px;
+  color: inherit;
+}
+body.pbvn-news-official .pbvn-vpw-spacer {
+  min-width: 140px;
+}
+
+@media (max-width: 1120px) {
+  body.pbvn-news-official .news-list-wrap > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  body.pbvn-news-official .sub-header .sub-desc {
+    font-size: 15px;
+  }
+  body.pbvn-news-official .news-list-wrap > ul {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  body.pbvn-news-official .news-list-wrap ul li .cont {
+    padding: 20px 20px 24px;
+  }
+  body.pbvn-news-official .paging-wrap {
+    margin: 40px auto 64px;
+  }
+  body.pbvn-news-official .paging-wrap a {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+    margin: 0 2px;
+  }
+  body.pbvn-news-official .paging-wrap a.prev {
+    margin-right: 8px;
+  }
+  body.pbvn-news-official .paging-wrap a.next {
+    margin-left: 8px;
+  }
+  body.pbvn-news-official .vpw-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  body.pbvn-news-official .vpw-header .tit {
+    flex-direction: column;
+    gap: 6px;
+  }
+  body.pbvn-news-official .list-ft-wrap {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  body.pbvn-news-official .pbvn-vpw-spacer {
+    display: none;
+  }
+}

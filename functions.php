@@ -77,9 +77,10 @@ function posbank_child_enqueue_styles()
 }
 add_action('wp_enqueue_scripts', 'posbank_child_enqueue_styles', 20);
 
-define( 'POSBANK_VN_VERSION', '1.0.33' );
+define( 'POSBANK_VN_VERSION', '1.0.34' );
 
 require_once get_stylesheet_directory() . '/inc/helpers.php';
+require_once get_stylesheet_directory() . '/inc/news-official-data.php';
 require_once get_stylesheet_directory() . '/inc/product-render.php';
 require_once get_stylesheet_directory() . '/inc/product-landing-data.php';
 require_once get_stylesheet_directory() . '/inc/support-render.php';
@@ -221,7 +222,9 @@ add_action( 'pre_get_posts', function ( $query ) {
 		$query->set( 'orderby', array( 'menu_order' => 'ASC', 'date' => 'DESC' ) );
 	}
 	if ( $query->is_post_type_archive( 'posbank_news' ) || $query->is_tax( 'posbank_news_cat' ) ) {
-		$query->set( 'posts_per_page', 9 );
+		$query->set( 'posts_per_page', 4 );
+		$query->set( 'orderby', 'date' );
+		$query->set( 'order', 'DESC' );
 	}
 	if ( $query->is_post_type_archive( 'posbank_case_study' ) || $query->is_tax( 'posbank_case_industry' ) ) {
 		$query->set( 'posts_per_page', 9 );

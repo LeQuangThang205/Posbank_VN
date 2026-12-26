@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'POSBANK_VN_SETUP_VERSION', '1.0.20' );
+define( 'POSBANK_VN_SETUP_VERSION', '1.0.21' );
 
 /**
  * Lưu field ACF an toàn khi auto-seed (hoạt động ngay cả khi ACF chưa nạp hook).
@@ -1451,26 +1451,34 @@ function posbank_vn_migrate_sync_official_home_113() {
 	}
 	update_option( 'pbvn_site_settings', $saved );
 
-	// 2. Đồng bộ 4 bài tin chính gốc từ posbank.com vào CPT posbank_news.
-	if ( ! post_type_exists( 'posbank_news' ) || ! function_exists( 'posbank_vn_official_news_samples' ) ) {
+	// 2. Đồng bộ trọn bộ 42 bài Tin tức & Sự kiện chính gốc (11 trang) từ posbank.com vào CPT posbank_news.
+	if ( ! post_type_exists( 'posbank_news' ) ) {
 		return;
 	}
 
-	$official_samples = posbank_vn_official_news_samples();
-	$official_slugs   = array();
+	$official_samples = function_exists( 'posbank_vn_official_news_articles' )
+		? posbank_vn_official_news_articles()
+		: ( function_exists( 'posbank_vn_official_news_samples' ) ? posbank_vn_official_news_samples() : array() );
+
+	if ( empty( $official_samples ) ) {
+		return;
+	}
+
+	$official_slugs = array();
 
 	foreach ( $official_samples as $item ) {
 		$official_slugs[] = $item['slug'];
 		$existing         = get_page_by_path( $item['slug'], OBJECT, 'posbank_news' );
 
 		$postarr = array(
-			'post_type'    => 'posbank_news',
-			'post_status'  => 'publish',
-			'post_title'   => $item['title'],
-			'post_name'    => $item['slug'],
-			'post_excerpt' => $item['excerpt'],
-			'post_content' => $item['content'],
-			'post_date'    => $item['date'],
+			'post_type'     => 'posbank_news',
+			'post_status'   => 'publish',
+			'post_title'    => $item['title'],
+			'post_name'     => $item['slug'],
+			'post_excerpt'  => $item['excerpt'],
+			'post_content'  => $item['content'],
+			'post_date'     => $item['date'],
+			'post_date_gmt' => get_gmt_from_date( $item['date'] ),
 		);
 
 		if ( $existing ) {
@@ -1488,18 +1496,23 @@ function posbank_vn_migrate_sync_official_home_113() {
 			wp_set_object_terms( $nid, array( $item['cat'] ), 'posbank_news_cat', false );
 		}
 
-		// Xóa ảnh đại diện cũ nếu là ảnh ngoài luồng và gán ảnh chính gốc cục bộ từ uploads/news_th/.
+		// Gán ảnh đại diện chính gốc cục bộ từ uploads/news_official/ và danh sách ảnh thân bài (nếu có).
 		delete_post_thumbnail( $nid );
 		update_post_meta( $nid, '_pbvn_default_image', $item['image'] );
 		update_post_meta( $nid, '_pbvn_news_excerpt', $item['excerpt'] );
+		if ( ! empty( $item['body_images'] ) && is_array( $item['body_images'] ) ) {
+			update_post_meta( $nid, '_pbvn_news_body_images', array_values( $item['body_images'] ) );
+		} else {
+			delete_post_meta( $nid, '_pbvn_news_body_images' );
+		}
 	}
 
-	// Chuyển vào thùng rác các bài tin mẫu cũ (nếu có) để Trang chủ hiển thị đúng 4 bài chính gốc.
+	// Chuyển vào thùng rác các bài tin mẫu cũ ngoài danh sách 42 sự kiện chính gốc.
 	$old_news = get_posts(
 		array(
 			'post_type'      => 'posbank_news',
 			'post_status'    => 'publish',
-			'posts_per_page' => 50,
+			'posts_per_page' => 200,
 		)
 	);
 	foreach ( $old_news as $npost ) {

@@ -333,50 +333,16 @@ function posbank_vn_render_product_slide( $p, $asset, $arrow ) {
 }
 
 /**
- * Bộ 4 sự kiện tin tức chính gốc từ posbank.com (NRF 2027, GITEX 2026, RSPA 2026, COMPUTEX 2026),
- * dịch ngắn gọn chuẩn doanh nghiệp B2B kèm ảnh gốc cục bộ trong uploads/news_th/.
+ * Bộ 4 sự kiện tin tức mới nhất chính gốc từ posbank.com (NRF 2027, GITEX Toàn cầu 2026,
+ * RSPA 2026, COMPUTEX 2026), đọc trực tiếp từ bộ dữ liệu 42 bài trong inc/news-official-data.php.
  *
  * @return array
  */
 function posbank_vn_official_news_samples() {
-	return array(
-		array(
-			'slug'    => 'nrf-2027',
-			'title'   => 'NRF 2027',
-			'date'    => '2026-12-20 09:00:00',
-			'cat'     => 'hoat-dong',
-			'image'   => 'uploads/news_th/newsroom-nrf-2027.jpg',
-			'excerpt' => '10–12/01/2027 · Trung tâm Hội nghị Jacob K. Javits, New York, Hoa Kỳ · Gian hàng #3247.',
-			'content' => '<p><strong>POSBANK</strong> tham dự triển lãm bán lẻ hàng đầu thế giới <strong>NRF 2027: Retail’s Big Show</strong> diễn ra từ ngày 10 đến 12/01/2027 tại Trung tâm Hội nghị Jacob K. Javits, New York, Hoa Kỳ (Gian hàng #3247).</p><p>Tại sự kiện, POSBANK giới thiệu hệ sinh thái thiết bị phần cứng mới nhất gồm dòng máy POS cao cấp FORGED, MAZIC PRIME, Kiosk tự phục vụ MAZIC K và giải pháp quản trị thiết bị tập trung cho chuỗi bán lẻ toàn cầu.</p><p>Tại Việt Nam, doanh nghiệp có thể liên hệ <strong>Multimex Việt Nam</strong> — nhà phân phối chính thức của POSBANK — để trải nghiệm sản phẩm mẫu và nhận tư vấn cấu hình trực tiếp.</p>',
-		),
-		array(
-			'slug'    => 'gitex-global-2026',
-			'title'   => 'GITEX Global 2026',
-			'date'    => '2026-12-10 09:00:00',
-			'cat'     => 'hoat-dong',
-			'image'   => 'uploads/news_th/newsroom-gitex-2026.jpg',
-			'excerpt' => '08–11/12/2026 · Trung tâm Triển lãm Dubai (DEC), Expo City Dubai, UAE.',
-			'content' => '<p><strong>POSBANK</strong> góp mặt tại <strong>GITEX Global 2026</strong> — triển lãm công nghệ quy mô hàng đầu Trung Đông &amp; toàn cầu, diễn ra từ ngày 08 đến 11/12/2026 tại Trung tâm Triển lãm Dubai (DEC), Expo City Dubai.</p><p>Gian hàng POSBANK tập trung trình diễn các dòng máy POS không quạt, Kiosk tự thanh toán màn hình lớn và màn hình hiển thị nhà bếp chuẩn kháng bụi nước IP54 cho ngành bán lẻ và nhà hàng.</p>',
-		),
-		array(
-			'slug'    => 'rspa-2026',
-			'title'   => 'RSPA 2026',
-			'date'    => '2026-07-26 09:00:00',
-			'cat'     => 'hoat-dong',
-			'image'   => 'uploads/news_th/newsroom-rspa-2026.jpg',
-			'excerpt' => '26–29/07/2026 · Caesars Forum, Las Vegas, Hoa Kỳ · Triển lãm giải pháp công nghệ bán lẻ.',
-			'content' => '<p><strong>POSBANK</strong> đồng hành cùng cộng đồng đối tác phần mềm và tích hợp hệ thống bán lẻ tại <strong>RSPA RetailNOW 2026</strong>, tổ chức từ ngày 26 đến 29/07/2026 tại Caesars Forum, Las Vegas, Hoa Kỳ.</p><p>Sự kiện là dịp giới thiệu năng lực thiết kế OEM·ODM theo dự án, thiết bị POS siêu mỏng EDGE và giải pháp gọi món tại bàn PAI dành cho chuỗi nhà hàng, khách sạn.</p>',
-		),
-		array(
-			'slug'    => 'computex-2026',
-			'title'   => 'COMPUTEX 2026',
-			'date'    => '2026-06-02 09:00:00',
-			'cat'     => 'hoat-dong',
-			'image'   => 'uploads/news_th/newsroom-computex-2026.jpg',
-			'excerpt' => '02–05/06/2026 · Trung tâm Triển lãm Đài Bắc Nangang · Phần cứng POS & Hệ thống nhúng.',
-			'content' => '<p><strong>POSBANK</strong> tham dự triển lãm công nghệ quốc tế <strong>COMPUTEX 2026</strong> từ ngày 02 đến 05/06/2026 tại Trung tâm Triển lãm Đài Bắc Nangang, Đài Loan.</p><p>Tại triển lãm, POSBANK trưng bày trọn bộ giải pháp phần cứng bán lẻ, bo mạch công nghiệp, máy tính nhúng không quạt và máy in hóa đơn nhiệt tốc độ cao.</p>',
-		),
-	);
+	if ( function_exists( 'posbank_vn_official_news_articles' ) ) {
+		return array_slice( posbank_vn_official_news_articles(), 0, 4 );
+	}
+	return array();
 }
 
 /**
