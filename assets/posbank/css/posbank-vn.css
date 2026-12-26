@@ -7171,3 +7171,165 @@ body.pbvn-certificates-official .certificate-list-wrap ul li .txt {
     font-size: 13px;
   }
 }
+
+/* Trang Trung tâm tải xuống (download-list.php 1:1 posbank.com) — nút đen Danh mục (Catalogue) + 3 dropdown ngang */
+body.pbvn-download-official .screen-reader-text {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+body.pbvn-download-official [hidden] {
+  display: none !important;
+}
+body.pbvn-download-official .pbvn-dl-sub-header {
+  padding: 56px 20px 32px;
+  text-align: center;
+}
+body.pbvn-download-official .pbvn-dl-sub-header .sub-tit {
+  margin: 0 0 22px;
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #000000;
+}
+body.pbvn-download-official .pbvn-dl-sub-header .sub-desc {
+  max-width: 780px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.85;
+  color: #3c3c3b;
+}
+body.pbvn-download-official .pbvn-catalogue-cta-wrap {
+  margin: 34px auto 8px;
+  text-align: center;
+}
+body.pbvn-download-official .pbvn-catalogue-btn,
+body.pbvn-download-official .pbvn-catalogue-btn:link,
+body.pbvn-download-official .pbvn-catalogue-btn:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #000000;
+  color: #ffffff !important;
+  font-size: clamp(24px, 2.4vw, 38px);
+  font-weight: 400;
+  line-height: 1.15;
+  padding: 14px 28px;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+body.pbvn-download-official .pbvn-catalogue-btn span {
+  color: #ffffff !important;
+  font-size: clamp(24px, 2.4vw, 38px) !important;
+  font-weight: 400 !important;
+  line-height: 1.15 !important;
+}
+body.pbvn-download-official .pbvn-catalogue-btn:hover,
+body.pbvn-download-official .pbvn-catalogue-btn:focus {
+  background: #00448d;
+  color: #ffffff !important;
+}
+body.pbvn-download-official .pbvn-catalogue-btn img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+}
+body.pbvn-download-official .pbvn-dl-official-form {
+  max-width: 1080px;
+  margin: 28px auto 0;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+body.pbvn-download-official .pbvn-dl-official-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 52px;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+}
+body.pbvn-download-official .pbvn-dl-select-wrap {
+  width: 100%;
+}
+body.pbvn-download-official .pbvn-dl-official-row select.select {
+  width: 100%;
+  height: 54px;
+  padding: 0 38px 0 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 0;
+  background-color: #ffffff;
+  color: #333333;
+  font-size: 15px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+body.pbvn-download-official .pbvn-dl-official-row select.select:focus {
+  outline: none;
+  border-color: #00448d;
+}
+body.pbvn-download-official .pbvn-dl-search-btn {
+  width: 52px;
+  height: 54px;
+  border: 0;
+  background: transparent;
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+body.pbvn-download-official .pbvn-dl-search-btn:hover {
+  color: #00448d;
+}
+body.pbvn-download-official .pbvn-dl-kw-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+body.pbvn-download-official .pbvn-dl-kw-row input[type="search"] {
+  flex: 1;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 0;
+  background: #fafafa;
+  font-size: 14.5px;
+  color: #111111;
+  box-sizing: border-box;
+}
+body.pbvn-download-official .pbvn-dl-kw-row input[type="search"]:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #00448d;
+}
+body.pbvn-download-official .pbvn-dl-results-section {
+  padding-top: 32px;
+}
+@media (max-width: 900px) {
+  body.pbvn-download-official .pbvn-dl-official-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  body.pbvn-download-official .pbvn-dl-search-btn {
+    width: 100%;
+    height: 46px;
+    background: #000000;
+    color: #ffffff;
+  }
+  body.pbvn-download-official .pbvn-dl-search-btn:hover {
+    background: #00448d;
+    color: #ffffff;
+  }
+}
