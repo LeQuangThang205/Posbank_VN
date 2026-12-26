@@ -5394,3 +5394,1324 @@ body.pbvn-inner .pbvn-cta-band a.pbvn-btn-outline-light:hover {
     gap: 10px;
   }
 }
+
+/* ==========================================================================
+   TRANG CHI TIẾT SẢN PHẨM LANDING PAGE FULL-WIDTH 1:1 POSBANK.COM
+   (.pos-header + #features + #spec + #download — bắt đầu từ FORGED 1560)
+   ========================================================================== */
+
+/* 1. Thanh điều hướng dính .pos-header (dùng chung toàn bộ sản phẩm — 0 scrollbar ngang) */
+body.pbvn-product-single-page .pos-header {
+  position: relative;
+  width: 100%;
+  height: 64px;
+  background: #ffffff;
+  border-bottom: 1px solid #e1e1e1;
+  z-index: 90;
+}
+body.pbvn-product-single-page.on .pos-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 250;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+body.pbvn-product-single-page.on .pbvn-hw-container {
+  padding-top: 64px;
+}
+body.pbvn-product-single-page.on .pos-tabarea {
+  margin-top: 0;
+}
+body.pbvn-product-single-page .pos-header .rela {
+  width: 100%;
+  max-width: 1520px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 40px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-select-menu {
+  position: relative;
+  width: auto;
+  min-width: 320px;
+  max-width: 520px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-select-menu > a {
+  width: auto;
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  text-decoration: none;
+  color: #000000;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-select-menu > a img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-select-menu > a strong {
+  font-size: 17px;
+  font-weight: 600;
+  color: #000000;
+  white-space: nowrap;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-select-menu > a span {
+  margin-left: 16px;
+  padding-left: 16px;
+  width: auto;
+  flex: 0 1 auto;
+  font-size: 17px;
+  font-weight: 500;
+  color: #000000;
+  white-space: nowrap;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-select-menu > a i {
+  margin-left: 14px;
+  margin-right: 0;
+  font-size: 16px;
+  color: #1f1f1f;
+  transition: transform 0.25s ease;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-select-menu .pos-rs-list {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 64px;
+  width: 520px;
+  max-width: calc(100vw - 32px);
+  background: #ffffff;
+  border: 1px solid #e1e1e1;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+  z-index: 300;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-select-menu > a.on + .pos-rs-list {
+  display: block;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-select-menu .pos-rs-list .neo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  padding: 18px 26px;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-select-menu .pos-rs-list ul {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0;
+  list-style: none;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-select-menu .pos-rs-list ul li {
+  height: auto;
+  padding: 8px 0;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-select-menu .pos-rs-list ul li a {
+  font-size: 15px;
+  color: #151515;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-select-menu .pos-rs-list ul li a:hover {
+  color: #006bcc;
+}
+.pbvn-rs-footer {
+  border-top: 1px solid #ececec;
+  padding: 14px 26px;
+  background: #fafafa;
+}
+.pbvn-rs-footer a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #3c3c3b;
+  text-decoration: none;
+}
+.pbvn-rs-footer a:hover {
+  color: #006bcc;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-tabs-menu ul {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-tabs-menu ul li {
+  margin-left: 0;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-tabs-menu ul li a {
+  height: 64px;
+  font-size: 15.5px;
+  color: #333333;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-tabs-menu ul li a:hover,
+body.pbvn-product-single-page .pos-header .rela .pos-tabs-menu ul li a.on {
+  color: #000000;
+  font-weight: 600;
+  border-bottom-color: #000000;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-tabs-menu ul li a.pbvn-pos-quote-btn {
+  height: 36px;
+  padding: 0 18px;
+  background: #006bcc;
+  color: #ffffff !important;
+  border: 1px solid #006bcc;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 500;
+}
+body.pbvn-product-single-page .pos-header .rela .pos-tabs-menu ul li a.pbvn-pos-quote-btn:hover {
+  background: #00448d;
+  border-color: #00448d;
+  color: #ffffff !important;
+}
+
+/* 2. Ảnh nền cục bộ 100% qua CSS Custom Property --pbvn-bg (áp dụng tự động mọi model) */
+@media (min-width: 1201px) {
+  body.pbvn-hw-official-page #features .fea-intro.pbvn-hw-hero {
+    height: clamp(860px, 62.5vw, 1200px) !important;
+    background: #f5f5f5 var(--pbvn-bg) no-repeat center bottom/cover !important;
+  }
+  body.pbvn-hw-official-page #features .fea-display.pbvn-hw-display {
+    height: clamp(780px, 51.5vw, 988px) !important;
+    background: #f5f6f8 var(--pbvn-bg) no-repeat center top/cover !important;
+  }
+  body.pbvn-hw-official-page #features .fea-performence.pbvn-hw-processor {
+    height: clamp(760px, 48.8vw, 937px) !important;
+    background: #0c1018 var(--pbvn-bg) no-repeat center/cover !important;
+  }
+  body.pbvn-hw-official-page #features .fea-connectivity-item01.pbvn-hw-connectivity {
+    margin-top: 90px;
+    height: clamp(720px, 46.8vw, 900px) !important;
+    background: #10141b var(--pbvn-bg) no-repeat center bottom/cover !important;
+  }
+  body.pbvn-hw-official-page #features .fea-options.pbvn-hw-options {
+    min-height: clamp(760px, 49.5vw, 951px) !important;
+    background: #f5f5f5 var(--pbvn-bg) no-repeat center bottom/cover !important;
+  }
+  body.pbvn-hw-official-page #features .fea-design.pbvn-hw-design-bg {
+    min-height: clamp(720px, 48vw, 920px) !important;
+    background: #f5f6f8 var(--pbvn-bg) no-repeat center bottom/cover !important;
+    padding-top: 90px;
+    padding-bottom: 90px;
+  }
+  /* Reset nền hộp tối bị base.css áp cho BIGPOS ở 1201px–1600px */
+  body.pbvn-hw-official-page #features .fea-intro.bigpos-2700 .cont,
+  body.pbvn-hw-official-page #features .fea-intro.bigpos-2150 .cont {
+    background-color: transparent !important;
+    padding: 0 32px !important;
+    margin: 180px auto 0 auto !important;
+    max-width: 1440px;
+  }
+  body.pbvn-hw-official-page #features .fea-intro.bigpos-2700 .cont .tit,
+  body.pbvn-hw-official-page #features .fea-intro.bigpos-2150 .cont .tit {
+    color: #000000 !important;
+  }
+  body.pbvn-hw-official-page #features .fea-intro.bigpos-2700 .cont .desc,
+  body.pbvn-hw-official-page #features .fea-intro.bigpos-2150 .cont .desc {
+    color: #222222 !important;
+    max-width: 560px;
+  }
+  /* Chặn pseudo-element nền cũ của base.css (max-width: 1600px) ở màn hình Desktop */
+  body.pbvn-hw-official-page .pos-tabarea .pbvn-hw-hero::before,
+  body.pbvn-hw-official-page .pos-tabarea .pbvn-hw-hero::after,
+  body.pbvn-hw-official-page .pos-tabarea .pbvn-hw-display::before,
+  body.pbvn-hw-official-page .pos-tabarea .pbvn-hw-display::after,
+  body.pbvn-hw-official-page .pos-tabarea .pbvn-hw-processor::before,
+  body.pbvn-hw-official-page .pos-tabarea .pbvn-hw-processor::after,
+  body.pbvn-hw-official-page .pos-tabarea .pbvn-hw-connectivity::before,
+  body.pbvn-hw-official-page .pos-tabarea .pbvn-hw-connectivity::after,
+  body.pbvn-hw-official-page .pos-tabarea .pbvn-hw-options::before,
+  body.pbvn-hw-official-page .pos-tabarea .pbvn-hw-options::after,
+  body.pbvn-hw-official-page .pos-tabarea .pbvn-hw-extra-banner::before,
+  body.pbvn-hw-official-page .pos-tabarea .pbvn-hw-extra-banner::after,
+  body.pbvn-hw-official-page .pos-tabarea .fea-design::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+  }
+}
+
+/* 3. Tinh chỉnh khoảng đệm, tỷ lệ chữ tiếng Việt & nút Datasheet ở 1440px–1920px */
+body.pbvn-hw-official-page .pbvn-hw-container {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+  overflow-x: clip;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-intro .datasheet {
+  position: absolute;
+  top: 44px;
+  right: 80px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+  color: #ffffff !important;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 500;
+  border: 1px solid #000000;
+  text-decoration: none;
+  z-index: 10;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-intro .datasheet:hover {
+  background-color: #00448d;
+  border-color: #00448d;
+  color: #ffffff !important;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-intro .cont {
+  margin-top: clamp(90px, 8.5vw, 165px);
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-intro .cont .tit {
+  font-size: clamp(46px, 3.8vw, 68px);
+  margin-top: 0;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-intro.type01 .cont .desc {
+  width: min(980px, 82%);
+  font-size: 18.5px;
+  line-height: 1.72;
+  word-break: normal;
+}
+
+body.pbvn-hw-official-page .pos-tabarea .fea-versatile .rela,
+body.pbvn-hw-official-page .pos-tabarea .fea-display .rela,
+body.pbvn-hw-official-page .pos-tabarea .fea-performence .rela,
+body.pbvn-hw-official-page .pos-tabarea .fea-design .rela,
+body.pbvn-hw-official-page .pos-tabarea .fea-connectivity-item01 .rela,
+body.pbvn-hw-official-page .pos-tabarea .fea-options .rela,
+body.pbvn-hw-official-page .pos-tabarea .fea-applications .rela,
+body.pbvn-hw-official-page .spec-rela,
+body.pbvn-hw-official-page .download-result-wrap {
+  padding-left: 40px;
+  padding-right: 40px;
+  box-sizing: border-box;
+}
+
+body.pbvn-hw-official-page .pos-tabarea .fea-versatile .rela .cont .tit {
+  font-size: clamp(32px, 3vw, 52px);
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-versatile .rela ul.list02 li {
+  height: auto;
+  min-height: 190px;
+  padding: 0 12px 24px;
+  box-sizing: border-box;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-versatile .rela ul li .ico img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+body.pbvn-hw-official-page .pos-tabarea .fea-display .rela {
+  margin-top: clamp(64px, 5.5vw, 100px);
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-display.type02 .rela .cont,
+body.pbvn-hw-official-page .pos-tabarea .fea-display.type02 .rela .desc,
+body.pbvn-hw-official-page .pos-tabarea .fea-display.type02 .rela ul {
+  width: min(760px, 56%);
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-display .rela .cont .etc .etc-item strong {
+  white-space: normal;
+  font-size: clamp(30px, 2.8vw, 46px);
+  line-height: 1.25;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-display .rela .desc {
+  font-size: 18px;
+  line-height: 1.72;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-display .rela ul {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-display .rela ul li {
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 16px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #dedede;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-display .rela ul li .value {
+  font-size: 32px;
+  color: #000000;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-display .rela ul li .key {
+  font-size: 14.5px;
+  color: #555555;
+  margin-top: 4px;
+}
+
+body.pbvn-hw-official-page .pos-tabarea .fea-performence .rela {
+  margin-top: clamp(80px, 7.5vw, 140px);
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-performence .rela .cont,
+body.pbvn-hw-official-page .pos-tabarea .fea-performence .rela .desc,
+body.pbvn-hw-official-page .pos-tabarea .fea-performence .rela ul {
+  width: min(720px, 52%);
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-performence .rela .cont .etc {
+  font-size: clamp(32px, 2.9vw, 48px);
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-performence .rela .desc {
+  font-size: 18px;
+  line-height: 1.72;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-performence .rela ul li .ico img {
+  width: 112px;
+  height: auto;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+body.pbvn-hw-official-page .pos-tabarea .fea-design .rela {
+  padding-top: 100px;
+  padding-bottom: 84px;
+  gap: 48px;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-design .rela .cont .etc {
+  font-size: clamp(32px, 2.9vw, 48px);
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-design .rela ul li {
+  font-size: 18px;
+  line-height: 1.75;
+  margin-top: 0;
+}
+
+body.pbvn-hw-official-page .pos-tabarea .fea-key .rela .cont .tit {
+  margin-top: 120px;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-key .rela .cont .etc {
+  font-size: clamp(32px, 3vw, 52px);
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-key .key-item {
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-key .key-item .cont {
+  left: 40px;
+  top: 64px;
+  width: min(560px, 44%);
+  padding: 54px 56px;
+  box-sizing: border-box;
+  border: 1px solid #ececec;
+  z-index: 2;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-key .key-item .cont.even {
+  left: auto;
+  right: 40px;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-key .key-item .cont .stit {
+  font-size: clamp(28px, 2.5vw, 40px);
+  font-weight: 500;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-key .key-item .cont .sdesc {
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 1.75;
+  word-break: normal;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-key .key-item .pic img {
+  max-width: 68%;
+  height: auto;
+  display: block;
+}
+
+body.pbvn-hw-official-page .fea-connectivity-item01 .rela {
+  margin-top: clamp(72px, 6.5vw, 120px);
+  gap: 48px;
+}
+body.pbvn-hw-official-page .fea-connectivity-item01.type02 .cont {
+  width: 44%;
+  margin-bottom: 0;
+  padding-bottom: 24px;
+}
+body.pbvn-hw-official-page .fea-connectivity-item01 .cont .stit {
+  font-size: clamp(30px, 2.8vw, 46px);
+  word-break: normal;
+}
+body.pbvn-hw-official-page .fea-connectivity-item01 .sdesc {
+  width: 52%;
+  margin-top: 28px;
+  font-size: 18px;
+  line-height: 1.72;
+}
+
+body.pbvn-hw-official-page .pos-tabarea .fea-options .rela {
+  margin-top: clamp(72px, 6vw, 110px);
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-options .rela .cont {
+  width: min(680px, 50%);
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-options .rela .cont .tit {
+  font-size: clamp(32px, 2.9vw, 48px);
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-options .rela .cont .desc {
+  font-size: 18px;
+  line-height: 1.72;
+  word-break: normal;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-options.type01 .rela ul {
+  margin-top: 48px;
+  width: 340px;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-options.type01 .rela ul li {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #dedede;
+}
+
+body.pbvn-hw-official-page .pos-tabarea .fea-applications .rela .cont .tit {
+  margin-top: 110px;
+  font-size: clamp(32px, 3vw, 52px);
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-applications .rela .cont .desc {
+  max-width: 980px;
+  font-size: 18px;
+  line-height: 1.75;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-applications .list03 {
+  gap: 28px;
+  margin-top: 64px;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-applications .list03 li .txt {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.42) 100%);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* 4. Cụm 3 nút cuối trang BỘ XỬ LÝ | THÔNG SỐ KỸ THUẬT | DATASHEET & bảng Specs */
+body.pbvn-hw-official-page .pos-tabarea .hw-spec-btn-box {
+  margin: 100px auto 72px;
+  padding: 0 24px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+body.pbvn-hw-official-page .pos-tabarea .hw-spec-btn-box > button {
+  border: 1px solid #333333;
+  padding: 20px 30px;
+  min-width: 240px;
+  width: auto;
+  background-color: #333333;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+body.pbvn-hw-official-page .pos-tabarea .hw-spec-btn-box > button:hover,
+body.pbvn-hw-official-page .pos-tabarea .hw-spec-btn-box > button.is-active {
+  background-color: #006bcc;
+  border-color: #006bcc;
+}
+body.pbvn-hw-official-page .pos-tabarea .hw-spec-btn-box > button:last-child {
+  padding: 20px 30px;
+}
+body.pbvn-hw-official-page .pos-tabarea .hw-spec-btn-box > button > i {
+  margin-left: 0;
+  font-size: 16px;
+}
+
+body.pbvn-hw-official-page .spec-rela {
+  margin: 48px auto 96px;
+}
+body.pbvn-hw-official-page .spec-rela .proc-body {
+  height: auto;
+  padding: 24px 20px;
+  align-items: center;
+  gap: 32px;
+}
+body.pbvn-hw-official-page .spec-rela .proc-body-name {
+  margin-right: 0;
+  width: 220px;
+  flex-shrink: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #000000;
+}
+body.pbvn-hw-official-page .spec-rela .proc-body-cpu {
+  flex: 1;
+  width: auto;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: #333333;
+}
+body.pbvn-hw-official-page .spec-rela dl dd ul li {
+  align-items: flex-start;
+  padding: 16px 20px;
+}
+body.pbvn-hw-official-page .spec-rela dl dd ul li .key {
+  width: 240px;
+  flex-shrink: 0;
+  padding-left: 0;
+  font-size: 15.5px;
+  color: #000000;
+}
+body.pbvn-hw-official-page .spec-rela dl dd ul li .value {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #333333;
+}
+body.pbvn-hw-official-page .download-result-wrap {
+  max-width: 1520px;
+  margin: 0 auto 90px;
+}
+body.pbvn-hw-official-page .download-result-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid #7d7d7d;
+}
+body.pbvn-hw-official-page .download-result-wrap th,
+body.pbvn-hw-official-page .download-result-wrap td {
+  padding: 18px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: middle;
+}
+body.pbvn-hw-official-page .download-result-wrap th {
+  background: #f7f8f8;
+  font-size: 15px;
+  font-weight: 600;
+  color: #000000;
+  text-align: left;
+}
+body.pbvn-hw-official-page .download-result-wrap .tit {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+  text-decoration: none;
+}
+body.pbvn-hw-official-page .download-result-wrap .tit:hover {
+  color: #006bcc;
+}
+body.pbvn-hw-official-page .download-result-wrap .desc {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #555555;
+}
+.pbvn-hw-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  background: #000000;
+  color: #ffffff !important;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  margin-top: 8px;
+}
+.pbvn-hw-dl-btn:hover {
+  background: #006bcc;
+  color: #ffffff !important;
+}
+.pbvn-hw-dl-more {
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* 5. Responsive chuẩn Mobile (<= 1200px & <= 768px — 0 overflow-x, đủ 100% ảnh) */
+@media (max-width: 1200px) {
+  body.pbvn-product-single-page .pos-header {
+    height: auto;
+  }
+  body.pbvn-product-single-page .pos-header .rela {
+    height: auto;
+    padding: 0 16px;
+    flex-wrap: wrap;
+  }
+  body.pbvn-product-single-page .pos-header .rela .pos-select-menu {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: 54px;
+    border-bottom: 1px solid #ececec;
+  }
+  body.pbvn-product-single-page .pos-header .rela .pos-select-menu > a {
+    width: 100%;
+    height: 54px;
+  }
+  body.pbvn-product-single-page .pos-header .rela .pos-select-menu > a i {
+    margin-left: auto;
+  }
+  body.pbvn-product-single-page .pos-header .rela .pos-select-menu .pos-rs-list {
+    top: 54px;
+    width: 100%;
+  }
+  body.pbvn-product-single-page .pos-header .rela .pos-tabs-menu {
+    width: 100%;
+  }
+  body.pbvn-product-single-page .pos-header .rela .pos-tabs-menu ul {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0;
+  }
+  body.pbvn-product-single-page .pos-header .rela .pos-tabs-menu ul li a {
+    height: 40px;
+    font-size: 13.5px;
+  }
+  body.pbvn-product-single-page .pos-header .rela .pos-tabs-menu ul li a.pbvn-pos-quote-btn {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  /* Đảm bảo toàn bộ 5 ảnh banner nền của mọi model hiển thị rõ nét trên Mobile qua :before / :after */
+  body.pbvn-hw-official-page .pos-tabarea .fea-intro.pbvn-hw-hero {
+    height: auto !important;
+    background: #ffffff !important;
+    padding-bottom: 40px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-intro.pbvn-hw-hero:before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 62vw;
+    min-height: 230px;
+    background: #f5f5f5 var(--pbvn-bg) no-repeat center bottom/cover !important;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-intro .datasheet {
+    position: static;
+    margin: 20px auto 0;
+    display: inline-flex;
+    padding: 11px 24px;
+    font-size: 14px;
+  }
+  body.pbvn-hw-official-page #features .fea-intro.pbvn-hw-hero .cont {
+    margin-top: 24px !important;
+    padding: 0 20px !important;
+    text-align: center;
+    background-color: transparent !important;
+  }
+  body.pbvn-hw-official-page #features .fea-intro.pbvn-hw-hero .cont .tit {
+    font-size: 32px !important;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    color: #000000 !important;
+  }
+  body.pbvn-hw-official-page #features .fea-intro.pbvn-hw-hero .cont .desc {
+    width: 100% !important;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #333333 !important;
+  }
+
+  body.pbvn-hw-official-page .pos-tabarea .fea-versatile .rela {
+    margin: 48px auto;
+    padding: 0 20px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-versatile .rela .cont .tit {
+    font-size: 24px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-versatile .rela ul.list02 {
+    margin-top: 32px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-versatile .rela ul.list02 li {
+    width: 50% !important;
+    min-height: 140px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-versatile .rela ul li .ico {
+    width: 72px;
+    height: 72px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-versatile .rela ul li .sdesc {
+    font-size: 13.5px;
+  }
+
+  body.pbvn-hw-official-page .pos-tabarea .fea-display.pbvn-hw-display {
+    height: auto !important;
+    background: #ffffff !important;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-display.pbvn-hw-display .rela {
+    margin: 40px auto 0;
+    padding: 0 20px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-display.type02 .rela .cont,
+  body.pbvn-hw-official-page .pos-tabarea .fea-display.type02 .rela .desc,
+  body.pbvn-hw-official-page .pos-tabarea .fea-display.type02 .rela ul {
+    width: 100% !important;
+    margin-left: 0;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-display .rela .cont .etc .etc-item strong {
+    font-size: 26px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-display .rela .desc {
+    font-size: 15px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-display.pbvn-hw-display:after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 54vw;
+    min-height: 210px;
+    margin-top: 28px;
+    background: #f5f6f8 var(--pbvn-bg) no-repeat center center/cover !important;
+  }
+
+  body.pbvn-hw-official-page .pos-tabarea .fea-performence.pbvn-hw-processor {
+    height: auto !important;
+    background: #10151f !important;
+    padding-bottom: 0;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-performence.pbvn-hw-processor .rela {
+    margin: 44px auto 0 !important;
+    padding: 0 20px;
+    width: 100% !important;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-performence.pbvn-hw-processor .rela .cont,
+  body.pbvn-hw-official-page .pos-tabarea .fea-performence.pbvn-hw-processor .rela .desc,
+  body.pbvn-hw-official-page .pos-tabarea .fea-performence.pbvn-hw-processor .rela ul {
+    width: 100% !important;
+    text-align: left;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-performence.pbvn-hw-processor .rela .cont .tit,
+  body.pbvn-hw-official-page .pos-tabarea .fea-performence.pbvn-hw-processor .rela .cont .etc,
+  body.pbvn-hw-official-page .pos-tabarea .fea-performence.pbvn-hw-processor .rela .desc,
+  body.pbvn-hw-official-page .pos-tabarea .fea-performence.pbvn-hw-processor .rela ul li .txt {
+    color: #ffffff !important;
+    padding-left: 0 !important;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-performence.pbvn-hw-processor .rela .cont .etc {
+    font-size: 26px !important;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-performence.pbvn-hw-processor .rela .desc {
+    font-size: 15px !important;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-performence.pbvn-hw-processor .rela ul {
+    justify-content: flex-start;
+    gap: 20px;
+    margin-top: 28px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-performence.pbvn-hw-processor:after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 52vw;
+    min-height: 200px;
+    margin-top: 24px;
+    background: #0c1018 var(--pbvn-bg) no-repeat right center/cover !important;
+  }
+
+  body.pbvn-hw-official-page .pos-tabarea .fea-design .rela {
+    display: block;
+    padding: 48px 20px 32px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-design .rela .cont,
+  body.pbvn-hw-official-page .pos-tabarea .fea-design .rela ul {
+    width: 100%;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-design .rela .cont .etc {
+    font-size: 26px;
+    margin-bottom: 18px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-design .rela ul li {
+    font-size: 15px;
+  }
+
+  body.pbvn-hw-official-page .pos-tabarea .fea-key .rela .cont .tit {
+    margin-top: 56px;
+    font-size: 18px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-key .rela .cont .etc {
+    font-size: 26px;
+    padding: 0 20px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-key .key-item {
+    margin-top: 36px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-key .key-item .cont,
+  body.pbvn-hw-official-page .pos-tabarea .fea-key .key-item .cont.even {
+    position: static;
+    width: 100%;
+    padding: 24px 20px;
+    border: 1px solid #e5e5e5;
+    border-top: 0;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-key .key-item .cont .stit {
+    font-size: 22px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-key .key-item .cont .sdesc {
+    margin-top: 12px;
+    font-size: 14.5px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-key .key-item .pic img {
+    float: none !important;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  body.pbvn-hw-official-page .fea-connectivity-item01.pbvn-hw-connectivity {
+    height: auto !important;
+    margin-top: 56px;
+    background: #10141b !important;
+  }
+  body.pbvn-hw-official-page .fea-connectivity-item01.pbvn-hw-connectivity .rela {
+    display: block;
+    margin-top: 44px;
+    padding: 0 20px;
+  }
+  body.pbvn-hw-official-page .fea-connectivity-item01.type02 .cont,
+  body.pbvn-hw-official-page .fea-connectivity-item01 .sdesc {
+    width: 100% !important;
+  }
+  body.pbvn-hw-official-page .fea-connectivity-item01 .cont .stit {
+    font-size: 26px;
+  }
+  body.pbvn-hw-official-page .fea-connectivity-item01 .sdesc {
+    font-size: 15px;
+    margin-top: 16px;
+  }
+  body.pbvn-hw-official-page .fea-connectivity-item01.pbvn-hw-connectivity:after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 52vw;
+    min-height: 200px;
+    margin-top: 24px;
+    background: #10141b var(--pbvn-bg) no-repeat center bottom/cover !important;
+  }
+
+  body.pbvn-hw-official-page .pos-tabarea .fea-options.pbvn-hw-options {
+    min-height: 0;
+    padding-bottom: 0;
+    background: #ffffff !important;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-options.pbvn-hw-options .rela {
+    margin-top: 48px;
+    padding: 0 20px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-options .rela .cont,
+  body.pbvn-hw-official-page .pos-tabarea .fea-options.type01 .rela ul {
+    width: 100% !important;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-options .rela .cont .tit {
+    font-size: 26px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-options .rela .cont .desc {
+    font-size: 15px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-options.pbvn-hw-options:after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 54vw;
+    min-height: 210px;
+    margin-top: 24px;
+    background: #f5f5f5 var(--pbvn-bg) no-repeat center bottom/cover !important;
+  }
+
+  body.pbvn-hw-official-page .pos-tabarea .fea-applications .rela {
+    padding: 0 20px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-applications .rela .cont .tit {
+    margin-top: 56px;
+    font-size: 26px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-applications .rela .cont .desc {
+    font-size: 15px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-applications .list03 {
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 32px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-applications .list03 > li {
+    width: 100%;
+    max-width: 383px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-applications .list03 li .pic,
+  body.pbvn-hw-official-page .pos-tabarea .fea-applications .list03 li .pic img {
+    height: auto;
+    aspect-ratio: 383 / 540;
+    object-fit: cover;
+  }
+
+  body.pbvn-hw-official-page .pos-tabarea .hw-spec-btn-box {
+    margin: 56px auto 40px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .hw-spec-btn-box > button {
+    width: 100%;
+    min-width: 0;
+    padding: 16px 20px;
+    font-size: 15px;
+  }
+  body.pbvn-hw-official-page .spec-rela,
+  body.pbvn-hw-official-page .download-result-wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  body.pbvn-hw-official-page .spec-rela .spec-tit {
+    font-size: 24px;
+    height: 64px;
+  }
+  body.pbvn-hw-official-page .spec-rela .proc-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  body.pbvn-hw-official-page .spec-rela dl dd ul li {
+    flex-direction: column;
+    gap: 6px;
+  }
+  body.pbvn-hw-official-page .spec-rela dl dd ul li .key,
+  body.pbvn-hw-official-page .spec-rela dl dd ul li .value {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 0;
+  }
+  body.pbvn-hw-official-page .download-result-wrap .mh {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  body.pbvn-product-single-page .pos-header .rela .pos-select-menu .pos-rs-list .neo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 6. Khối mở rộng Đợt 2: Kiosk extra_banners, kết nối dạng ảnh (.pbvn-hw-conn-img-block), lưới phụ kiện có ảnh */
+body.pbvn-hw-official-page .pbvn-hw-extra-banner {
+  width: 100%;
+  min-height: clamp(680px, 46vw, 880px);
+  background: #f5f5f5 var(--pbvn-bg) no-repeat center/cover;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-banner.is-dark {
+  background-color: #10141b;
+  color: #ffffff;
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-banner .rela {
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 80px 40px;
+  box-sizing: border-box;
+  display: flex;
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-banner.is-right .rela {
+  justify-content: flex-end;
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-box {
+  width: min(640px, 50%);
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-box .cate {
+  font-size: 20px;
+  font-weight: 500;
+  color: #006bcc;
+  margin-bottom: 12px;
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-banner.is-dark .pbvn-hw-extra-box .cate {
+  color: #4db2ff;
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-box .tit {
+  font-size: clamp(30px, 2.8vw, 46px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #000000;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  position: relative;
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-box .tit:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 1px;
+  background: #878787;
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-banner.is-dark .pbvn-hw-extra-box .tit,
+body.pbvn-hw-official-page .pbvn-hw-extra-banner.is-dark .pbvn-hw-extra-box .desc {
+  color: #ffffff;
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-box .desc {
+  font-size: 18px;
+  line-height: 1.72;
+  color: #151515;
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-stats li {
+  min-width: 150px;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #dedede;
+  text-align: center;
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-stats li .value {
+  font-size: 26px;
+  font-weight: 600;
+  color: #000000;
+}
+body.pbvn-hw-official-page .pbvn-hw-extra-stats li .key {
+  font-size: 14px;
+  color: #555555;
+  margin-top: 4px;
+}
+
+body.pbvn-hw-official-page .pbvn-hw-conn-img-block {
+  margin-top: 90px;
+  width: 100%;
+  overflow: hidden;
+}
+body.pbvn-hw-official-page .pbvn-hw-conn-img-block .rela {
+  max-width: 1520px;
+  margin: 0 auto 48px;
+  padding: 0 40px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+body.pbvn-hw-official-page .pbvn-hw-conn-img-block .cont {
+  width: 44%;
+}
+body.pbvn-hw-official-page .pbvn-hw-conn-img-block .cont .cate {
+  font-size: 22px;
+  color: #00448d;
+}
+body.pbvn-hw-official-page .pbvn-hw-conn-img-block .cont .stit {
+  margin-top: 18px;
+  font-size: clamp(30px, 2.8vw, 46px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #000000;
+}
+body.pbvn-hw-official-page .pbvn-hw-conn-img-block .sdesc {
+  width: 52%;
+  font-size: 18px;
+  line-height: 1.72;
+  color: #151515;
+}
+body.pbvn-hw-official-page .pbvn-hw-conn-pic img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+body.pbvn-hw-official-page .pos-tabarea .fea-options.pbvn-opt-gallery-mode .rela ul.pbvn-hw-opt-gallery {
+  width: min(780px, 56%);
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 0;
+  list-style: none;
+}
+body.pbvn-hw-official-page .pos-tabarea .fea-options.pbvn-opt-gallery-mode .rela ul.pbvn-hw-opt-gallery li {
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #dedede;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.pbvn-hw-official-page .pbvn-opt-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #151515;
+  line-height: 1.35;
+}
+body.pbvn-hw-official-page .pbvn-opt-pic img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+@media (max-width: 1200px) {
+  body.pbvn-hw-official-page #features .fea-design.pbvn-hw-design-bg {
+    background: #ffffff !important;
+    padding-top: 48px;
+    padding-bottom: 0;
+  }
+  body.pbvn-hw-official-page #features .fea-design.pbvn-hw-design-bg::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 54vw;
+    min-height: 210px;
+    margin-top: 24px;
+    background: #f5f6f8 var(--pbvn-bg) no-repeat center/cover !important;
+  }
+  body.pbvn-hw-official-page .pbvn-hw-extra-banner {
+    display: block;
+    min-height: 0;
+    background: #ffffff !important;
+  }
+  body.pbvn-hw-official-page .pbvn-hw-extra-banner.is-dark {
+    background: #10141b !important;
+  }
+  body.pbvn-hw-official-page .pbvn-hw-extra-banner .rela {
+    display: block;
+    padding: 44px 20px 20px;
+  }
+  body.pbvn-hw-official-page .pbvn-hw-extra-box {
+    width: 100%;
+  }
+  body.pbvn-hw-official-page .pbvn-hw-extra-box .tit {
+    font-size: 26px;
+  }
+  body.pbvn-hw-official-page .pbvn-hw-extra-box .desc {
+    font-size: 15px;
+  }
+  body.pbvn-hw-official-page .pbvn-hw-extra-banner:after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 54vw;
+    min-height: 210px;
+    background: #f5f5f5 var(--pbvn-bg) no-repeat center/cover !important;
+  }
+  body.pbvn-hw-official-page .pbvn-hw-conn-img-block {
+    margin-top: 56px;
+  }
+  body.pbvn-hw-official-page .pbvn-hw-conn-img-block .rela {
+    display: block;
+    padding: 0 20px;
+    margin-bottom: 24px;
+  }
+  body.pbvn-hw-official-page .pbvn-hw-conn-img-block .cont,
+  body.pbvn-hw-official-page .pbvn-hw-conn-img-block .sdesc {
+    width: 100%;
+  }
+  body.pbvn-hw-official-page .pbvn-hw-conn-img-block .cont .stit {
+    font-size: 26px;
+    margin-bottom: 14px;
+  }
+  body.pbvn-hw-official-page .pbvn-hw-conn-img-block .sdesc {
+    font-size: 15px;
+  }
+  body.pbvn-hw-official-page .pos-tabarea .fea-options.pbvn-opt-gallery-mode .rela ul.pbvn-hw-opt-gallery {
+    width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+/* Đợt 4: Nhận diện thương hiệu (Overview) & Năng lực sản xuất (Business / Lĩnh vực ứng dụng) chuẩn phẳng posbank.com */
+.pbvn-ci-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.pbvn-ci-card {
+  margin: 0;
+  background: #ffffff;
+  border: 1px solid #dedede;
+  overflow: hidden;
+}
+.pbvn-ci-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pbvn-ci-card figcaption {
+  padding: 14px 20px;
+  border-top: 1px solid #ececec;
+  font-size: 14px;
+  color: #444444;
+  background: #fafafa;
+}
+.pbvn-biz-banner {
+  border: 1px solid #dedede;
+  background: #f5f5f5;
+  overflow: hidden;
+}
+.pbvn-biz-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pbvn-made-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.pbvn-made-card {
+  background: #ffffff;
+  border: 1px solid #dedede;
+  padding: 28px 24px;
+}
+.pbvn-made-card img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 18px;
+}
+.pbvn-made-card h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111111;
+}
+.pbvn-made-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #555555;
+}
+@media (max-width: 1024px) {
+  .pbvn-made-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .pbvn-ci-grid,
+  .pbvn-made-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -77,7 +77,44 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 
 <?php posbank_vn_render_about_subnav( 'linh-vuc-ung-dung' ); ?>
 
-<section class="pbvn-section">
+<?php $pbvn_asset = posbank_vn_asset(); ?>
+
+<section class="pbvn-section pbvn-biz-intro-sec">
+	<div class="pbvn-container">
+		<div class="pbvn-biz-banner">
+			<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/etc-biz-header01.jpg' ); ?>" alt="Dây chuyền sản xuất và năng lực cung ứng toàn diện POSBANK" loading="lazy" decoding="async"/>
+		</div>
+		<div class="pbvn-section-head" style="margin-top:44px;">
+			<span class="pbvn-kicker">MADE BY POSBANK</span>
+			<h2>Năng lực sản xuất khép kín &amp; Kiểm soát chất lượng chuẩn quốc tế</h2>
+			<p>Mọi thiết bị POS, Kiosk, KDS và máy in POSBANK đều được nghiên cứu, sản xuất và kiểm thử độ bền nghiêm ngặt theo hệ thống quản trị chất lượng Smart QMS trước khi tới tay doanh nghiệp Việt Nam.</p>
+		</div>
+		<div class="pbvn-made-grid">
+			<article class="pbvn-made-card">
+				<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-biz-made-list01.png' ); ?>" alt="Nhà sản xuất hàng đầu toàn cầu" loading="lazy" decoding="async"/>
+				<h3>Nhà sản xuất toàn cầu</h3>
+				<p>Hiện diện tại hơn 80 quốc gia với năng lực cung ứng ổn định cho các tập đoàn bán lẻ và F&amp;B quốc tế.</p>
+			</article>
+			<article class="pbvn-made-card">
+				<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-biz-made-list02.png' ); ?>" alt="Giải pháp POS toàn diện" loading="lazy" decoding="async"/>
+				<h3>Giải pháp POS toàn diện</h3>
+				<p>Hệ sinh thái đồng bộ từ máy POS, Kiosk tự phục vụ, màn hình bếp KDS, Box PC đến máy in và ngoại vi.</p>
+			</article>
+			<article class="pbvn-made-card">
+				<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-biz-made-list03.png' ); ?>" alt="Độ tin cậy hàng đầu" loading="lazy" decoding="async"/>
+				<h3>Sản phẩm tin cậy 24/7</h3>
+				<p>Vỏ nhôm đúc tản nhiệt không quạt, linh kiện chuẩn công nghiệp đảm bảo vận hành liên tục giờ cao điểm.</p>
+			</article>
+			<article class="pbvn-made-card">
+				<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/ico-biz-made-list04.png' ); ?>" alt="Kiểm soát chất lượng nghiêm ngặt" loading="lazy" decoding="async"/>
+				<h3>Quy trình QC nghiêm ngặt</h3>
+				<p>Kiểm định toàn diện từng lô xuất xưởng theo tiêu chuẩn ISO 9001, ISO 14001, CE, FCC và KC.</p>
+			</article>
+		</div>
+	</div>
+</section>
+
+<section class="pbvn-section is-soft">
 	<div class="pbvn-container">
 		<div class="pbvn-section-head">
 			<span class="pbvn-kicker">4 Ngành trọng điểm</span>

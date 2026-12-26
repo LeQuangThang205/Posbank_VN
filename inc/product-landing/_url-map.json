@@ -1,0 +1,420 @@
+{
+  "generated_at": "2026-12-26T04:02:56.350Z",
+  "total": 46,
+  "models": [
+    {
+      "slug": "forged-1560",
+      "model": "FORGED 1560",
+      "category": "pos",
+      "series_group": "FORGED",
+      "series_folder": "forged",
+      "official_url": "https://posbank.com/trans_hardware/forged-1560.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?3967_136763"
+    },
+    {
+      "slug": "forged-1500",
+      "model": "FORGED 1500",
+      "category": "pos",
+      "series_group": "FORGED",
+      "series_folder": "forged",
+      "official_url": "https://posbank.com/trans_hardware/forged-1500.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?3967_136763"
+    },
+    {
+      "slug": "mazic-prime-1560",
+      "model": "MAZIC PRIME 1560",
+      "category": "pos",
+      "series_group": "MAZIC PRIME",
+      "series_folder": "mazic-prime",
+      "official_url": "https://posbank.com/trans_hardware/mazic-prime-1560.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4035_148133"
+    },
+    {
+      "slug": "mazic-prime-1500",
+      "model": "MAZIC PRIME 1500",
+      "category": "pos",
+      "series_group": "MAZIC PRIME",
+      "series_folder": "mazic-prime",
+      "official_url": "https://posbank.com/trans_hardware/mazic-prime-1500.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4035_148133"
+    },
+    {
+      "slug": "mazic-1560r-s",
+      "model": "MAZIC 1560R/S",
+      "category": "pos",
+      "series_group": "MAZIC",
+      "series_folder": "mazic",
+      "official_url": "https://posbank.com/trans_hardware/mazic-1560rs.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4034_148131"
+    },
+    {
+      "slug": "mazic-1500r-s",
+      "model": "MAZIC 1500R/S",
+      "category": "pos",
+      "series_group": "MAZIC",
+      "series_folder": "mazic",
+      "official_url": "https://posbank.com/trans_hardware/mazic-1500rs.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4034_148131"
+    },
+    {
+      "slug": "mazic-cx-1560",
+      "model": "MAZIC CX-1560",
+      "category": "pos",
+      "series_group": "MAZIC",
+      "series_folder": "mazic",
+      "official_url": "https://posbank.com/trans_hardware/mazic-cx-1560.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?3968_136815"
+    },
+    {
+      "slug": "mazic-cx-1500",
+      "model": "MAZIC CX-1500",
+      "category": "pos",
+      "series_group": "MAZIC",
+      "series_folder": "mazic",
+      "official_url": "https://posbank.com/trans_hardware/mazic-cx-1500.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?3968_136815"
+    },
+    {
+      "slug": "apexa-core-1560",
+      "model": "APEXA CORE 1560",
+      "category": "pos",
+      "series_group": "APEXA CORE",
+      "series_folder": "apexa-core",
+      "official_url": "https://posbank.com/trans_hardware/apexa-core-1560.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4020_147961"
+    },
+    {
+      "slug": "apexa-core-1500",
+      "model": "APEXA CORE 1500",
+      "category": "pos",
+      "series_group": "APEXA CORE",
+      "series_folder": "apexa-core",
+      "official_url": "https://posbank.com/trans_hardware/apexa-core-1500.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4020_147961"
+    },
+    {
+      "slug": "apexa-cx-1500",
+      "model": "APEXA CX-1500",
+      "category": "pos",
+      "series_group": "APEXA CORE",
+      "series_folder": "apexa-core",
+      "official_url": "https://posbank.com/trans_hardware/apexa-cx-1500.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?3970_136850"
+    },
+    {
+      "slug": "apexa-2150",
+      "model": "APEXA 2150",
+      "category": "pos",
+      "series_group": "APEXA",
+      "series_folder": "apexa",
+      "official_url": "https://posbank.com/trans_hardware/apexa-2150.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4046_148744"
+    },
+    {
+      "slug": "apexa-1560fh",
+      "model": "APEXA 1560FH",
+      "category": "pos",
+      "series_group": "APEXA",
+      "series_folder": "apexa",
+      "official_url": "https://posbank.com/trans_hardware/apexa-1560fh.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4046_148744"
+    },
+    {
+      "slug": "apexa-1560",
+      "model": "APEXA 1560",
+      "category": "pos",
+      "series_group": "APEXA",
+      "series_folder": "apexa",
+      "official_url": "https://posbank.com/trans_hardware/apexa-1560.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4046_148744"
+    },
+    {
+      "slug": "apexa-1500",
+      "model": "APEXA 1500",
+      "category": "pos",
+      "series_group": "APEXA",
+      "series_folder": "apexa",
+      "official_url": "https://posbank.com/trans_hardware/apexa-1500.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4046_148744"
+    },
+    {
+      "slug": "apexa-x-1500",
+      "model": "APEXA X-1500",
+      "category": "pos",
+      "series_group": "APEXA",
+      "series_folder": "apexa",
+      "official_url": "https://posbank.com/trans_hardware/apexa-x-1500.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?3969_136818"
+    },
+    {
+      "slug": "edge-1560",
+      "model": "EDGE 1560",
+      "category": "pos",
+      "series_group": "EDGE",
+      "series_folder": "edge",
+      "official_url": "https://posbank.com/trans_hardware/edge-1560.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4025_147982"
+    },
+    {
+      "slug": "act-1560",
+      "model": "ACT 1560",
+      "category": "pos",
+      "series_group": "ACT",
+      "series_folder": "act",
+      "official_url": "https://posbank.com/trans_hardware/act-1560.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4026_147987"
+    },
+    {
+      "slug": "mint",
+      "model": "MINT",
+      "category": "all-in-one-pos",
+      "series_group": "MINT",
+      "series_folder": "mint",
+      "official_url": "https://posbank.com/trans_hardware/mint.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4024_147978"
+    },
+    {
+      "slug": "mazic-k-2150",
+      "model": "MAZIC K-2150",
+      "category": "kiosk",
+      "series_group": "MAZIC K-2150",
+      "series_folder": "mazic-k-2150",
+      "official_url": "https://posbank.com/trans_hardware/mazic-k-2150.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4022_147969"
+    },
+    {
+      "slug": "mazic-k-1560",
+      "model": "MAZIC K-1560",
+      "category": "kiosk",
+      "series_group": "MAZIC K-1560",
+      "series_folder": "mazic-k-1560",
+      "official_url": "https://posbank.com/trans_hardware/mazic-k-1560.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4021_147966"
+    },
+    {
+      "slug": "mck-3200",
+      "model": "MCK 3200",
+      "category": "kiosk",
+      "series_group": "MCK 3200",
+      "series_folder": "mck-3200",
+      "official_url": "https://posbank.com/trans_hardware/mck-3200.php?trans=eng",
+      "datasheet_url": ""
+    },
+    {
+      "slug": "bigpos-2700",
+      "model": "BIGPOS 2700",
+      "category": "kiosk",
+      "series_group": "BIGPOS",
+      "series_folder": "bigpos",
+      "official_url": "https://posbank.com/trans_hardware/bigpos-2700.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4010_146627"
+    },
+    {
+      "slug": "bigpos-2150",
+      "model": "BIGPOS 2150",
+      "category": "kiosk",
+      "series_group": "BIGPOS",
+      "series_folder": "bigpos",
+      "official_url": "https://posbank.com/trans_hardware/bigpos-2150.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4010_146627"
+    },
+    {
+      "slug": "bck-4300",
+      "model": "BCK 4300",
+      "category": "kiosk",
+      "series_group": "BCK",
+      "series_folder": "bck",
+      "official_url": "https://posbank.com/trans_hardware/bck-4300.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?1705_42813"
+    },
+    {
+      "slug": "bck-3200",
+      "model": "BCK 3200",
+      "category": "kiosk",
+      "series_group": "BCK",
+      "series_folder": "bck",
+      "official_url": "https://posbank.com/trans_hardware/bck-3200.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?1705_42813"
+    },
+    {
+      "slug": "ptm-2150",
+      "model": "PTM 2150",
+      "category": "panel-pc",
+      "series_group": "PTM",
+      "series_folder": "ptm",
+      "official_url": "https://posbank.com/trans_hardware/ptm-2150.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4150_161867"
+    },
+    {
+      "slug": "ptc-2150",
+      "model": "PTC 2150",
+      "category": "panel-pc",
+      "series_group": "PTC",
+      "series_folder": "ptc",
+      "official_url": "https://posbank.com/trans_hardware/ptc-2150.php?trans=eng",
+      "datasheet_url": ""
+    },
+    {
+      "slug": "ptc-1560",
+      "model": "PTC 1560",
+      "category": "panel-pc",
+      "series_group": "PTC",
+      "series_folder": "ptc",
+      "official_url": "https://posbank.com/trans_hardware/ptc-1560.php?trans=eng",
+      "datasheet_url": ""
+    },
+    {
+      "slug": "ptc-1500",
+      "model": "PTC 1500",
+      "category": "panel-pc",
+      "series_group": "PTC",
+      "series_folder": "ptc",
+      "official_url": "https://posbank.com/trans_hardware/ptc-1500.php?trans=eng",
+      "datasheet_url": ""
+    },
+    {
+      "slug": "kds-2700",
+      "model": "KDS 2700",
+      "category": "kds",
+      "series_group": "KDS",
+      "series_folder": "kds",
+      "official_url": "https://posbank.com/trans_hardware/kds-2700.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4027_147992"
+    },
+    {
+      "slug": "kds-2150",
+      "model": "KDS 2150",
+      "category": "kds",
+      "series_group": "KDS",
+      "series_folder": "kds",
+      "official_url": "https://posbank.com/trans_hardware/kds-2150.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4027_147992"
+    },
+    {
+      "slug": "pai-tab",
+      "model": "PAI TAB",
+      "category": "tablet",
+      "series_group": "PAI TAB",
+      "series_folder": "pai-tab",
+      "official_url": "https://posbank.com/trans_hardware/pai-tab.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4186_174101"
+    },
+    {
+      "slug": "pai-1010",
+      "model": "PAI 1010",
+      "category": "table-ordering",
+      "series_group": "PAI",
+      "series_folder": "pai",
+      "official_url": "https://posbank.com/trans_hardware/pai-order.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4030_147997"
+    },
+    {
+      "slug": "mg-box",
+      "model": "MG BOX",
+      "category": "box-pc",
+      "series_group": "MG BOX",
+      "series_folder": "mg-box",
+      "official_url": "https://posbank.com/trans_hardware/mgbox.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?2955_75748"
+    },
+    {
+      "slug": "cr-box",
+      "model": "CR BOX",
+      "category": "box-pc",
+      "series_group": "CR BOX",
+      "series_folder": "cr-box",
+      "official_url": "https://posbank.com/trans_hardware/crbox.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?2950_75737"
+    },
+    {
+      "slug": "posmo-iii",
+      "model": "POSMO III",
+      "category": "pos-monitor",
+      "series_group": "POSMO",
+      "series_folder": "posmo",
+      "official_url": "https://posbank.com/trans_hardware/posmo-3.php?trans=eng",
+      "datasheet_url": ""
+    },
+    {
+      "slug": "a400",
+      "model": "A400",
+      "category": "pos-printer",
+      "series_group": "A400",
+      "series_folder": "a400",
+      "official_url": "https://posbank.com/trans_hardware/a400-pos-printer.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4294_198794"
+    },
+    {
+      "slug": "a250",
+      "model": "A250",
+      "category": "pos-printer",
+      "series_group": "A250",
+      "series_folder": "a250",
+      "official_url": "https://posbank.com/trans_hardware/a250-pos-printer.php?trans=eng",
+      "datasheet_url": "https://file.spqms.co.kr/download/down.html?4303_201538"
+    },
+    {
+      "slug": "a6e",
+      "model": "A6E",
+      "category": "pos-printer",
+      "series_group": "A6E",
+      "series_folder": "a6e",
+      "official_url": "https://posbank.com/trans_hardware/a6e-pos-printer.php?trans=eng",
+      "datasheet_url": ""
+    },
+    {
+      "slug": "a8",
+      "model": "A8",
+      "category": "pos-printer",
+      "series_group": "A8",
+      "series_folder": "a8",
+      "official_url": "https://posbank.com/trans_hardware/a8-pos-printer.php?trans=eng",
+      "datasheet_url": ""
+    },
+    {
+      "slug": "a11",
+      "model": "A11",
+      "category": "pos-printer",
+      "series_group": "A11",
+      "series_folder": "a11",
+      "official_url": "https://posbank.com/trans_hardware/a11-pos-printer.php?trans=eng",
+      "datasheet_url": ""
+    },
+    {
+      "slug": "l8",
+      "model": "L8",
+      "category": "linerless-printer",
+      "series_group": "L8",
+      "series_folder": "l8",
+      "official_url": "https://posbank.com/trans_hardware/linerless-l8.php?trans=eng",
+      "datasheet_url": ""
+    },
+    {
+      "slug": "ec-425",
+      "model": "EC 425",
+      "category": "peripherals",
+      "series_group": "Két đựng tiền",
+      "series_folder": "cash-drawer",
+      "official_url": "https://posbank.com/trans_hardware/ec-425.php?trans=eng",
+      "datasheet_url": ""
+    },
+    {
+      "slug": "handheld-scanner",
+      "model": "HANDHELD SCANNER",
+      "category": "peripherals",
+      "series_group": "Máy quét mã vạch cầm tay",
+      "series_folder": "scanner",
+      "official_url": "https://posbank.com/trans_hardware/handheld-scanner.php?trans=eng",
+      "datasheet_url": ""
+    },
+    {
+      "slug": "plu-keyboard",
+      "model": "PLU-KEYBOARD",
+      "category": "peripherals",
+      "series_group": "Bàn phím lập trình PLU",
+      "series_folder": "plu-keyboard",
+      "official_url": "https://posbank.com/trans_hardware/plu-keyboard.php?trans=eng",
+      "datasheet_url": ""
+    }
+  ]
+}

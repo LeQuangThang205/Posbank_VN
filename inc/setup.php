@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'POSBANK_VN_SETUP_VERSION', '1.0.14' );
+define( 'POSBANK_VN_SETUP_VERSION', '1.0.18' );
 
 /**
  * Lưu field ACF an toàn khi auto-seed (hoạt động ngay cả khi ACF chưa nạp hook).
@@ -254,6 +254,9 @@ function posbank_vn_maybe_provision() {
 
 	/* 3k. Đồng bộ ảnh chính gốc từ uploads/case_study/ cho toàn bộ bài posbank_case_study (v1.0.14) */
 	posbank_vn_migrate_sync_case_studies_114();
+
+	/* 3l. Đồng bộ dữ liệu Việt hóa 100% chuẩn hãng cho toàn bộ các model trong inc/product-landing/ (v1.0.16) */
+	posbank_vn_migrate_official_landings_116();
 
 	/* 4. Làm mới rewrite rules một lần cho cấu trúc URL danh mục & trang */
 	flush_rewrite_rules( true );
@@ -1538,5 +1541,104 @@ function posbank_vn_migrate_sync_case_studies_114() {
 		// Gỡ thumbnail cũ (nếu là ảnh vn-activity-* hoặc ảnh mẫu cũ) để đồng bộ bộ ảnh chính hãng.
 		delete_post_thumbnail( $cid );
 		update_post_meta( $cid, '_pbvn_default_image', $img_rel );
+	}
+}
+
+/**
+ * Migration v1.0.16:
+ * Đồng bộ dữ liệu Việt hóa 100% chuẩn 1:1 posbank.com cho toàn bộ model đã có file
+ * trong `inc/product-landing/{slug}.php` trực tiếp vào DB LocalWP
+ * (mô tả ngắn, điểm nổi bật, chỉ số màn hình, bộ xử lý, ứng dụng, 6 nhóm thông số kỹ thuật & datasheet).
+ */
+function posbank_vn_migrate_official_landings_116() {
+	if ( ! post_type_exists( 'posbank_product' ) || ! function_exists( 'posbank_vn_list_official_landing_slugs' ) ) {
+		return;
+	}
+
+	$spec_fields = array(
+		0 => array( 'field_pbvn_pb_spec_system', 'pb_spec_system' ),
+		1 => array( 'field_pbvn_pb_spec_display', 'pb_spec_display' ),
+		2 => array( 'field_pbvn_pb_spec_interface', 'pb_spec_interface' ),
+		3 => array( 'field_pbvn_pb_spec_power', 'pb_spec_power' ),
+		4 => array( 'field_pbvn_pb_spec_physical', 'pb_spec_physical' ),
+		5 => array( 'field_pbvn_pb_spec_options', 'pb_spec_options' ),
+	);
+
+	foreach ( posbank_vn_list_official_landing_slugs() as $slug ) {
+		$prod = get_page_by_path( $slug, OBJECT, 'posbank_product' );
+		if ( ! $prod ) {
+			continue;
+		}
+		$o = posbank_vn_get_official_landing_data( $slug );
+		if ( ! $o ) {
+			continue;
+		}
+		$pid        = (int) $prod->ID;
+		$short_desc = wp_strip_all_tags( (string) $o['hero']['desc'] );
+
+		wp_update_post(
+			array(
+				'ID'           => $pid,
+				'post_excerpt' => $short_desc,
+			)
+		);
+		posbank_vn_setup_save_acf( $pid, 'field_pbvn_pb_short_desc', 'pb_short_desc', $short_desc );
+		update_post_meta( $pid, '_pbvn_short_desc', $short_desc );
+		update_post_meta( $pid, '_pbvn_model', (string) $o['model'] );
+
+		if ( ! empty( $o['datasheet_url'] ) ) {
+			update_post_meta( $pid, '_pbvn_datasheet', esc_url_raw( $o['datasheet_url'] ) );
+		}
+
+		// Điểm nổi bật
+		$hl_lines = array();
+		if ( ! empty( $o['versatile']['items'] ) ) {
+			foreach ( $o['versatile']['items'] as $v ) {
+				$ico_name   = ! empty( $v['icon'] ) ? basename( $v['icon'] ) : '';
+				$label_txt  = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( str_replace( '<br>', ' ', (string) $v['label'] ) ) ) );
+				$hl_lines[] = $ico_name ? ( $ico_name . ' | ' . $label_txt ) : $label_txt;
+			}
+		}
+		posbank_vn_setup_save_acf( $pid, 'field_pbvn_pb_highlights', 'pb_highlights', implode( "\n", $hl_lines ) );
+
+		// 4 chỉ số màn hình
+		$dm_lines = array();
+		if ( ! empty( $o['display']['metrics'] ) ) {
+			foreach ( $o['display']['metrics'] as $m ) {
+				$dm_lines[] = $m['value'] . ' | ' . $m['key'];
+			}
+		}
+		posbank_vn_setup_save_acf( $pid, 'field_pbvn_pb_display_metrics', 'pb_display_metrics', implode( "\n", $dm_lines ) );
+
+		// CPU variants
+		$cpu_lines = array();
+		if ( ! empty( $o['processor']['summary_lines'] ) ) {
+			foreach ( $o['processor']['summary_lines'] as $line ) {
+				$cpu_lines[] = $o['model'] . ' | ' . $line;
+			}
+		}
+		posbank_vn_setup_save_acf( $pid, 'field_pbvn_pb_cpu_variants', 'pb_cpu_variants', implode( "\n", $cpu_lines ) );
+
+		// Applications
+		$app_lines = array();
+		if ( ! empty( $o['applications']['items'] ) ) {
+			foreach ( $o['applications']['items'] as $app ) {
+				$app_lines[] = $app['label'] . ' | Lắp đặt chính hãng cho ' . $o['model'];
+			}
+		}
+		posbank_vn_setup_save_acf( $pid, 'field_pbvn_pb_applications', 'pb_applications', implode( "\n", $app_lines ) );
+
+		// 6 nhóm thông số kỹ thuật
+		foreach ( $spec_fields as $idx => $pair ) {
+			if ( empty( $o['specs'][ $idx ]['rows'] ) ) {
+				continue;
+			}
+			$lines = array();
+			foreach ( $o['specs'][ $idx ]['rows'] as $row ) {
+				$val_one_line = preg_replace( '/\s*\r?\n\s*/', ' ; ', trim( (string) $row['val'] ) );
+				$lines[]      = $row['key'] . ' | ' . $val_one_line;
+			}
+			posbank_vn_setup_save_acf( $pid, $pair[0], $pair[1], implode( "\n", $lines ) );
+		}
 	}
 }

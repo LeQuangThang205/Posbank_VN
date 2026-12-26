@@ -185,6 +185,26 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 	</div>
 </section>
 
+<section class="pbvn-section" id="nhan-dien-thuong-hieu">
+	<div class="pbvn-container">
+		<div class="pbvn-section-head">
+			<span class="pbvn-kicker">Nhận diện thương hiệu</span>
+			<h2>Bộ nhận diện chính thức POSBANK (Corporate Identity)</h2>
+			<p>Logo POSBANK thể hiện tinh thần tin cậy, chính xác và đổi mới không ngừng của nhà sản xuất phần cứng POS hàng đầu Hàn Quốc.</p>
+		</div>
+		<div class="pbvn-ci-grid">
+			<figure class="pbvn-ci-card">
+				<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/etc-overview-logo01.jpg' ); ?>" alt="Logo thương hiệu POSBANK tiêu chuẩn" loading="lazy" decoding="async"/>
+				<figcaption>Logo POSBANK tiêu chuẩn (Signature Wordmark)</figcaption>
+			</figure>
+			<figure class="pbvn-ci-card">
+				<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/etc-overview-logo02.jpg' ); ?>" alt="Khẩu hiệu &amp; nhận diện POSBANK" loading="lazy" decoding="async"/>
+				<figcaption>Biểu trưng &amp; định vị thương hiệu POSBANK toàn cầu</figcaption>
+			</figure>
+		</div>
+	</div>
+</section>
+
 <section class="pbvn-cta-band">
 	<div class="pbvn-container pbvn-cta-inner">
 		<div>

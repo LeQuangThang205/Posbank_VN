@@ -77,10 +77,11 @@ function posbank_child_enqueue_styles()
 }
 add_action('wp_enqueue_scripts', 'posbank_child_enqueue_styles', 20);
 
-define( 'POSBANK_VN_VERSION', '1.0.21' );
+define( 'POSBANK_VN_VERSION', '1.0.25' );
 
 require_once get_stylesheet_directory() . '/inc/helpers.php';
 require_once get_stylesheet_directory() . '/inc/product-render.php';
+require_once get_stylesheet_directory() . '/inc/product-landing-data.php';
 require_once get_stylesheet_directory() . '/inc/support-render.php';
 require_once get_stylesheet_directory() . '/inc/case-study-render.php';
 require_once get_stylesheet_directory() . '/inc/fluent-forms-integration.php';

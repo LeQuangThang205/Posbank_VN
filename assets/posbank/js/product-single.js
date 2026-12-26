@@ -193,15 +193,113 @@
     }
   }
 
+  /* ---------- 4. Thanh .pos-header & nút BỘ XỬ LÝ / THÔNG SỐ / DATASHEET chuẩn posbank.com ---------- */
+  function initOfficialHardwareUI() {
+    var posHeader = document.querySelector('.pos-header');
+    if (!posHeader) {
+      return;
+    }
+
+    // Đóng dropdown chọn dòng máy khi bấm ra ngoài hoặc nhấn Esc.
+    var selectTrigger = posHeader.querySelector('.pos-select-menu > a');
+    if (selectTrigger) {
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.pos-select-menu')) {
+          selectTrigger.classList.remove('on');
+          selectTrigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+      selectTrigger.addEventListener('click', function () {
+        setTimeout(function () {
+          selectTrigger.setAttribute('aria-expanded', selectTrigger.classList.contains('on') ? 'true' : 'false');
+        }, 10);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          selectTrigger.classList.remove('on');
+          selectTrigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    // Chuyển 3 tab Tính năng / Thông số kỹ thuật / Trung tâm tải về trên .pos-tabs-menu.
+    var tabLinks = posHeader.querySelectorAll('.pos-tabs-menu a[data-id]');
+    tabLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var targetId = link.getAttribute('data-id');
+        var panel = targetId ? document.getElementById(targetId) : null;
+        if (!panel) {
+          return;
+        }
+        e.preventDefault();
+        tabLinks.forEach(function (l) {
+          l.classList.toggle('on', l === link);
+        });
+        document.querySelectorAll('.pos-tabarea').forEach(function (area) {
+          area.classList.toggle('on', area.id === targetId);
+        });
+        var y = posHeader.getBoundingClientRect().top + window.pageYOffset - 10;
+        if (window.pageYOffset > y + 80) {
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+      });
+    });
+
+    // 3 nút mở rộng cuối tab Tính năng: BỘ XỬ LÝ | THÔNG SỐ KỸ THUẬT | DATASHEET.
+    var btnBox = document.querySelector('.hw-spec-btn-box');
+    if (btnBox) {
+      var pairs = [
+        { btn: btnBox.querySelector('.hw-spec-btn1'), panel: document.querySelector('.hw-processor') },
+        { btn: btnBox.querySelector('.hw-spec-btn2'), panel: document.querySelector('.hw-spec-rela') },
+        { btn: btnBox.querySelector('.hw-spec-btn3'), panel: document.querySelector('.hw-datasheet') },
+      ];
+
+      pairs.forEach(function (item) {
+        if (!item.btn || !item.panel) {
+          return;
+        }
+        item.btn.addEventListener('click', function () {
+          var willOpen = !item.panel.classList.contains('toggle-on');
+          pairs.forEach(function (other) {
+            if (!other.btn || !other.panel) {
+              return;
+            }
+            other.panel.classList.remove('toggle-on');
+            other.panel.style.display = 'none';
+            other.btn.classList.remove('is-active');
+            var oi = other.btn.querySelector('i');
+            if (oi) {
+              oi.classList.remove('el-icon-arrow-up');
+              oi.classList.add('el-icon-arrow-down');
+            }
+          });
+
+          if (willOpen) {
+            item.panel.classList.add('toggle-on');
+            item.panel.style.display = 'block';
+            item.btn.classList.add('is-active');
+            var icon = item.btn.querySelector('i');
+            if (icon) {
+              icon.classList.remove('el-icon-arrow-down');
+              icon.classList.add('el-icon-arrow-up');
+            }
+          }
+        });
+      });
+    }
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       initGalleryAndLightbox();
       initDetailTabs();
       initStickySectionNav();
+      initOfficialHardwareUI();
     });
   } else {
     initGalleryAndLightbox();
     initDetailTabs();
     initStickySectionNav();
+    initOfficialHardwareUI();
   }
 })();
