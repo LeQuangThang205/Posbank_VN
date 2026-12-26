@@ -11,8 +11,57 @@
   }
 
   function initFaqAccordion() {
-    /* ---------- 1. Đóng/mở Accordion ARIA ---------- */
+    /* ---------- 0. Đồng bộ URL & ARIA cho 6 thẻ Icon Tab + Accordion chuẩn posbank.com ---------- */
+    var tabLinks = document.querySelectorAll('.ico-tabs-wrap a[data-faq-tab]');
+    if (tabLinks.length) {
+      tabLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          var key = link.getAttribute('data-faq-tab');
+          if (!key) {
+            return;
+          }
+          tabLinks.forEach(function (a) {
+            var active = a === link;
+            a.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (!window.jQuery) {
+              a.classList.toggle('on', active);
+            }
+          });
+          if (!window.jQuery) {
+            document.querySelectorAll('#anc01 .page-area').forEach(function (panel) {
+              panel.classList.toggle('on', panel.id === 'faq-tab-' + key);
+            });
+          }
+          if (window.history && window.history.replaceState) {
+            var nextUrl = key === 'top10' ? window.location.pathname : window.location.pathname + '?cate=' + encodeURIComponent(key);
+            window.history.replaceState(null, '', nextUrl);
+          }
+        });
+      });
+    }
+
     document.addEventListener('click', function (e) {
+      var officialTrigger = e.target.closest('.toggle-list.faq-list dt a');
+      if (officialTrigger) {
+        e.preventDefault();
+        var dt = officialTrigger.closest('dt');
+        var dd = dt ? dt.nextElementSibling : null;
+        if (!dd || dd.tagName.toLowerCase() !== 'dd') {
+          return;
+        }
+        if (!window.jQuery) {
+          var isOpen = officialTrigger.classList.contains('on');
+          officialTrigger.classList.toggle('on', !isOpen);
+          dd.classList.toggle('on', !isOpen);
+        }
+        setTimeout(function () {
+          officialTrigger.setAttribute('aria-expanded', officialTrigger.classList.contains('on') ? 'true' : 'false');
+        }, 0);
+        return;
+      }
+
+      /* ---------- 1. Đóng/mở Accordion ARIA (fallback nếu có) ---------- */
       var trigger = e.target.closest('.pbvn-acc-trigger');
       if (!trigger) {
         return;
