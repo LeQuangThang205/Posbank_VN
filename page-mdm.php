@@ -1,7 +1,7 @@
 <?php
 /**
- * Template Name: POSBANK VN – Quản lý thiết bị tập trung
- * Description: Giải pháp quản trị thiết bị POS từ xa PCCL của POSBANK (giao diện minh họa & nội dung tiếng Việt 100%, vận hành bởi Multimex Việt Nam).
+ * Template Name: POSBANK VN – Quản lý thiết bị tập trung (MDM / PCCL)
+ * Description: Bản dựng chuẩn 1:1 theo https://posbank.com/custom/mdm.php — giữ nguyên trọn bộ 18 hình ảnh chính hãng cục bộ, Việt hóa 100% nội dung.
  *
  * @package hello-elementor-child
  */
@@ -10,13 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$pbvn_asset    = posbank_vn_asset();
-$pbvn_vn_asset = posbank_vn_vn_asset();
+$pbvn_asset = posbank_vn_asset();
 
 posbank_vn_head(
 	array(
-		'title'       => 'Quản lý thiết bị POS tập trung từ xa – POSBANK Việt Nam',
-		'description' => 'Giải pháp quản trị thiết bị POS trực tuyến PCCL của POSBANK giúp doanh nghiệp giám sát trạng thái, cài đặt ứng dụng, đồng bộ cấu hình và điều khiển từ xa toàn chuỗi cửa hàng.',
+		'title'       => 'MDM – Giải pháp Quản lý thiết bị tập trung PCCL – POSBANK Việt Nam',
+		'description' => 'Dịch vụ PCCL (MDM Web Console) của POSBANK giúp quản trị tập trung thiết bị Android POS, phân phối ứng dụng, đồng bộ cấu hình, thống kê và điều khiển từ xa an toàn.',
 		'body_class'  => 'pbvn-mdm-page',
 	)
 );
@@ -28,13 +27,13 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 		<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
 			<a href="<?php echo esc_url( trailingslashit( home_url( '/' ) ) ); ?>">Trang chủ</a>
 			<span class="sep">/</span>
-			<span>Quản lý thiết bị từ xa</span>
+			<span>MDM</span>
 		</nav>
 	</div>
 
 	<section class="cs-header-01">
-		<h2 class="cs-tit">Quản lý thiết bị POS tập trung từ xa</h2>
-		<div class="cs-desc"><strong>PCCL</strong> là nền tảng quản trị thiết bị trực tuyến trên trình duyệt do POSBANK phát triển riêng cho hệ sinh thái thiết bị Android POS và Kiosk. Giải pháp giúp đội ngũ kỹ thuật của chuỗi cửa hàng quản lý tập trung hàng trăm điểm bán, thiết lập cấu hình từ xa, cài đặt ứng dụng đồng loạt và bảo vệ dữ liệu vận hành an toàn.</div>
+		<h1 class="cs-tit">MDM</h1>
+		<div class="cs-desc"><strong>PCCL</strong> là nền tảng MDM quản trị trực tuyến trên nền web dành cho thiết bị POSBANK với bốn giá trị cốt lõi: Đam mê (Passion) / Hợp tác (Collaboration) / Kết nối (Communication) / Liên kết (Link). Giải pháp giúp doanh nghiệp quản lý tập trung toàn bộ thiết bị Android POS đồng thời tăng cường bảo mật dữ liệu doanh nghiệp — cho phép thiết lập, cập nhật, duy trì bảo mật từ xa và tối ưu hiệu suất vận hành CNTT thông qua quản trị chính sách và phân phối ứng dụng đồng loạt.</div>
 	</section>
 
 	<section class="sub-page-wrap">
@@ -42,25 +41,25 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 			<div class="oemodm-support-wrap">
 				<div class="tech-item">
 					<div class="cont cont2">
-						<div class="tit">Giải pháp điều hành toàn chuỗi trên một giao diện trực tuyến</div>
+						<div class="tit">Giải pháp quản trị tập trung trên nền Web Console</div>
 						<div class="desc">
 							<table>
 								<tbody>
 									<tr>
 										<th>·</th>
-										<td>Bảng điều khiển giám sát trạng thái hoạt động, nhiệt độ và kết nối theo thời gian thực</td>
+										<td>Tác tử &amp; Bảng điều khiển giám sát (Agent / Dashboard)</td>
 									</tr>
 									<tr>
 										<th>·</th>
-										<td>Quản lý &amp; phân phối phần mềm bán hàng đồng loạt từ xa không cần thao tác tại quầy</td>
+										<td>Quản lý &amp; phân phối ứng dụng (Application Management)</td>
 									</tr>
 									<tr>
 										<th>·</th>
-										<td>Đồng bộ cấu hình hệ thống, khóa chế độ bán hàng chuyên dụng theo từng nhóm chi nhánh</td>
+										<td>Quản lý cấu hình thiết bị (Configuration Management)</td>
 									</tr>
 									<tr>
 										<th>·</th>
-										<td>Thống kê lịch sử vận hành &amp; kết nối điều khiển màn hình từ xa hỗ trợ nhân viên tức thì</td>
+										<td>Lịch sử thống kê &amp; Thống kê điều khiển từ xa (Statistics)</td>
 									</tr>
 								</tbody>
 							</table>
@@ -84,7 +83,7 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 							</li>
 						</ul>
 					</div>
-					<div class="pic2"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/mdm-configuration-01.jpg' ); ?>" alt="Giải pháp quản trị thiết bị POS tập trung POSBANK"/></div>
+					<div class="pic2"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/mdm-01.jpg' ); ?>" alt="Giải pháp quản trị thiết bị tập trung MDM PCCL POSBANK"/></div>
 				</div>
 			</div>
 		</div>
@@ -92,95 +91,83 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 
 	<section class="cs-header-02">
 		<div class="cs-num">01</div>
-		<h2 class="cs-tit">Bảng điều khiển &amp; Giám sát thiết bị</h2>
-		<div class="cs-desc">Theo dõi trực quan danh sách máy POS theo từng chi nhánh, tình trạng trực tuyến, địa chỉ mạng, mức tải vi xử lý, dung lượng bộ nhớ và nhiệt độ vận hành để phát hiện và xử lý sớm mọi bất thường.</div>
+		<h2 class="cs-tit">Tác tử &amp; Bảng điều khiển (Agent / Dashboard)</h2>
+		<div class="cs-desc">Trang chi tiết Tác tử cung cấp đầy đủ thông tin trạng thái hoạt động của từng thiết bị POS, giúp quản trị viên dễ dàng giám sát hiệu năng vận hành và kịp thời xử lý ngay khi cần thiết.</div>
 	</section>
 	<section class="cs-sub mdm-sub">
 		<div class="cs-product">
-			<div class="mdm-pic"></div>
+			<div class="mdm-pic" role="img" aria-label="Thiết bị POS kết nối tác tử PCCL"></div>
 			<div class="cs-pic">
-				<figure class="pbvn-mdm-figure">
-					<img src="<?php echo esc_url( $pbvn_vn_asset . 'img/pccl-bang-dieu-khien-vi.svg' ); ?>" alt="Giao diện bảng điều khiển giám sát danh sách thiết bị POS" loading="lazy" decoding="async"/>
-					<figcaption class="pbvn-img-caption">Minh họa màn hình giám sát trực tuyến trạng thái máy POS, Kiosk và màn hình bếp tại các chi nhánh</figcaption>
-				</figure>
+				<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/mdm-agent-02.jpeg' ); ?>" alt="Giao diện bảng điều khiển và chi tiết thiết bị PCCL" loading="lazy" decoding="async"/>
 			</div>
 		</div>
 	</section>
 
 	<section class="cs-header-02">
 		<div class="cs-num">02</div>
-		<h2 class="cs-tit">Quản lý &amp; Phân phối ứng dụng từ xa</h2>
-		<div class="cs-desc">Cho phép quản trị viên tải lên gói phần mềm nội bộ, cài đặt mới, nâng cấp phiên bản hoặc gỡ bỏ ứng dụng đồng loạt trên hàng trăm máy POS và Kiosk từ một màn hình quản trị duy nhất.</div>
+		<h2 class="cs-tit">Quản lý ứng dụng (Application Management)</h2>
+		<div class="cs-desc">Tính năng quản lý ứng dụng của giải pháp MDM (Mobile Device Management) cho phép quản trị viên cài đặt, cập nhật và kiểm soát tập trung hiệu quả các phần mềm trên nhiều thiết bị cùng lúc.</div>
 	</section>
 	<section class="cs-sub mdm-sub">
 		<div class="cs-product">
-			<div class="mdm-pic mdm-pic2"></div>
+			<div class="mdm-pic mdm-pic2" role="img" aria-label="Phân phối ứng dụng trên thiết bị POSBANK"></div>
 			<div class="cs-pic">
-				<figure class="pbvn-mdm-figure">
-					<img src="<?php echo esc_url( $pbvn_vn_asset . 'img/pccl-ung-dung-vi.svg' ); ?>" alt="Giao diện kho ứng dụng và phân phối phần mềm từ xa" loading="lazy" decoding="async"/>
-					<figcaption class="pbvn-img-caption">Quản lý phiên bản và đẩy bản cập nhật phần mềm bán hàng đồng loạt tới toàn bộ điểm bán</figcaption>
-				</figure>
+				<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/mdm-application-02.jpg' ); ?>" alt="Giao diện quản lý và phân phối ứng dụng PCCL" loading="lazy" decoding="async"/>
 			</div>
 		</div>
 	</section>
 
 	<section class="cs-header-02">
 		<div class="cs-num">03</div>
-		<h2 class="cs-tit">Đồng bộ cấu hình &amp; Chính sách bảo mật</h2>
-		<div class="cs-desc">Thiết lập tập trung các mẫu cấu hình chuẩn cho từng khu vực (mạng Wi-Fi, độ sáng màn hình, khóa mã PIN kỹ thuật, khóa chế độ chỉ chạy phần mềm bán hàng và hẹn khung giờ cập nhật ban đêm).</div>
+		<h2 class="cs-tit">Quản lý cấu hình (Configuration Management)</h2>
+		<div class="cs-desc">Khả năng quản lý cấu hình chuyên biệt theo từng nhóm thiết bị của giải pháp MDM giúp quản trị viên đồng bộ và kiểm soát tập trung các thiết lập tùy chỉnh cho đa dạng dòng máy POS và Kiosk.</div>
 	</section>
 	<section class="cs-sub mdm-sub">
 		<div class="cs-product">
-			<div class="mdm-pic mdm-pic3"></div>
+			<div class="mdm-pic mdm-pic3" role="img" aria-label="Đồng bộ cấu hình hệ thống POSBANK"></div>
 			<div class="cs-pic">
-				<figure class="pbvn-mdm-figure">
-					<img src="<?php echo esc_url( $pbvn_vn_asset . 'img/pccl-cau-hinh-vi.svg' ); ?>" alt="Giao diện thiết lập chính sách cấu hình đồng bộ cho nhóm cửa hàng" loading="lazy" decoding="async"/>
-					<figcaption class="pbvn-img-caption">Thiết lập chính sách bảo mật, định vị chống thất thoát và khung giờ cập nhật ngoài ca bán hàng</figcaption>
-				</figure>
+				<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/mdm-configuration-02.jpeg' ); ?>" alt="Giao diện quản lý cấu hình và chính sách thiết bị PCCL" loading="lazy" decoding="async"/>
 			</div>
 		</div>
 	</section>
 
 	<section class="cs-header-02">
 		<div class="cs-num">04</div>
-		<h2 class="cs-tit">Thống kê vận hành &amp; Điều khiển từ xa</h2>
-		<div class="cs-desc">Cung cấp biểu đồ thống kê số phiên kết nối hỗ trợ kỹ thuật từ xa theo tháng/quý, nhật ký truy cập chi tiết và công cụ điều khiển trực tiếp màn hình quầy thu ngân để gỡ rối tức thì cho nhân viên cửa hàng.</div>
+		<h2 class="cs-tit">Lịch sử thống kê &amp; Thống kê điều khiển từ xa</h2>
+		<div class="cs-desc">Màn hình Thống kê điều khiển từ xa trực quan hóa số lượng phiên hỗ trợ kỹ thuật từ xa và xu hướng vận hành theo thời gian, giúp đội ngũ CNTT đánh giá hiệu quả bảo trì toàn chuỗi.</div>
 	</section>
 	<section class="cs-sub mdm-sub">
 		<div class="cs-product">
-			<div class="mdm-pic mdm-pic4"></div>
+			<div class="mdm-pic mdm-pic4" role="img" aria-label="Hỗ trợ và điều khiển từ xa thiết bị POSBANK"></div>
 			<div class="cs-pic">
-				<figure class="pbvn-mdm-figure">
-					<img src="<?php echo esc_url( $pbvn_vn_asset . 'img/pccl-thong-ke-vi.svg' ); ?>" alt="Giao diện biểu đồ thống kê phiên hỗ trợ và điều khiển kỹ thuật từ xa" loading="lazy" decoding="async"/>
-					<figcaption class="pbvn-img-caption">Báo cáo trực quan lịch sử hỗ trợ kỹ thuật từ xa và tỷ lệ duy trì hoạt động ổn định toàn chuỗi</figcaption>
-				</figure>
+				<img src="<?php echo esc_url( $pbvn_asset . 'assets/image/etc/mdm-statistics-02.png' ); ?>" alt="Giao diện biểu đồ lịch sử thống kê và điều khiển từ xa PCCL" loading="lazy" decoding="async"/>
 			</div>
 		</div>
 	</section>
 
 	<section class="cs-header-02">
-		<div class="cs-desc">Giải pháp quản trị tập trung PCCL đơn giản hóa hoàn toàn công tác kiểm kê, cài đặt và hỗ trợ kỹ thuật thiết bị POS cho các chuỗi nhiều chi nhánh — giúp tiết kiệm chi phí đi lại và đảm bảo mọi quầy thu ngân luôn sẵn sàng phục vụ khách hàng.</div>
+		<div class="cs-desc">Giải pháp PCCL đơn giản hóa hoàn toàn việc kiểm kê và cấu hình thiết bị POS, quản trị hiệu quả và điều khiển từ xa mọi thiết bị đầu cuối trên một giao diện hợp nhất có tính bảo mật cao — giảm tải cho bộ phận CNTT thông qua thực thi chính sách nhất quán và nâng cao hiệu suất vận hành.</div>
 		<div class="cs-cs-study-02">
 			<ul>
 				<li>
-					<div class="l-icon-01"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/cs-icon_07.png' ); ?>" alt="Bảo vệ thiết bị"/></div>
-					<div class="cont-02"><div class="desc-02">BẢO VỆ<br/><small>An toàn thiết bị</small></div></div>
+					<div class="l-icon-01"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/cs-icon_07.png' ); ?>" alt="Bảo vệ thiết bị" loading="lazy" decoding="async"/></div>
+					<div class="cont-02"><div class="desc-02">Bảo vệ</div></div>
 				</li>
 				<li>
-					<div class="l-icon-01"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/cs-icon_08.png' ); ?>" alt="Bảo mật dữ liệu"/></div>
-					<div class="cont-02"><div class="desc-02">BẢO MẬT<br/><small>An toàn dữ liệu</small></div></div>
+					<div class="l-icon-01"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/cs-icon_08.png' ); ?>" alt="Bảo mật dữ liệu" loading="lazy" decoding="async"/></div>
+					<div class="cont-02"><div class="desc-02">Bảo mật</div></div>
 				</li>
 				<li>
-					<div class="l-icon-01"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/cs-icon_09.png' ); ?>" alt="Vận hành ổn định"/></div>
-					<div class="cont-02"><div class="desc-02">VẬN HÀNH<br/><small>Hoạt động liên tục</small></div></div>
+					<div class="l-icon-01"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/cs-icon_09.png' ); ?>" alt="Vận hành ổn định" loading="lazy" decoding="async"/></div>
+					<div class="cont-02"><div class="desc-02">Vận hành</div></div>
 				</li>
 				<li>
-					<div class="l-icon-01"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/cs-icon_10.png' ); ?>" alt="Quản trị tập trung"/></div>
-					<div class="cont-02"><div class="desc-02">QUẢN TRỊ<br/><small>Điều hành tập trung</small></div></div>
+					<div class="l-icon-01"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/cs-icon_10.png' ); ?>" alt="Quản trị tập trung" loading="lazy" decoding="async"/></div>
+					<div class="cont-02"><div class="desc-02">Quản trị</div></div>
 				</li>
 				<li>
-					<div class="l-icon-01"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/cs-icon_11.png' ); ?>" alt="Tối ưu hiệu suất"/></div>
-					<div class="cont-02"><div class="desc-02">HIỆU SUẤT<br/><small>Tiết kiệm nguồn lực</small></div></div>
+					<div class="l-icon-01"><img src="<?php echo esc_url( $pbvn_asset . 'assets/image/ico/cs-icon_11.png' ); ?>" alt="Hiệu suất cao" loading="lazy" decoding="async"/></div>
+					<div class="cont-02"><div class="desc-02">Hiệu suất</div></div>
 				</li>
 			</ul>
 		</div>
@@ -190,10 +177,10 @@ posbank_vn_site_header( array( 'context' => 'inner' ) );
 <section class="pbvn-cta-band">
 	<div class="pbvn-container pbvn-cta-inner">
 		<div>
-			<h2>Cần triển khai thiết bị Android POS kèm phần mềm quản trị từ xa?</h2>
+			<h2>Cần triển khai thiết bị Android POS kèm phần mềm quản trị từ xa PCCL?</h2>
 			<p>Liên hệ Multimex Việt Nam để được tư vấn bản quyền PCCL và cấu hình thiết bị đồng bộ cho chuỗi cửa hàng.</p>
 		</div>
-		<a class="pbvn-btn" href="<?php echo esc_url( posbank_vn_quote_url( 'Quản lý thiết bị tập trung từ xa' ) ); ?>">Yêu cầu tư vấn giải pháp</a>
+		<a class="pbvn-btn" href="<?php echo esc_url( posbank_vn_quote_url( 'MDM – Quản lý thiết bị tập trung PCCL' ) ); ?>">Yêu cầu tư vấn giải pháp</a>
 	</div>
 </section>
 

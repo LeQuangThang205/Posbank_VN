@@ -6878,3 +6878,32 @@ body.pbvn-business-page .biz-rsch-wrap ul li .cont .pic img {
     margin-left: 0;
   }
 }
+
+/* Trang MDM (mdm.php 1:1 posbank.com) — đảm bảo ảnh đôi sắc nét & không sập khung trên Mobile */
+body.pbvn-mdm-page .mdm-sub .cs-product {
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+  align-items: stretch;
+}
+body.pbvn-mdm-page .mdm-sub .mdm-pic {
+  min-height: 360px;
+}
+body.pbvn-mdm-page .mdm-sub .cs-pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+body.pbvn-mdm-page .mdm-sub .cs-pic img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+@media (max-width: 1024px) {
+  body.pbvn-mdm-page .mdm-sub .mdm-pic {
+    min-height: 240px;
+  }
+}
