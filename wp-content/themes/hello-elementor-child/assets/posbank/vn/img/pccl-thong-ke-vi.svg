@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-label="Thống kê lịch sử vận hành và hỗ trợ điều khiển từ xa PCCL">
+  <defs>
+    <linearGradient id="hdr4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0b1f3a"/>
+      <stop offset="100%" stop-color="#13345e"/>
+    </linearGradient>
+    <filter id="sh4" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="1100" height="560" rx="12" fill="#f4f7fb"/>
+  <rect width="1100" height="56" rx="12" fill="url(#hdr4)"/>
+  <rect y="40" width="1100" height="16" fill="url(#hdr4)"/>
+  <text x="28" y="36" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">PCCL</text>
+  <text x="98" y="35" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Quản trị POSBANK</text>
+  <text x="280" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13">Thiết bị POS</text>
+  <text x="395" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13">Ứng dụng</text>
+  <text x="495" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13">Cấu hình</text>
+  <text x="610" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13">Bảng điều khiển</text>
+  <rect x="690" y="12" width="116" height="32" rx="6" fill="#1f94ff"/>
+  <text x="748" y="33" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Thống kê</text>
+  <text x="1072" y="33" text-anchor="end" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Quản trị viên · Tiếng Việt</text>
+
+  <!-- Sidebar -->
+  <rect x="0" y="56" width="210" height="504" fill="#ffffff"/>
+  <line x1="210" y1="56" x2="210" y2="560" stroke="#e2e8f0"/>
+  <text x="22" y="92" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Báo cáo vận hành</text>
+  <rect x="12" y="108" width="186" height="34" rx="6" fill="#eff6ff"/>
+  <text x="26" y="130" fill="#0068c9" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Thống kê hỗ trợ từ xa</text>
+  <text x="26" y="168" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">Nhật ký kết nối kỹ thuật</text>
+  <text x="26" y="198" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">Lịch sử đăng nhập quản trị</text>
+  <text x="26" y="228" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">Tần suất hoạt động quầy</text>
+
+  <!-- Main -->
+  <text x="240" y="98" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Thống kê phiên hỗ trợ &amp; điều khiển kỹ thuật từ xa</text>
+  <rect x="836" y="74" width="110" height="32" rx="6" fill="#0068c9"/>
+  <text x="891" y="95" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600">Theo tháng</text>
+  <rect x="954" y="74" width="118" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1013" y="95" text-anchor="middle" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">Năm 2026 ▾</text>
+
+  <!-- Biểu đồ cột -->
+  <g filter="url(#sh4)">
+    <rect x="240" y="122" width="832" height="240" rx="8" fill="#ffffff"/>
+    <text x="264" y="150" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700">Số phiên hỗ trợ từ xa xử lý thành công theo tháng</text>
+
+    <!-- Đường lưới ngang -->
+    <line x1="290" y1="180" x2="1040" y2="180" stroke="#f1f5f9"/>
+    <line x1="290" y1="225" x2="1040" y2="225" stroke="#f1f5f9"/>
+    <line x1="290" y1="270" x2="1040" y2="270" stroke="#f1f5f9"/>
+    <line x1="290" y1="315" x2="1040" y2="315" stroke="#cbd5e1"/>
+
+    <text x="276" y="184" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">60</text>
+    <text x="276" y="229" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">40</text>
+    <text x="276" y="274" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">20</text>
+    <text x="276" y="319" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">0</text>
+
+    <!-- 12 cột tháng -->
+    <rect x="312" y="275" width="32" height="40" rx="4" fill="#93c5fd"/>
+    <rect x="374" y="262" width="32" height="53" rx="4" fill="#93c5fd"/>
+    <rect x="436" y="248" width="32" height="67" rx="4" fill="#60a5fa"/>
+    <rect x="498" y="255" width="32" height="60" rx="4" fill="#60a5fa"/>
+    <rect x="560" y="232" width="32" height="83" rx="4" fill="#3b82f6"/>
+    <rect x="622" y="218" width="32" height="97" rx="4" fill="#2563eb"/>
+    <rect x="684" y="226" width="32" height="89" rx="4" fill="#2563eb"/>
+    <rect x="746" y="206" width="32" height="109" rx="4" fill="#1d4ed8"/>
+    <rect x="808" y="198" width="32" height="117" rx="4" fill="#0068c9"/>
+    <rect x="870" y="188" width="32" height="127" rx="4" fill="#0068c9"/>
+    <rect x="932" y="195" width="32" height="120" rx="4" fill="#0068c9"/>
+    <rect x="994" y="182" width="32" height="133" rx="4" fill="#0b4f9c"/>
+
+    <text x="328" y="338" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">T1</text>
+    <text x="390" y="338" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">T2</text>
+    <text x="452" y="338" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">T3</text>
+    <text x="514" y="338" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">T4</text>
+    <text x="576" y="338" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">T5</text>
+    <text x="638" y="338" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">T6</text>
+    <text x="700" y="338" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">T7</text>
+    <text x="762" y="338" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">T8</text>
+    <text x="824" y="338" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">T9</text>
+    <text x="886" y="338" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">T10</text>
+    <text x="948" y="338" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">T11</text>
+    <text x="1010" y="338" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">T12</text>
+  </g>
+
+  <!-- Bảng tổng hợp -->
+  <g filter="url(#sh4)">
+    <rect x="240" y="378" width="832" height="154" rx="8" fill="#ffffff"/>
+    <rect x="240" y="378" width="832" height="38" rx="8" fill="#f8fafc"/>
+    <line x1="240" y1="416" x2="1072" y2="416" stroke="#e2e8f0"/>
+    <text x="264" y="402" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Kỳ thống kê</text>
+    <text x="510" y="402" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Số phiên hỗ trợ từ xa</text>
+    <text x="740" y="402" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Thời gian xử lý TB</text>
+    <text x="930" y="402" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700">Tỷ lệ hoàn tất</text>
+
+    <text x="264" y="446" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="13">Quý 3 / 2026 (Toàn hệ thống)</text>
+    <text x="510" y="446" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">138 phiên</text>
+    <text x="740" y="446" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="13">4 phút 20 giây</text>
+    <text x="930" y="446" fill="#16a34a" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">99.3%</text>
+    <line x1="240" y1="468" x2="1072" y2="468" stroke="#f1f5f9"/>
+
+    <text x="264" y="504" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="13">Quý 4 / 2026 (Toàn hệ thống)</text>
+    <text x="510" y="504" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">164 phiên</text>
+    <text x="740" y="504" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="13">3 phút 45 giây</text>
+    <text x="930" y="504" fill="#16a34a" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">99.6%</text>
+  </g>
+</svg>

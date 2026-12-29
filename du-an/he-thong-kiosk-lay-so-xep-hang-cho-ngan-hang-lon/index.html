@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Xây dựng hệ thống Kiosk lấy số xếp hàng thông minh cho ngân hàng lớn – Dự án tiêu biểu POSBANK</title>
+<meta name="description" content="Triển khai Kiosk BIGPOS cảm ứng đa điểm PCAP 10 điểm với thiết kế trắng – đen thanh lịch giúp phân luồng giao dịch tự động tại sảnh ngân hàng lớn thứ hai quốc gia."/>
+<link rel="canonical" href="https://lequangthang205.github.io/Posbank_VN/du-an/he-thong-kiosk-lay-so-xep-hang-cho-ngan-hang-lon/"/>
+<meta property="og:locale" content="vi_VN"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="POSBANK Việt Nam"/>
+<meta property="og:title" content="Xây dựng hệ thống Kiosk lấy số xếp hàng thông minh cho ngân hàng lớn – Dự án tiêu biểu POSBANK"/>
+<meta property="og:description" content="Triển khai Kiosk BIGPOS cảm ứng đa điểm PCAP 10 điểm với thiết kế trắng – đen thanh lịch giúp phân luồng giao dịch tự động tại sảnh ngân hàng lớn thứ hai quốc gia."/>
+<meta property="og:url" content="https://lequangthang205.github.io/Posbank_VN/du-an/he-thong-kiosk-lay-so-xep-hang-cho-ngan-hang-lon/"/>
+<meta property="og:image" content="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/etc/etc-provider-bg.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"POSBANK Việt Nam – Multimex Việt Nam","legalName":"Công Ty TNHH Thương Mại Và Dịch Vụ Tổng Hợp Multimex Việt Nam","url":"https://lequangthang205.github.io/Posbank_VN/","logo":"https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/etc/etc-logo.png","taxID":"0107267493","address":{"@type":"PostalAddress","streetAddress":"Số 24 ngách 1/34 Phan Đình Giót, Phường Phương Liệt, TP. Hà Nội","addressLocality":"Hà Nội","addressCountry":"VN"},"contactPoint":[{"@type":"ContactPoint","telephone":"+84941458866","email":"sale@multimex.com.vn","contactType":"sales","areaServed":"VN","availableLanguage":"Vietnamese"},{"@type":"ContactPoint","telephone":"+84941458866","email":"sale@multimex.com.vn","contactType":"technical support","areaServed":"VN","availableLanguage":"Vietnamese"}],"sameAs":["https://www.facebook.com/masomavachmultimexvn/","https://multimex.com.vn/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://lequangthang205.github.io/Posbank_VN/"},{"@type":"ListItem","position":2,"name":"Dự án tiêu biểu","item":"https://lequangthang205.github.io/Posbank_VN/du-an/"},{"@type":"ListItem","position":3,"name":"Khách sạn","item":"https://lequangthang205.github.io/Posbank_VN/nganh-hang-du-an/khach-san/"},{"@type":"ListItem","position":4,"name":"Xây dựng hệ thống Kiosk lấy số xếp hàng thông minh cho ngân hàng lớn","item":"https://lequangthang205.github.io/Posbank_VN/du-an/he-thong-kiosk-lay-so-xep-hang-cho-ngan-hang-lon/"}]}</script>
+<link rel="apple-touch-icon" sizes="180x180" href="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/favicon/apple-touch-icon.png"/>
+<link rel="icon" type="image/png" sizes="32x32" href="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/favicon/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/favicon/favicon-16x16.png"/>
+<meta name="theme-color" content="#006bcc"/>
+<link rel="stylesheet" href="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/css/swiper.css"/>
+<link rel="stylesheet" href="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/css/base.css"/>
+<link rel="stylesheet" href="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/css/common.css"/>
+<link rel="stylesheet" href="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/css/custom.css"/>
+<link rel="stylesheet" href="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/css/posbank-vn.css?ver=1.0.37"/>
+<script>
+(function(d){var config={kitId:'auj7vku',scriptTimeout:3000,async:true},h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)})(document);
+</script>
+</head>
+<body class="pbvn-inner pbvn-case-single-page pbvn-case-official">
+<div class="wrapper pbvn-page">
+		<header>
+		<div class="topbar">
+			<div class="pbvn-topbar-left">
+				<a href="https://lequangthang205.github.io/Posbank_VN/"><strong>POSBANK Việt Nam</strong></a>
+				<span class="pbvn-sep">·</span>
+				<span>Phân phối bởi Multimex Việt Nam</span>
+			</div>
+			<ul class="mem-link-wrap">
+				<li><a href="tel:+84941458866"><span>Hotline: 094 145 8866</span></a></li>
+				<li><a href="mailto:sale@multimex.com.vn"><span>sale@multimex.com.vn</span></a></li>
+				<li><a class="pbvn-top-cta" href="https://lequangthang205.github.io/Posbank_VN/lien-he-bao-gia/">Tư vấn &amp; Báo giá</a></li>
+			</ul>
+		</div>
+
+		<div id="relabar" class="pbvn-bar">
+			<h1>
+				<a href="https://lequangthang205.github.io/Posbank_VN/">
+					<img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/etc/etc-logo.png" alt="POSBANK Việt Nam"/>
+				</a>
+			</h1>
+
+			<ul class="gnb-list pbvn-gnb">
+				<li class="product_menu">
+					<a href="https://lequangthang205.github.io/Posbank_VN/san-pham/">Sản phẩm</a>
+					<ul class="product_dept">
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/pos/">Máy POS</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/all-in-one-pos/">Máy POS tất cả trong một</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/kiosk/">Kiosk tự phục vụ</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/panel-pc/">Máy tính công nghiệp</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/kds/">Màn hình hiển thị bếp</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/tablet/">Máy tính bảng POS</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/table-ordering/">Thiết bị gọi món tại bàn</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/box-pc/">Máy tính nhúng mini</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/pos-monitor/">Màn hình cảm ứng POS</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/pos-printer/">Máy in hóa đơn</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/linerless-printer/">Máy in tem không đế</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/peripherals/">Thiết bị ngoại vi &amp; Phụ kiện</a></li>
+												<li><a href="https://lequangthang205.github.io/Posbank_VN/san-pham/" style="color:#1f94ff">Tất cả sản phẩm</a></li>
+					</ul>
+				</li>
+				<li><a href="https://lequangthang205.github.io/Posbank_VN/giai-phap-iot/" class="txt_iot">Giải pháp IoT</a></li>
+				<li><a href="https://lequangthang205.github.io/Posbank_VN/oem-odm/" class="txt_iot">Sản xuất theo yêu cầu</a></li>
+				<li><a href="https://lequangthang205.github.io/Posbank_VN/mdm/" class="txt_iot">Quản lý thiết bị</a></li>
+				<li class="product_menu">
+					<a href="https://lequangthang205.github.io/Posbank_VN/gioi-thieu/">Giới thiệu</a>
+					<ul class="product_dept">
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/gioi-thieu/">Tổng quan</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/chung-nhan/">Chứng nhận</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/linh-vuc-ung-dung/">Lĩnh vực ứng dụng</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/phan-phoi-viet-nam/">Phân phối tại Việt Nam</a></li>
+					</ul>
+				</li>
+				<li class="product_menu">
+					<a href="https://lequangthang205.github.io/Posbank_VN/ho-tro/">Hỗ trợ</a>
+					<ul class="product_dept">
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/trung-tam-tai-ve/">Trung tâm tải về</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/ho-tro-ky-thuat/">Hỗ trợ kỹ thuật</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/faq/">Câu hỏi thường gặp</a></li>
+					</ul>
+				</li>
+				<li class="product_menu">
+					<a href="https://lequangthang205.github.io/Posbank_VN/tin-tuc/">Tin tức &amp; Dự án</a>
+					<ul class="product_dept">
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/tin-tuc/">Tin tức &amp; Sự kiện</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/du-an/">Dự án tiêu biểu</a></li>
+					</ul>
+				</li>
+				<li class="product_menu">
+					<a href="https://lequangthang205.github.io/Posbank_VN/lien-he/">Liên hệ</a>
+					<ul class="product_dept">
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/lien-he-bao-gia/">Tư vấn &amp; Báo giá</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/lien-he-ky-thuat/">Hỗ trợ kỹ thuật</a></li>
+					</ul>
+				</li>
+			</ul>
+
+			<button type="button" class="pbvn-search-trigger" data-pbvn-search-open aria-label="Tìm kiếm" aria-controls="pbvn-search-overlay" aria-expanded="false">
+				<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+					<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+				</svg>
+			</button>
+			<a href="javascript:void(0)" class="btn-total-nav" aria-label="Mở menu"><span></span><span></span><span></span></a>
+		</div>
+			<div id="pbvn-search-overlay" class="pbvn-search-overlay" role="dialog" aria-modal="true" aria-label="Tìm kiếm toàn trang" hidden>
+		<div class="pbvn-search-overlay__dim" data-pbvn-search-close></div>
+		<div class="pbvn-search-overlay__panel">
+			<button type="button" class="pbvn-search-overlay__close" data-pbvn-search-close aria-label="Đóng tìm kiếm">&times;</button>
+			<form class="pbvn-search-overlay__form" role="search" method="get" action="https://lequangthang205.github.io/Posbank_VN/">
+				<input type="search" id="pbvn-global-search-input" name="s" value="" placeholder="Tìm sản phẩm, mã máy (VD: FORGED 1560), tin tức, câu hỏi thường gặp, tài liệu..." aria-label="Từ khoá tìm kiếm"/>
+				<button type="submit" class="pbvn-btn pbvn-btn-primary">Tìm kiếm</button>
+			</form>
+		</div>
+	</div>
+	
+		<!-- Mobile menu -->
+		<div class="mob-menu-wrap">
+			<div class="wrela">
+				<div class="mob-header">
+					<h1><a href="https://lequangthang205.github.io/Posbank_VN/"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/etc/etc-logo.png" alt="POSBANK Việt Nam"/></a></h1>
+					<div class="mob-side">
+						<a href="javascript:void(0)" class="btn-mob-close" aria-label="Đóng menu"><i class="el-icon-close"></i></a>
+					</div>
+				</div>
+				<ul class="mob-gnb-list">
+					<li><a href="javascript:void(0)" data-id="sb01"><div class="txt txt_iot">Sản phẩm</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/giai-phap-iot/"><div class="txt txt_iot">Giải pháp IoT</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/oem-odm/"><div class="txt txt_iot">Sản xuất theo yêu cầu</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/mdm/"><div class="txt txt_iot">Quản lý thiết bị</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
+					<li><a href="javascript:void(0)" data-id="sb02"><div class="txt">Giới thiệu</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
+					<li><a href="javascript:void(0)" data-id="sb05"><div class="txt">Hỗ trợ</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
+					<li><a href="javascript:void(0)" data-id="sb07"><div class="txt">Tin tức &amp; Dự án</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
+					<li><a href="javascript:void(0)" data-id="sb06"><div class="txt">Liên hệ</div><div class="ico"><i class="el-icon-arrow-right"></i></div></a></li>
+				</ul>
+				<div class="lnb-login-wrap">
+					<a href="https://lequangthang205.github.io/Posbank_VN/lien-he-bao-gia/"><div class="txt">Tư vấn &amp; Báo giá</div></a>
+				</div>
+			</div>
+		</div>
+
+		<div class="mob-submenu-wrap">
+			<div class="mob-header">
+				<a href="javascript:void(0)" class="btn-sb-prev" aria-label="Quay lại"><i class="el-icon-back"></i></a>
+				<div class="mob-side">
+					<a href="javascript:void(0)" class="btn-sb-close" aria-label="Đóng"><i class="el-icon-close"></i></a>
+				</div>
+			</div>
+			<div class="mob-cont">
+				<ul id="sb01" class="mob-sb-ico-list">
+											<li>
+							<a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/pos/">
+								<div class="ico"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-mob-hardware-list03.png" alt=""/></div>
+								<div class="txt">Máy POS</div>
+							</a>
+						</li>
+											<li>
+							<a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/all-in-one-pos/">
+								<div class="ico"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-mob-hardware-list17.png" alt=""/></div>
+								<div class="txt">Máy POS tất cả trong một</div>
+							</a>
+						</li>
+											<li>
+							<a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/kiosk/">
+								<div class="ico"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-mob-hardware-list18.png" alt=""/></div>
+								<div class="txt">Kiosk tự phục vụ</div>
+							</a>
+						</li>
+											<li>
+							<a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/panel-pc/">
+								<div class="ico"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-mob-hardware-list15.png" alt=""/></div>
+								<div class="txt">Máy tính công nghiệp</div>
+							</a>
+						</li>
+											<li>
+							<a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/kds/">
+								<div class="ico"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-mob-hardware-list15.png" alt=""/></div>
+								<div class="txt">Màn hình hiển thị bếp</div>
+							</a>
+						</li>
+											<li>
+							<a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/tablet/">
+								<div class="ico"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-mob-hardware-list15.png" alt=""/></div>
+								<div class="txt">Máy tính bảng POS</div>
+							</a>
+						</li>
+											<li>
+							<a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/table-ordering/">
+								<div class="ico"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-mob-hardware-list20.png" alt=""/></div>
+								<div class="txt">Thiết bị gọi món tại bàn</div>
+							</a>
+						</li>
+											<li>
+							<a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/box-pc/">
+								<div class="ico"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-mob-hardware-list09.png" alt=""/></div>
+								<div class="txt">Máy tính nhúng mini</div>
+							</a>
+						</li>
+											<li>
+							<a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/pos-monitor/">
+								<div class="ico"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-mob-hardware-list11.png" alt=""/></div>
+								<div class="txt">Màn hình cảm ứng POS</div>
+							</a>
+						</li>
+											<li>
+							<a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/pos-printer/">
+								<div class="ico"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-mob-hardware-list12.png" alt=""/></div>
+								<div class="txt">Máy in hóa đơn</div>
+							</a>
+						</li>
+											<li>
+							<a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/linerless-printer/">
+								<div class="ico"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-mob-hardware-list12.png" alt=""/></div>
+								<div class="txt">Máy in tem không đế</div>
+							</a>
+						</li>
+											<li>
+							<a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/peripherals/">
+								<div class="ico"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-mob-hardware-list13.png" alt=""/></div>
+								<div class="txt">Thiết bị ngoại vi &amp; Phụ kiện</div>
+							</a>
+						</li>
+										<li>
+						<a href="https://lequangthang205.github.io/Posbank_VN/san-pham/">
+							<div class="ico"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-mob-hardware-list14.png" alt=""/></div>
+							<div class="txt">Tất cả sản phẩm</div>
+						</a>
+					</li>
+				</ul>
+				<ul id="sb02" class="mob-sb-txt-list">
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/gioi-thieu/">Tổng quan</a></li>
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/chung-nhan/">Chứng nhận</a></li>
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/linh-vuc-ung-dung/">Lĩnh vực ứng dụng</a></li>
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/phan-phoi-viet-nam/">Phân phối tại Việt Nam</a></li>
+				</ul>
+				<ul id="sb05" class="mob-sb-txt-list">
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/trung-tam-tai-ve/">Trung tâm tải về</a></li>
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/ho-tro-ky-thuat/">Hỗ trợ kỹ thuật</a></li>
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/faq/">Câu hỏi thường gặp</a></li>
+				</ul>
+				<ul id="sb07" class="mob-sb-txt-list">
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/tin-tuc/">Tin tức &amp; Sự kiện</a></li>
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/du-an/">Dự án tiêu biểu</a></li>
+				</ul>
+				<ul id="sb06" class="mob-sb-txt-list">
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/lien-he-bao-gia/">Tư vấn &amp; Báo giá</a></li>
+					<li><a href="https://lequangthang205.github.io/Posbank_VN/lien-he-ky-thuat/">Hỗ trợ kỹ thuật</a></li>
+					<li><a href="tel:+84941458866">Hotline: 094 145 8866</a></li>
+				</ul>
+			</div>
+		</div>
+	</header>
+		<main class="pbvn-main">
+			<main class="pbvn-case-official-main">
+		<div class="pbvn-container">
+			<nav class="pbvn-crumbs" aria-label="Đường dẫn điều hướng">
+				<a href="https://lequangthang205.github.io/Posbank_VN/">Trang chủ</a>
+				<span class="sep">/</span>
+				<a href="https://lequangthang205.github.io/Posbank_VN/du-an/">Dự án tiêu biểu</a>
+				<span class="sep">/</span>
+				<span>Xây dựng hệ thống Kiosk lấy số xếp hàng thông minh cho ngân hàng lớn</span>
+			</nav>
+		</div>
+
+		<section class="sub-header">
+			<div class="sub-tit">DỰ ÁN TIÊU BIỂU</div>
+			<div class="sub-desc">
+				Chúng tôi mang đến các sản phẩm và dịch vụ tốt nhất cho khách hàng với chuyên môn sâu rộng<br />
+				trong các giải pháp thiết bị POS và Kiosk tự phục vụ.
+			</div>
+		</section>
+
+		<section class="sub-page-wrap">
+			<article class="view-page-wrap">
+				<div class="vpw-header">
+					<div class="tit">
+						<span>Chủ đề</span>
+						<h1>Xây dựng hệ thống Kiosk lấy số xếp hàng thông minh cho ngân hàng lớn</h1>
+					</div>
+					<ul>
+						<li>
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+							<span>2022.03.25</span>
+						</li>
+					</ul>
+				</div>
+
+				<div class="vpw-cont">
+											<div class="pic-item">
+							<img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/uploads/case_official/18-establishment-of-a-waitlist-kiosk-system-for-a-large-bank-hero.jpg" alt="Xây dựng hệ thống Kiosk lấy số xếp hàng thông minh cho ngân hàng lớn" decoding="async"/>
+						</div>
+					
+					<div class="pbvn-case-dl-wrap">
+						<dl>
+<dt>Mô tả khách hàng</dt>
+<dd>
+<ul>
+<li>Ngân hàng Dự trữ Cộng hòa Dominica — ngân hàng thương mại lớn thứ hai tại quốc gia này chỉ sau Ngân hàng Trung ương.</li>
+</ul>
+</dd>
+<dt>Mục tiêu dự án</dt>
+<dd>
+<ul>
+<li>Phân loại nghiệp vụ theo từng quầy giao dịch qua Kiosk lấy số để tránh nhầm lẫn và tăng hiệu suất phục vụ.</li>
+<li>Lựa chọn thiết bị có kiểu dáng trang trọng phù hợp không gian ngân hàng.</li>
+<li>Xử lý danh sách chờ tốc độ cao cho lượng khách giao dịch đông đúc.</li>
+</ul>
+</dd>
+<dt>Thách thức</dt>
+<dd>
+<ul>
+<li>Giao diện điều hướng tại sảnh phải trực quan để khách dễ dàng lấy đúng phiếu thứ tự theo nhu cầu tư vấn.</li>
+<li>Đòi hỏi độ nhạy cảm ứng vượt trội, thiết kế tinh tế khác biệt và máy in phiếu dễ bảo trì.</li>
+</ul>
+</dd>
+<dt>Giải pháp triển khai</dt>
+<dd>
+<ul>
+<li>Lựa chọn dòng Kiosk BIGPOS kiểu dáng thanh mảnh với tông màu trắng – đen trang nhã.</li>
+<li>Trang bị màn hình cảm ứng điện dung PCAP hỗ trợ đa điểm 10 điểm mượt mà.</li>
+<li>Cung cấp hỗ trợ kỹ thuật toàn diện và đào tạo vận hành đồng bộ Kiosk, bảng hiển thị số thứ tự và hệ thống gọi quầy.</li>
+</ul>
+</dd>
+<dt>Hiệu quả &amp; Lợi ích</dt>
+<dd>
+<ul>
+<li>Giao dịch viên tập trung hoàn toàn vào nghiệp vụ chuyên môn, nâng cao chất lượng phục vụ.</li>
+<li>Khách hàng đến ngân hàng di chuyển thuận tiện, rõ ràng theo đúng hướng dẫn từ Kiosk.</li>
+</ul>
+</dd>
+</dl>
+					</div>
+				</div>
+
+				<div class="list-ft-wrap">
+											<a class="btn-page-prev" href="https://lequangthang205.github.io/Posbank_VN/du-an/kiosk-tu-khai-bao-y-te-cho-benh-vien-tuyen-dau/">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+							<span>Bài cũ hơn</span>
+						</a>
+					
+					<a class="btn-page-list" href="https://lequangthang205.github.io/Posbank_VN/du-an/">
+						<span>Danh sách</span>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+					</a>
+
+											<a class="btn-page-next" href="https://lequangthang205.github.io/Posbank_VN/du-an/xay-dung-kiosk-tu-goi-mon-cho-chuoi-ca-phe-nhuong-quyen/">
+							<span>Bài mới hơn</span>
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+						</a>
+									</div>
+			</article>
+		</section>
+	</main>
+	
+<section class="pbvn-cta-band">
+	<div class="pbvn-container pbvn-cta-inner">
+		<div>
+			<h2>Muốn triển khai giải pháp tương tự cho doanh nghiệp?</h2>
+			<p>Liên hệ Multimex Việt Nam — nhà phân phối chính thức POSBANK tại Việt Nam để nhận tư vấn cấu hình và báo giá.</p>
+		</div>
+		<a class="pbvn-btn" href="https://lequangthang205.github.io/Posbank_VN/lien-he-bao-gia/">Yêu cầu tư vấn / báo giá</a>
+	</div>
+</section>
+
+	</main>
+		<footer>
+		<div class="rela">
+			<ul class="fnb-list">
+				<li>
+					<div class="tit_blue">Sản phẩm</div>
+					<ul>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/pos/">Máy POS</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/all-in-one-pos/">Máy POS tất cả trong một</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/kiosk/">Kiosk tự phục vụ</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/panel-pc/">Máy tính công nghiệp</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/kds/">Màn hình hiển thị bếp</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/tablet/">Máy tính bảng POS</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/table-ordering/">Thiết bị gọi món tại bàn</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/box-pc/">Máy tính nhúng mini</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/pos-monitor/">Màn hình cảm ứng POS</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/pos-printer/">Máy in hóa đơn</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/linerless-printer/">Máy in tem không đế</a></li>
+													<li><a href="https://lequangthang205.github.io/Posbank_VN/danh-muc-san-pham/peripherals/">Thiết bị ngoại vi &amp; Phụ kiện</a></li>
+												<li><a href="https://lequangthang205.github.io/Posbank_VN/san-pham/">Tất cả sản phẩm</a></li>
+					</ul>
+				</li>
+				<li>
+					<div class="tit_blue">Giải pháp IoT</div>
+					<ul><li><a href="https://lequangthang205.github.io/Posbank_VN/giai-phap-iot/">Hệ thống nhúng IoT</a></li></ul>
+				</li>
+				<li>
+					<div class="tit_blue">Sản xuất theo yêu cầu</div>
+					<ul><li><a href="https://lequangthang205.github.io/Posbank_VN/oem-odm/">Thiết kế &amp; Gia công dự án</a></li></ul>
+				</li>
+				<li>
+					<div class="tit_blue">Quản lý thiết bị</div>
+					<ul><li><a href="https://lequangthang205.github.io/Posbank_VN/mdm/">Quản trị thiết bị từ xa</a></li></ul>
+				</li>
+				<li>
+					<div class="tit_blue">Giới thiệu</div>
+					<ul>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/gioi-thieu/">Tổng quan</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/chung-nhan/">Chứng nhận</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/linh-vuc-ung-dung/">Lĩnh vực ứng dụng</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/phan-phoi-viet-nam/">Phân phối tại Việt Nam</a></li>
+					</ul>
+				</li>
+				<li>
+					<div class="tit_blue">Hỗ trợ</div>
+					<ul>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/trung-tam-tai-ve/">Trung tâm tải về</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/ho-tro-ky-thuat/">Hỗ trợ kỹ thuật</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/faq/">Câu hỏi thường gặp</a></li>
+					</ul>
+				</li>
+				<li>
+					<div class="tit_blue">Tin tức &amp; Dự án</div>
+					<ul>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/tin-tuc/">Tin tức &amp; Sự kiện</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/du-an/">Dự án tiêu biểu</a></li>
+					</ul>
+				</li>
+				<li>
+					<div class="tit_blue">Liên hệ</div>
+					<ul>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/lien-he-bao-gia/">Tư vấn &amp; Báo giá</a></li>
+						<li><a href="https://lequangthang205.github.io/Posbank_VN/lien-he-ky-thuat/">Hỗ trợ kỹ thuật</a></li>
+					</ul>
+				</li>
+			</ul>
+			<div class="cust-item-wrap">
+				<div class="cust-header"><strong>Đăng ký nhận tin</strong><span>Cập nhật thông tin mới nhất từ POSBANK Việt Nam.</span></div>
+				<div id="newsleeter" class="form-item">
+					<input type="email" class="inp" id="subscribeEmail" placeholder="Nhập email của bạn" aria-label="Email nhận tin"/>
+					<button id="subscribeBtn" type="button">Đăng ký</button>
+				</div>
+				<div id="pbvn-newsletter-msg" class="pbvn-newsletter-msg" role="status" aria-live="polite" hidden></div>
+								<script>window.pbvnNewsletter = {"ajax_url":"https:\/\/lequangthang205.github.io\/Posbank_VN\/wp-admin\/admin-ajax.php","nonce":"d7a44ec158"};</script>
+			</div>
+		</div>
+
+		<div class="com-rela index-footer">
+			<div class="com-info flex-bx">
+				<div class="left-bx">
+					<div class="top-bx">
+						<p class="logo-wh">
+							<img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/etc/etc-ci-logo-wh.png" alt="POSBANK"/>
+						</p>
+						<p>
+							<a href="javascript:void(0)" id="pop-copy-trigger">Bản quyền</a>
+							<a href="https://lequangthang205.github.io/Posbank_VN/chinh-sach-bao-mat/">Chính sách bảo mật</a>
+						</p>
+					</div>
+					<div class="bottom-bx">
+						<div class="txt pbvn-footer-contact">
+							<strong>Công Ty TNHH Thương Mại Và Dịch Vụ Tổng Hợp Multimex Việt Nam</strong><br/>
+							<a href="https://multimex.com.vn/multimex-viet-nam-tu-hao-la-nha-phan-phoi-chinh-thuc-cua-posbank" target="_blank" rel="noopener noreferrer">Nhà phân phối chính thức của POSBANK tại Việt Nam</a><br/>
+							Trụ sở Hà Nội: Số 24 ngách 1/34 Phan Đình Giót, Phường Phương Liệt, TP. Hà Nội<br/>
+							Chi nhánh Đà Nẵng: Số 276/5 đường Hải Phòng, Quận Thanh Khê, Tp. Đà Nẵng<br/>
+							Chi nhánh TP. Hồ Chí Minh: Số 159/43/12 Bạch Đằng, Phường 2, Quận Tân Bình, Tp. Hồ Chí Minh<br/>
+							Hotline: <a href="tel:+84941458866">094 145 8866</a> · Tel: (HN) 0243.9949.888 / (HCM) 0283.8826.668<br/>
+							Email: <a href="mailto:sale@multimex.com.vn">sale@multimex.com.vn</a> · Website: <a href="https://multimex.com.vn/" target="_blank" rel="noopener noreferrer">multimex.com.vn</a> · MST: 0107267493						</div>
+					</div>
+				</div>
+				<div class="right-bx">
+					<div class="ico-link-wrap">
+						<ul class="ft-sns-list">
+							<li><a href="https://www.facebook.com/masomavachmultimexvn/" target="_blank" rel="noopener" aria-label="Trang Facebook Multimex"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-ft-sns-list05.png" alt="Trang Facebook"/></a></li>
+							<li><a href="https://multimex.com.vn/" target="_blank" rel="noopener" aria-label="Trang chủ Multimex"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-ft-sns-list06.png" alt="Trang chủ Multimex"/></a></li>
+							<li><a href="mailto:sale@multimex.com.vn" aria-label="Email liên hệ"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-ft-sns-list07.png" alt="Email liên hệ"/></a></li>
+							<li><a href="tel:+84941458866" aria-label="Đường dây nóng"><img src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/assets/image/ico/ico-ft-sns-list08.png" alt="Đường dây nóng"/></a></li>
+						</ul>
+					</div>
+					<div class="txt">Bản quyền © 2026 POSBANK Việt Nam – Vận hành bởi Multimex Việt Nam. Thương hiệu &amp; hình ảnh sản phẩm thuộc Tập đoàn POSBANK.</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<div id="pop-copyright" class="popup">
+		<div class="popup__dim"></div>
+		<div class="popup__inner">
+			<div class="popup__content">
+				<h3>Thông báo bản quyền</h3>
+				<div class="cont"><p>Website này có thể chứa nhãn hiệu, thiết kế sản phẩm của POSBANK cũng như của các công ty liên kết hoặc công ty khác dưới dạng chữ, hình ảnh và biểu trưng. <strong>Toàn bộ tệp và thông tin trên website này thuộc bản quyền của POSBANK Co., Ltd.</strong> và không được sao chép, chỉnh sửa hoặc chuyển thể dưới bất kỳ hình thức nào khi chưa có sự đồng ý bằng văn bản của POSBANK. Nội dung bao gồm logo công ty, thiết kế sản phẩm và hình ảnh trên website được bảo hộ theo quy định về bản quyền của Hàn Quốc, Hoa Kỳ và các quốc gia khác.</p></div>
+			</div>
+			<a href="javascript:void(0)" class="close-btn">Đóng</a>
+		</div>
+	</div>
+
+	<div id="pop-privacy" class="popup">
+		<div class="popup__dim"></div>
+		<div class="popup__inner">
+			<div class="popup__content">
+				<h3>Chính sách bảo mật</h3>
+				<div class="cont"><p>POSBANK Việt Nam là website giới thiệu sản phẩm và tiếp nhận yêu cầu tư vấn của POSBANK dành cho thị trường Việt Nam, do <strong>Công Ty TNHH Thương Mại Và Dịch Vụ Tổng Hợp Multimex Việt Nam</strong> (Multimex Việt Nam) vận hành với vai trò đại lý phân phối của POSBANK tại Việt Nam. Chúng tôi coi trọng việc bảo vệ dữ liệu cá nhân của khách hàng. Chính sách này giải thích loại thông tin chúng tôi thu thập, mục đích sử dụng và quyền của bạn khi truy cập website. Khi sử dụng website, bạn đồng ý với các điều khoản trong chính sách này.</p>
+
+	<h5>1. Thông tin chúng tôi thu thập</h5>
+	<ul>
+		<li>• Thông tin bạn chủ động cung cấp qua form “Yêu cầu tư vấn / báo giá”: họ tên, tên công ty, số điện thoại, email, sản phẩm hoặc nhu cầu quan tâm và nội dung yêu cầu.</li>
+		<li>• Thông tin kỹ thuật được thu thập tự động khi bạn truy cập website: loại trình duyệt, hệ điều hành, địa chỉ IP, thời gian truy cập và các trang đã xem.</li>
+		<li>• Cookie và dữ liệu thống kê truy cập phục vụ việc cải thiện chất lượng website.</li>
+	</ul>
+
+	<h5>2. Mục đích sử dụng thông tin</h5>
+	<ul>
+		<li>• Tiếp nhận, phản hồi yêu cầu tư vấn, báo giá và cung cấp thông tin sản phẩm theo yêu cầu của bạn.</li>
+		<li>• Hỗ trợ kỹ thuật, xử lý đơn hàng và các thắc mắc, khiếu nại liên quan.</li>
+		<li>• Gửi thông tin về sản phẩm, chương trình, sự kiện của POSBANK Việt Nam khi bạn đăng ký nhận tin hoặc đồng ý nhận thông tin.</li>
+		<li>• Thống kê, phân tích hành vi truy cập nhằm nâng cao trải nghiệm người dùng.</li>
+	</ul>
+	<p>Chúng tôi không bán, cho thuê hoặc tiết lộ dữ liệu cá nhân của khách hàng cho bên thứ ba vì mục đích thương mại, trừ trường hợp pháp luật yêu cầu hoặc có sự đồng ý của khách hàng.</p>
+
+	<h5>3. Thời gian lưu trữ</h5>
+	<ul>
+		<li>• Dữ liệu yêu cầu tư vấn được lưu trữ để phục vụ chăm sóc khách hàng cho đến khi khách hàng yêu cầu xóa hoặc khi không còn cần thiết.</li>
+		<li>• Dữ liệu liên quan đến giao dịch, hợp đồng, hóa đơn được lưu theo thời hạn quy định của pháp luật Việt Nam.</li>
+	</ul>
+
+	<h5>4. Quyền của khách hàng</h5>
+	<p>Bạn có quyền yêu cầu truy cập, chỉnh sửa, xóa hoặc hạn chế sử dụng dữ liệu cá nhân của mình, cũng như rút lại sự đồng ý nhận thông tin tiếp thị bất kỳ lúc nào. Vui lòng liên hệ chúng tôi theo thông tin ở mục 6 bên dưới; chúng tôi sẽ xử lý sau khi xác minh danh tính.</p>
+
+	<h5>5. Cookie và liên kết bên thứ ba</h5>
+	<p>Bạn có thể thiết lập trình duyệt để từ chối cookie hoặc cảnh báo khi cookie được gửi; một số chức năng của website có thể hoạt động không đầy đủ nếu cookie bị tắt. Website có thể chứa liên kết tới các trang web bên thứ ba (Facebook, YouTube, website Multimex...); chúng tôi không kiểm soát và không chịu trách nhiệm về nội dung hay chính sách bảo mật của các trang này.</p>
+
+	<h5>6. Thông tin liên hệ</h5>
+	<p>Mọi câu hỏi về chính sách bảo mật hoặc dữ liệu cá nhân của bạn, vui lòng liên hệ:</p>
+	<ul>
+		<li>• <strong>Công Ty TNHH Thương Mại Và Dịch Vụ Tổng Hợp Multimex Việt Nam</strong></li>
+		<li>• Trụ sở: Số 24 ngách 1/34 Phan Đình Giót, Phường Phương Liệt, TP. Hà Nội</li>
+		<li>• Hotline: 094 145 8866 – Email: <a href="mailto:sale@multimex.com.vn">sale@multimex.com.vn</a></li>
+	</ul>
+
+	<h5>7. Thay đổi chính sách</h5>
+	<p>Chúng tôi có thể cập nhật chính sách này theo từng thời điểm và sẽ đăng tải nội dung mới trên trang website. Việc tiếp tục sử dụng website sau khi cập nhật đồng nghĩa với việc bạn chấp nhận chính sách đã được điều chỉnh.</p></div>
+			</div>
+			<a href="javascript:void(0)" class="close-btn">Đóng</a>
+		</div>
+	</div>
+	</div><!-- /.wrapper -->
+
+<script src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/js/ui.js"></script>
+<script src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/js/common.js"></script>
+<script src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/js/posbank-vn.js"></script>
+<script src="https://lequangthang205.github.io/Posbank_VN/wp-content/themes/hello-elementor-child/assets/posbank/js/pbvn-frontend.js?ver=1.0.37"></script>
+</body>
+</html>
+	

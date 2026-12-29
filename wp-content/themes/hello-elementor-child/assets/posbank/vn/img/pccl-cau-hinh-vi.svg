@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" role="img" aria-label="Thiết lập cấu hình đồng bộ thiết bị POS từ xa PCCL">
+  <defs>
+    <linearGradient id="hdr3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0b1f3a"/>
+      <stop offset="100%" stop-color="#13345e"/>
+    </linearGradient>
+    <filter id="sh3" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="1100" height="580" rx="12" fill="#cbd5e1"/>
+  <rect width="1100" height="56" rx="12" fill="url(#hdr3)"/>
+  <rect y="40" width="1100" height="16" fill="url(#hdr3)"/>
+  <text x="28" y="36" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">PCCL</text>
+  <text x="98" y="35" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Quản trị POSBANK</text>
+  <text x="280" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13">Thiết bị POS</text>
+  <text x="405" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13">Ứng dụng</text>
+  <rect x="470" y="12" width="120" height="32" rx="6" fill="#1f94ff"/>
+  <text x="530" y="33" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Cấu hình</text>
+  <text x="650" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13">Bảng điều khiển</text>
+  <text x="758" y="33" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="13">Thống kê</text>
+  <text x="1072" y="33" text-anchor="end" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="13">Quản trị viên · Tiếng Việt</text>
+
+  <!-- Nền mờ phía sau hộp thoại -->
+  <rect y="56" width="1100" height="524" fill="#0f172a" fill-opacity="0.32"/>
+
+  <!-- Hộp thoại thiết lập cấu hình chính sách -->
+  <g filter="url(#sh3)">
+    <rect x="200" y="82" width="700" height="466" rx="10" fill="#ffffff"/>
+    <rect x="200" y="82" width="700" height="52" rx="10" fill="#1e293b"/>
+    <rect x="200" y="120" width="700" height="14" fill="#1e293b"/>
+    <text x="228" y="114" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Thiết lập chính sách cấu hình đồng bộ cho nhóm cửa hàng</text>
+
+    <!-- Tabs -->
+    <rect x="228" y="148" width="150" height="34" rx="6" fill="#eff6ff"/>
+    <text x="303" y="170" text-anchor="middle" fill="#0068c9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Thiết lập hệ thống</text>
+    <text x="465" y="170" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="13">Chế độ khóa Kiosk &amp; Ứng dụng</text>
+    <line x1="228" y1="184" x2="872" y2="184" stroke="#e2e8f0"/>
+
+    <!-- Trường 1 -->
+    <text x="228" y="218" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Tên mẫu cấu hình</text>
+    <rect x="440" y="198" width="432" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="454" y="220" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="13">Cấu hình chuẩn Chuỗi Quầy Thu Ngân Android 13</text>
+
+    <!-- Trường 2 -->
+    <text x="228" y="268" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Mô tả áp dụng</text>
+    <rect x="440" y="248" width="432" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="454" y="270" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="13">Đồng bộ Wi-Fi nội bộ, độ sáng màn hình 85% &amp; khóa cài đặt ngoài</text>
+
+    <!-- Trường 3 -->
+    <text x="228" y="318" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Chu kỳ gửi báo cáo trạng thái</text>
+    <rect x="440" y="298" width="90" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="485" y="320" text-anchor="middle" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">300</text>
+    <text x="542" y="320" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="13">giây / lần</text>
+
+    <!-- Trường 4 -->
+    <text x="228" y="366" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Giám sát vị trí thiết bị</text>
+    <rect x="440" y="350" width="20" height="20" rx="4" fill="#0068c9"/>
+    <text x="450" y="365" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">✓</text>
+    <text x="470" y="366" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="13">Bật định vị chi nhánh để chống thất thoát thiết bị</text>
+
+    <!-- Trường 5 -->
+    <text x="228" y="408" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Bảo mật mã PIN quản trị</text>
+    <rect x="440" y="392" width="20" height="20" rx="4" fill="#0068c9"/>
+    <text x="450" y="407" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">✓</text>
+    <text x="470" y="408" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="13">Yêu cầu mã PIN kỹ thuật khi thoát chế độ bán hàng</text>
+
+    <!-- Trường 6 -->
+    <text x="228" y="452" fill="#334155" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Khung giờ cập nhật tự động</text>
+    <text x="440" y="452" fill="#0f172a" font-family="Segoe UI, Arial, sans-serif" font-size="13">01:00 – 05:00 sáng (ngoài giờ mở cửa bán hàng)</text>
+
+    <line x1="228" y1="482" x2="872" y2="482" stroke="#e2e8f0"/>
+    <rect x="652" y="498" width="102" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="703" y="521" text-anchor="middle" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Hủy bỏ</text>
+    <rect x="764" y="498" width="108" height="36" rx="6" fill="#0068c9"/>
+    <text x="818" y="521" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Áp dụng ngay</text>
+  </g>
+</svg>
